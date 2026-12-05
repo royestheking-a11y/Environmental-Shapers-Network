@@ -69,11 +69,6 @@ export function StatsSection() {
 
   return (
     <section ref={sectionRef} className="py-16 bg-white relative overflow-hidden border-t border-gray-100">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-72 h-72 bg-[#4CAF50]/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#0B5D3F]/5 rounded-full translate-x-1/3 translate-y-1/3" />
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {stats.map((stat, i) => {

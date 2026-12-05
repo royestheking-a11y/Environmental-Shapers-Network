@@ -24,7 +24,6 @@ const Campaigns = lazy(() => import("./pages/Campaigns"));
 const KnowledgeHub = lazy(() => import("./pages/KnowledgeHub"));
 const MediaCenter = lazy(() => import("./pages/MediaCenter"));
 const LegalPage = lazy(() => import("./pages/LegalPage"));
-const TechPartnerPage = lazy(() => import("./pages/TechPartnerPage"));
 const ResearchAreaPage = lazy(() => import("./pages/ResearchAreaPage"));
 const YouthEngagement = lazy(() => import("./pages/YouthEngagement"));
 const ResearchPolicy = lazy(() => import("./pages/ResearchPolicy"));
@@ -87,7 +86,6 @@ export const router = createBrowserRouter([
       { path: "terms", Component: LegalPage },
       { path: "cookie-policy", Component: LegalPage },
       { path: "accessibility", Component: LegalPage },
-      { path: "tech-partner", Component: TechPartnerPage },
       // Admin
       { path: "admin", Component: AdminLogin },
       { path: "admin/dashboard", Component: AdminDashboard },

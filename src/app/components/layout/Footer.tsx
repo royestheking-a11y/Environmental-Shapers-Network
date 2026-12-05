@@ -258,7 +258,7 @@ export function Footer() {
             <Link to="/accessibility" className="text-gray-500 hover:text-[#4CAF50] text-xs transition-colors">Accessibility</Link>
           </div>
           <div className="flex items-center gap-1.5 text-xs text-gray-500">
-            Developed by <Link to="/tech-partner" className="text-[#4CAF50] hover:underline font-bold transition-all hover:text-[#43a047]">Rizqara Tech</Link>
+            Developed by <a href="https://www.rizqara.tech" target="_blank" rel="noopener noreferrer" className="text-[#4CAF50] hover:underline font-bold transition-all hover:text-[#43a047]">Rizqara Tech</a>
           </div>
         </div>
       </div>
