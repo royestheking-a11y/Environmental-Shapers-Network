@@ -48,14 +48,6 @@ export function ProjectsSection() {
                 Featured <span className="text-[#4CAF50]">Events</span> & Campaigns
               </span>
             }
-            action={
-              <Link
-                to="/events"
-                className="inline-flex items-center gap-2 bg-white border border-[#0B5D3F]/20 text-[#0B5D3F] px-6 py-3 rounded-full font-semibold hover:bg-[#0B5D3F] hover:text-white transition-all duration-300 self-start md:self-auto shadow-xs"
-              >
-                All Events & Campaigns <ArrowRight size={16} />
-              </Link>
-            }
             itemClassName="w-[88vw] sm:w-[350px] md:w-[380px] shrink-0 snap-start"
           >
             {filteredEvents.map((event) => {
@@ -188,14 +180,6 @@ export function ProjectsSection() {
               <span>
                 Featured <span className="text-[#4CAF50]">Projects</span>
               </span>
-            }
-            action={
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 bg-white border border-[#0B5D3F]/20 text-[#0B5D3F] px-6 py-3 rounded-full font-semibold hover:bg-[#0B5D3F] hover:text-white transition-all duration-300 self-start md:self-auto"
-              >
-                All Projects <ArrowRight size={16} />
-              </Link>
             }
             itemClassName="w-[88vw] sm:w-[350px] md:w-[380px] shrink-0 snap-start"
           >
