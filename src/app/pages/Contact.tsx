@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PageHero } from "../components/layout/PageHero";
 import { useSearchParams } from "react-router";
 import { motion } from "motion/react";
 import { MapPin, Phone, Mail, Globe, Send, Clock, MessageSquare, CheckCircle2, Leaf, Users } from "lucide-react";
@@ -47,22 +48,15 @@ export default function Contact() {
   };
 
   return (
-    <div className="pt-20">
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0B5D3F] to-[#173B63] py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white text-sm font-semibold px-5 py-2 rounded-full mb-6">
-              <MessageSquare size={14} />
-              Connect With Our Global Team
-            </div>
-            <h1 className="text-white mb-4">Connect With Our Global Team</h1>
-            <p className="text-white/70 text-lg">
-              Whether you are a researcher, partner organisation, donor, journalist, or aspiring youth leader — we'd love to hear from you.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        image="/meeting time.jpeg"
+        icon={MessageSquare}
+        eyebrow="Get In Touch"
+        title="Connect With Our Global Team"
+        subtitle="Whether you are a researcher, partner organisation, donor, journalist, or aspiring youth leader — we'd love to hear from you."
+        breadcrumbs={[{ label: "Contact" }]}
+      />
 
       <section className="py-20 bg-[#F6FBF8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">

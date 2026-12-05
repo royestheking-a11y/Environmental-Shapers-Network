@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { PageHero } from "../components/layout/PageHero";
 import { motion } from "motion/react";
 import { ArrowRight, Leaf } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
@@ -23,27 +24,14 @@ export default function AllPrograms() {
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      {/* Hero */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0B5D3F] to-[#173B63]" />
-        <div className="absolute inset-0 opacity-10" style={{
-          backgroundImage: "radial-gradient(circle at 20% 50%, #4CAF50 0%, transparent 50%), radial-gradient(circle at 80% 50%, #D6A95A 0%, transparent 50%)"
-        }} />
-        <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white text-sm font-bold px-5 py-2 rounded-full mb-6 uppercase tracking-wider">
-              <Leaf size={14} />
-              Our Programs
-            </div>
-            <h1 className="text-white mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 900 }}>
-              Programs That Drive<br />Real Environmental Change
-            </h1>
-            <p className="text-white/70 text-lg max-w-xl mx-auto">
-              Integrated program areas working across ecosystems, communities, and policy to address the world's most pressing environmental challenges.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        image="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={Leaf}
+        eyebrow="Our Programs"
+        title="Programs That Drive Real Environmental Change"
+        subtitle="Integrated program areas working across ecosystems, communities, and policy to address the world's most pressing environmental challenges."
+        breadcrumbs={[{ label: "Programs" }]}
+      />
 
       {/* Category Filter */}
       <div className="max-w-6xl mx-auto px-6 py-10">

@@ -1,7 +1,8 @@
 import { useState, useMemo } from "react";
+import { PageHero } from "../components/layout/PageHero";
 import { useParams, Link } from "react-router";
 import { motion } from "motion/react";
-import { Calendar, Clock, ChevronRight, ArrowLeft, ArrowRight, Share2, BookOpen, Tag, User, Check, Copy } from "lucide-react";
+import { Calendar, Clock, ChevronRight, ArrowLeft, ArrowRight, Share2, BookOpen, Tag, User, Check, Copy, Newspaper } from "lucide-react";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
 import { useFirestoreData } from "../../lib/useFirestore";
 
@@ -218,29 +219,19 @@ export default function NewsArticle() {
 
   return (
     <div className="bg-white min-h-screen">
-      {/* Hero */}
-      <section className="relative h-[55vh] min-h-[420px] flex items-end overflow-hidden">
-        <ImageWithFallback src={article.image} alt={article.title} className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a0e]/95 via-[#0a1a0e]/60 to-transparent" />
-        <div className="relative z-10 max-w-4xl mx-auto px-6 pb-14 w-full">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="flex items-center gap-2 text-sm text-white/60 mb-4">
-              <Link to="/" className="hover:text-white transition-colors">Home</Link>
-              <ChevronRight size={14} />
-              <Link to="/media-center" className="hover:text-white transition-colors">Media Center</Link>
-              <ChevronRight size={14} />
-              <span className="text-white/80 truncate max-w-xs">{article.category}</span>
-            </div>
-            <span className="inline-block text-white text-xs font-bold px-3 py-1.5 rounded-full mb-4" style={{ backgroundColor: color }}>{article.category}</span>
-            <h1 className="text-white mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.6rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.15 }}>{article.title}</h1>
-            <div className="flex flex-wrap items-center gap-4 text-white/70 text-sm">
-              <span className="flex items-center gap-1.5"><User size={14} /> {article.author}</span>
-              <span className="flex items-center gap-1.5"><Calendar size={14} /> {article.date}</span>
-              <span className="flex items-center gap-1.5"><Clock size={14} /> {article.readTime}</span>
-            </div>
-          </motion.div>
+      <PageHero
+        image={article.image}
+        icon={Newspaper}
+        eyebrow={article.category}
+        title={article.title}
+        breadcrumbs={[{ label: "Media Center", href: "/media-center" }, { label: article.category }]}
+      >
+        <div className="flex flex-wrap items-center gap-4 text-white/70 text-sm">
+          <span className="flex items-center gap-1.5"><User size={14} /> {article.author}</span>
+          <span className="flex items-center gap-1.5"><Calendar size={14} /> {article.date}</span>
+          <span className="flex items-center gap-1.5"><Clock size={14} /> {article.readTime}</span>
         </div>
-      </section>
+      </PageHero>
 
       {/* Article Body */}
       <div className="max-w-4xl mx-auto px-6 py-16">

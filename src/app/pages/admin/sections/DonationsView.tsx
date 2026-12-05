@@ -13,6 +13,7 @@ import {
 
 import { useFirestoreData, saveFirestoreData, fetchFirestoreData } from "../../../../lib/useFirestore";
 import { logAdminActivity } from "../../../../lib/activityLogger";
+import { FundraisingGoalsEditor } from "./FundraisingGoalsEditor";
 
 export function getInitialDonations() {
   return [
@@ -386,6 +387,8 @@ export function DonationsView() {
           </button>
         </div>
       </div>
+
+      <FundraisingGoalsEditor />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">

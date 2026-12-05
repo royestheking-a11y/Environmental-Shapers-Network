@@ -12,7 +12,7 @@ export function FAQSection() {
   const [openId, setOpenId] = useState<number | null>(1);
 
   return (
-    <section ref={ref} className="py-24 bg-white relative">
+    <section ref={ref} className="py-24 bg-[#F6FBF8] relative">
       <div className="max-w-4xl mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -39,7 +39,7 @@ export function FAQSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`border rounded-2xl overflow-hidden transition-all duration-300 ${openId === faq.id ? "bg-[#F6FBF8] border-[#4CAF50]/30 shadow-md" : "bg-white border-gray-100 hover:border-gray-200"}`}
+              className={`border rounded-2xl overflow-hidden transition-all duration-300 ${openId === faq.id ? "bg-white border-[#4CAF50]/30 shadow-md" : "bg-white border-gray-100 hover:border-gray-200"}`}
             >
               <button
                 onClick={() => setOpenId(openId === faq.id ? null : faq.id)}

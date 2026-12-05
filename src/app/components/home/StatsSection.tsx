@@ -64,7 +64,7 @@ export function StatsSection() {
         foundCO2 = true;
       }
       return true;
-    });
+    }).slice(0, 4);
   }, [statsRaw]);
 
   return (
@@ -75,7 +75,7 @@ export function StatsSection() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-flow-col lg:auto-cols-fr gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {stats.map((stat, i) => {
             const Icon = resolveIcon(stat.iconName);
             return (
@@ -98,7 +98,7 @@ export function StatsSection() {
                   </div>
                   <div className="text-xs sm:text-sm font-bold text-gray-800 mb-1 leading-snug line-clamp-2">{stat.label}</div>
                 </div>
-                <div className="text-[11px] sm:text-xs text-gray-400 leading-tight mt-1 line-clamp-3">{stat.description}</div>
+                <div className="text-[11px] sm:text-xs text-gray-400 leading-tight mt-1 line-clamp-2">{stat.description}</div>
               </motion.div>
             );
           })}

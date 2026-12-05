@@ -54,17 +54,18 @@ export function WhoWeAreSection() {
 
   return (
     <section className="py-0 bg-white overflow-hidden">
-      {/* Editorial label bar */}
-      <div className="bg-[#F6FBF8] border-b border-[#4CAF50]/15 py-3.5 px-6">
-        <div className="max-w-7xl mx-auto flex items-center gap-3">
-          <span className="text-[#4CAF50] text-xs font-black uppercase tracking-[0.3em]">{story.tagline || "Who We Are"}</span>
-          <div className="flex-1 h-px bg-[#4CAF50]/20" />
-          <span className="text-gray-400 text-xs font-medium">{story.subtagline || `Est. 2019 · ${countriesCount} Countries`}</span>
-        </div>
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid lg:grid-cols-[1fr_480px] gap-12 lg:gap-20 py-16 lg:py-24 items-start">
+        {/* Section label */}
+        <div className="flex items-center gap-3 pt-16 lg:pt-24">
+          <span className="inline-flex items-center gap-2 bg-[#4CAF50]/10 text-[#0B5D3F] text-xs font-black uppercase tracking-[0.25em] px-4 py-2 rounded-full border border-[#4CAF50]/20">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4CAF50]" />
+            {story.tagline || "Who We Are"}
+          </span>
+          <div className="flex-1 h-px bg-[#4CAF50]/20" />
+          <span className="text-gray-400 text-xs font-medium whitespace-nowrap">{story.subtagline || `Est. 2019 · ${countriesCount} Countries`}</span>
+        </div>
+
+        <div className="grid lg:grid-cols-[1fr_480px] gap-12 lg:gap-20 pt-10 lg:pt-12 pb-16 lg:pb-24 items-start">
 
           {/* ─── LEFT: Story + Proof Points ─── */}
           <motion.div
@@ -201,40 +202,6 @@ export function WhoWeAreSection() {
               </Link>
             </div>
           </motion.div>
-        </div>
-      </div>
-
-      {/* Bottom 4-pillar accent bar */}
-      <div className="border-t border-gray-100 bg-[#F6FBF8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            {[
-              { icon: "Target", label: "Science-Led", desc: "Every action grounded in peer-reviewed research" },
-              { icon: "HandHeart", label: "Community First", desc: "Local ownership in every project we run" },
-              { icon: "Shield", label: "Radical Transparency", desc: "Full financial & impact data, always open" },
-              { icon: "Globe2", label: "Global South Led", desc: "70%+ leadership from most-affected nations" },
-            ].map((p, i) => {
-              const Icon = resolveIcon(p.icon);
-              return (
-                <motion.div
-                  key={p.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="flex gap-3 items-start group"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-[#0B5D3F]/10 flex items-center justify-center shrink-0 group-hover:bg-[#0B5D3F] transition-colors">
-                    <Icon size={16} className="text-[#0B5D3F] group-hover:text-white transition-colors" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-gray-900 text-xs mb-0.5">{p.label}</div>
-                    <div className="text-gray-400 text-[11px] leading-relaxed">{p.desc}</div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
         </div>
       </div>
     </section>

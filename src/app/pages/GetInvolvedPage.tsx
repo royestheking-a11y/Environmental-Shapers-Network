@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PageHero as SharedPageHero } from "../components/layout/PageHero";
 import { useLocation, Link } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -63,36 +64,19 @@ function SuccessCard({ title, sub, onReset }: { title: string; sub: string; onRe
   );
 }
 
-function PageHero({ title, sub, image, icon: Icon }: { title: string; sub: string; image: string; icon: React.ElementType }) {
+function PageHero({ title, sub, image, icon }: { title: string; sub: string; image: string; icon: React.ElementType }) {
   return (
-    <section className="relative h-72 flex items-end overflow-hidden">
-      <img src={image} alt={title} className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a0e]/92 via-[#0a1a0e]/50 to-transparent" />
-      <div className="relative z-10 max-w-6xl mx-auto px-6 pb-10 w-full">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-[#4CAF50]/25 flex items-center justify-center">
-              <Icon size={20} className="text-[#4CAF50]" />
-            </div>
-            <span className="text-[#4CAF50] text-sm font-bold uppercase tracking-wider">Get Involved</span>
-          </div>
-          <h1 className="text-white mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 800 }}>{title}</h1>
-          <p className="text-white/70 max-w-xl">{sub}</p>
-        </motion.div>
-      </div>
-    </section>
+    <SharedPageHero
+      title={title}
+      subtitle={sub}
+      image={image}
+      icon={icon}
+      eyebrow="Get Involved"
+      breadcrumbs={[{ label: "Get Involved" }, { label: title }]}
+    />
   );
 }
 
-function Breadcrumb({ current }: { current: string }) {
-  return (
-    <div className="flex items-center gap-2 text-sm text-gray-400 mb-8">
-      <Link to="/" className="hover:text-[#0B5D3F] transition-all">Home</Link>
-      <ChevronRight size={14} />
-      <span className="text-gray-700 font-medium">{current}</span>
-    </div>
-  );
-}
 
 function StatCard({ value, label }: { value: string; label: string }) {
   return (
@@ -190,7 +174,6 @@ function VolunteerPage() {
     <div className="bg-[#F6FBF8] min-h-screen">
       <PageHero title={content.heroTitle} sub={content.heroSub} image={content.heroImage} icon={Heart} />
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <Breadcrumb current="Volunteer" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">
           {(content.stats || defaultVolunteerPageContent.stats).map((st) => {
             return <StatCard key={st.label} value={st.val} label={st.label} />;
@@ -365,7 +348,6 @@ function PartnerPage() {
     <div className="bg-[#F6FBF8] min-h-screen">
       <PageHero title="Partner With ESN" sub="Build a meaningful partnership that drives environmental impact at scale." image="https://images.unsplash.com/photo-1521791136064-7986c2920216?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400" icon={Handshake} />
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <Breadcrumb current="Partner With Us" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">
           {[["80+", "Active Partners"], ["$18M+", "Partner Funding 2025"], ["45", "Corporate Partners"], ["12", "Government Partners"]].map(([v, l]) => <StatCard key={l} value={v} label={l} />)}
         </div>
@@ -499,7 +481,6 @@ function MembershipPage() {
     <div className="bg-[#F6FBF8] min-h-screen">
       <PageHero title="ESN Membership" sub="Join our global community of environmental changemakers and amplify your impact." image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400" icon={Users} />
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <Breadcrumb current="Membership" />
         <div className="text-center mb-12">
           <div className="text-[#4CAF50] text-sm font-bold uppercase tracking-wider mb-2">Choose Your Tier</div>
           <h2 className="text-gray-900 mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.5rem, 3vw, 2.2rem)", fontWeight: 800 }}>ESN Membership Plans</h2>
@@ -607,7 +588,6 @@ function CampusPage() {
         icon={BookOpen}
       />
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <Breadcrumb current="Campus Chapters" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">
           {(activeSettings.stats || defaultCampusChaptersSettings.stats).map((st: any) => (
             <StatCard key={st.label} value={st.val} label={st.label} />
@@ -875,7 +855,6 @@ function CareersPage() {
     <div className="bg-[#F6FBF8] min-h-screen">
       <PageHero title="Career Opportunities" sub="Join a team of passionate people working to protect our planet." image="https://images.unsplash.com/photo-1497366216548-37526070297c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400" icon={Briefcase} />
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <Breadcrumb current="Careers" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">
           {[["120+", "Team Members"], ["25+", "Open Roles"], ["35", "Countries Hiring"], ["4.8/5", "Glassdoor Rating"]].map(([v, l]) => <StatCard key={l} value={v} label={l} />)}
         </div>
@@ -1093,75 +1072,33 @@ function GlobalRepresentativePage() {
   };
 
   return (
-    <div className="pt-28 pb-20 bg-[#F6FBF8]">
-      {/* Hero */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
-        <div className="flex items-center gap-2 text-xs text-gray-600 mb-6">
-          <Link to="/" className="hover:text-[#0B5D3F]">Home</Link>
-          <ChevronRight size={12} />
-          <Link to="/volunteer" className="hover:text-[#0B5D3F]">Get Involved</Link>
-          <ChevronRight size={12} />
-          <span className="text-[#0B5D3F] font-semibold">Global Representatives</span>
-        </div>
+    <div className="pb-20 bg-[#F6FBF8]">
+      <SharedPageHero
+        image={settings.image || "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"}
+        icon={Globe2}
+        eyebrow={settings.badge || "Global Leadership Network"}
+        title={<>{settings.title || "Lead Environmental Action in"}{" "}<span className="text-[#4CAF50]">{settings.highlightedTitle || "Your Country"}</span></>}
+        subtitle={settings.subtitle
+          ? settings.subtitle.replace(/\b\d+\+?\s*nations\b/gi, `${countryCount} nations`)
+          : `Environmental Shapers Network appoints dedicated Country & Regional Representatives across ${countryCount} nations. As an official ESN Representative, you will lead national initiatives, coordinate youth volunteers, and represent your region on global environmental stages.`}
+        breadcrumbs={[{ label: "Get Involved", href: "/volunteer" }, { label: "Global Representatives" }]}
+      />
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-[#E8F5E9] text-[#0B5D3F] text-xs font-bold px-4 py-2 rounded-full mb-6 uppercase tracking-wider">
-              <Globe2 size={13} /> {settings.badge || "Global Leadership Network"}
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A3D2A] leading-tight mb-6" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-              {settings.title || "Lead Environmental Action in"}{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B5D3F] to-[#4CAF50]">
-                {settings.highlightedTitle || "Your Country"}
-              </span>
-            </h1>
-            <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-8">
-              {settings.subtitle
-                ? settings.subtitle.replace(/\b\d+\+?\s*nations\b/gi, `${countryCount} nations`)
-                : `Environmental Shapers Network appoints dedicated Country & Regional Representatives across ${countryCount} nations. As an official ESN Representative, you will lead national initiatives, coordinate youth volunteers, and represent your region on global environmental stages.`}
-            </p>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {(settings.stats || defaultGlobalRepsSettings.stats).map((s: any) => {
-                const isRepStat = s.label?.toLowerCase().includes("rep") || s.label?.toLowerCase().includes("countr");
-                const displayVal = isRepStat ? `${countryCount}` : s.val;
-                return (
-                  <div key={s.label} className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm text-center">
-                    <div className="text-2xl font-black text-[#0B5D3F]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                      {displayVal}
-                    </div>
-                    <div className="text-xs text-gray-500 font-medium mt-1">{s.label}</div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
-              <img
-                src={
-                  settings.image ||
-                  "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900"
-                }
-                alt="ESN Global Representatives Collaboration"
-                className="w-full h-80 lg:h-[450px] object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-xl border border-gray-100 hidden sm:flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#4CAF50]/15 flex items-center justify-center">
-                <Globe2 size={24} className="text-[#4CAF50]" />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-gray-900">
-                  {settings.floatingBadgeTitle || "Official Representation"}
+      {/* Stats */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 mb-16">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {(settings.stats || defaultGlobalRepsSettings.stats).map((s: any) => {
+            const isRepStat = s.label?.toLowerCase().includes("rep") || s.label?.toLowerCase().includes("countr");
+            const displayVal = isRepStat ? `${countryCount}` : s.val;
+            return (
+              <div key={s.label} className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm text-center">
+                <div className="text-2xl font-black text-[#0B5D3F]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                  {displayVal}
                 </div>
-                <div className="text-xs text-gray-600">
-                  {settings.floatingBadgeSub || "UN & COP Credentialed Network"}
-                </div>
+                <div className="text-xs text-gray-500 font-medium mt-1">{s.label}</div>
               </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
 

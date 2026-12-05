@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { PageHero as SharedPageHero } from "../components/layout/PageHero";
 import { useLocation, Link } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -11,22 +12,16 @@ import { initialTeamMembers, AboutTeamMember } from "./admin/sections/AboutPageA
 import { defaultAuditReports, defaultReportsSettings } from "./admin/sections/ReportsAdminView";
 import { getInitialStats, StatItem } from "./admin/sections/StatsAdminView";
 
-function PageHero({ title, sub, image }: { title: string; sub: string; image: string }) {
+function PageHero({ title, sub, image, icon }: { title: string; sub: string; image: string; icon?: React.ElementType }) {
   return (
-    <section className="relative py-28 bg-gradient-to-br from-[#0B5D3F] via-[#0E4733] to-[#173B63] overflow-hidden text-white">
-      <div className="absolute inset-0">
-        <img src={image} alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0B5D3F]/70 to-[#173B63]/70" />
-      </div>
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="text-white mb-4 text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-            {title}
-          </h1>
-          <p className="text-white/80 text-base sm:text-lg max-w-xl leading-relaxed">{sub}</p>
-        </motion.div>
-      </div>
-    </section>
+    <SharedPageHero
+      title={title}
+      subtitle={sub}
+      image={image}
+      icon={icon}
+      eyebrow="Organization"
+      breadcrumbs={[{ label: "About", href: "/about" }, { label: title }]}
+    />
   );
 }
 
@@ -55,17 +50,6 @@ const awards = [
   { year: "2023", title: "Ocean Guardian Award", org: "Ocean Conservancy", category: "Marine Conservation", img: "https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&q=80&w=600" },
 ];
 
-function Breadcrumb({ current }: { current: string }) {
-  return (
-    <div className="flex items-center gap-2 text-sm text-gray-400 mb-8">
-      <Link to="/" className="hover:text-[#0B5D3F] transition-colors">Home</Link>
-      <ChevronRight size={14} />
-      <Link to="/about" className="hover:text-[#0B5D3F] transition-colors">Organization</Link>
-      <ChevronRight size={14} />
-      <span className="text-gray-700 font-medium">{current}</span>
-    </div>
-  );
-}
 
 function OurTeamPage() {
   const [teamData] = useFirestoreData<AboutTeamMember[]>("esn_about_team", initialTeamMembers);
@@ -89,11 +73,11 @@ function OurTeamPage() {
     <div className="bg-[#F6FBF8] min-h-screen">
       <PageHero
         title="Our Global Team"
+        icon={Users}
         sub="Meet the scientists, strategists, and grassroots leaders driving environmental action across 80+ nations."
         image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400"
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-        <Breadcrumb current="Our Team" />
 
         {/* Top metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">
@@ -370,9 +354,8 @@ function BoardPage() {
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      <PageHero title="Board & Governance" sub="Our governance structure ensures accountability, transparency, and strategic excellence across every initiative." image="https://images.unsplash.com/photo-1553484771-047a44eee27b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400" />
+      <PageHero icon={Shield} title="Board & Governance" sub="Our governance structure ensures accountability, transparency, and strategic excellence across every initiative." image="https://images.unsplash.com/photo-1553484771-047a44eee27b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400" />
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <Breadcrumb current="Board & Governance" />
         <div className="grid md:grid-cols-2 gap-10 mb-14">
           <div>
             <div className="text-[#4CAF50] text-sm font-bold uppercase tracking-wider mb-3">Governance</div>
@@ -498,12 +481,12 @@ function ReportsPage() {
       )}
 
       <PageHero
+        icon={FileText}
         title={settings.heroTitle || "Annual Reports & Publications"}
         sub={settings.heroSub || "Transparent reporting on our environmental impact, finances, and organizational performance."}
         image={settings.heroImage || "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400"}
       />
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <Breadcrumb current="Annual Reports" />
 
         {/* 3 Transparency Rating Badges */}
         <div className="grid md:grid-cols-3 gap-5 mb-12">
@@ -634,9 +617,8 @@ function AwardsPage() {
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      <PageHero title="Awards & Recognition" sub="Global recognition for our impact, innovation, and commitment to environmental excellence." image="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400" />
+      <PageHero icon={Award} title="Awards & Recognition" sub="Global recognition for our impact, innovation, and commitment to environmental excellence." image="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400" />
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <Breadcrumb current="Awards & Recognition" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">
           {[
             [awardsCount, "International Awards"],

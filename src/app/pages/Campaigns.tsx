@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { PageHero } from "../components/layout/PageHero";
 import { motion } from "motion/react";
 import { ArrowRight, Target, Users, Calendar, Megaphone, Heart } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
@@ -24,38 +25,28 @@ export default function Campaigns() {
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      {/* Hero */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0B5D3F] via-[#0a3d28] to-[#173B63]" />
-        <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#4CAF50]/10 blur-3xl" />
-        <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white text-sm font-bold px-5 py-2 rounded-full mb-6 uppercase tracking-wider">
-              <Megaphone size={14} />
-              Active Campaigns
+      <PageHero
+        image="https://images.unsplash.com/photo-1540575467063-178a50c2df87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={Megaphone}
+        eyebrow="Active Campaigns"
+        title="Join the Movement. Drive Real Impact."
+        subtitle="Every campaign is a targeted community effort delivering measurable on-the-ground outcomes in our global environmental projects."
+        breadcrumbs={[{ label: "Programs", href: "/programs" }, { label: "Campaigns" }]}
+      >
+        <div className="flex items-center gap-8 sm:gap-10 flex-wrap">
+          {[
+            ["140K+", "Campaign Supporters"],
+            [projectCount, "Active Projects"],
+            [countriesCount, "Countries Active"],
+            ["1B+", "Lives Impacted"]
+          ].map(([v, l]) => (
+            <div key={l}>
+              <div className="text-white text-2xl font-black" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{v}</div>
+              <div className="text-white/60 text-xs">{l}</div>
             </div>
-            <h1 className="text-white mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 900 }}>
-              Join the Movement.<br />Drive Real Impact.
-            </h1>
-            <p className="text-white/70 text-lg max-w-xl mx-auto mb-10">
-              Every campaign is a targeted community effort delivering measurable on-the-ground outcomes in our global environmental projects.
-            </p>
-            <div className="flex items-center justify-center gap-10 flex-wrap">
-              {[
-                ["140K+", "Campaign Supporters"],
-                [projectCount, "Active Projects"],
-                [countriesCount, "Countries Active"],
-                ["1B+", "Lives Impacted"]
-              ].map(([v, l]) => (
-                <div key={l} className="text-center">
-                  <div className="text-white text-2xl font-black" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{v}</div>
-                  <div className="text-white/60 text-xs">{l}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+          ))}
         </div>
-      </section>
+      </PageHero>
 
       <div className="max-w-6xl mx-auto px-6 py-16">
         {/* Active Campaigns */}

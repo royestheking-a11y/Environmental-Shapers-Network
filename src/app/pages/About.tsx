@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { PageHero } from "../components/layout/PageHero";
 import { motion, useInView, AnimatePresence } from "motion/react";
 import { Link } from "react-router";
 import {
@@ -7,11 +8,11 @@ import {
   ArrowRight, Quote, MapPin, ExternalLink, Check, Zap, BookOpen, Sun,
   X, ArrowUpRight, Sparkles
 } from "lucide-react";
-import * as LucideIcons from "lucide-react";
+import { resolveIcon as resolveIconLazy } from "../../lib/resolveIcon";
+import { HelpCircle } from "lucide-react";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
 import { useFirestoreData } from "../../lib/useFirestore";
 import { getInitialStats, StatItem } from "./admin/sections/StatsAdminView";
-import { getInitialMissionValues, MissionValue } from "./admin/sections/MissionAdminView";
 import {
   initialHeroData, initialStoryData, initialMilestones, initialTeamMembers,
   initialVisionMissionData, initialGlobalPresenceData,
@@ -20,8 +21,7 @@ import {
 } from "./admin/sections/AboutPageAdminView";
 
 export function resolveIcon(name: string) {
-  const Icon = (LucideIcons as any)[name];
-  return Icon || LucideIcons.HelpCircle;
+  return resolveIconLazy(name, HelpCircle);
 }
 
 
@@ -37,21 +37,6 @@ const recognitions = [
   { title: "Fast Company World Changing Ideas", year: "2024", desc: "Recognized for our open-source environmental monitoring platform." },
 ];
 
-function FallingLeaf({ delay, x }: { delay: number; x: number }) {
-  return (
-    <motion.div
-      className="absolute pointer-events-none z-10"
-      style={{ left: `${x}%`, top: "-5%" }}
-      animate={{ y: ["0vh", "105vh"], x: [0, 40, -20, 30], rotate: [0, 180, 360] }}
-      transition={{ duration: 12 + delay, delay, repeat: Infinity, ease: "linear" }}
-    >
-      <svg width="18" height="18" viewBox="0 0 24 24">
-        <path d="M12 2C6 2 2 8 2 14s4 8 10 8 10-6 10-8S18 2 12 2z" fill="#4CAF50" opacity="0.55" />
-      </svg>
-    </motion.div>
-  );
-}
-
 function formatNumber(n: number): string {
   if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
   if (n >= 1000) return (n / 1000).toFixed(0) + "K";
@@ -66,7 +51,6 @@ export default function About() {
   const [storyData] = useFirestoreData<AboutStoryData>("esn_about_story", initialStoryData);
   const [milestonesData] = useFirestoreData<AboutMilestone[]>("esn_about_milestones", initialMilestones);
   const [teamData] = useFirestoreData<AboutTeamMember[]>("esn_about_team", initialTeamMembers);
-  const [valuesData] = useFirestoreData<MissionValue[]>("esn_mission_admin", getInitialMissionValues());
   const [statsData] = useFirestoreData<StatItem[]>("esn_stats_admin", getInitialStats());
   const [visionMissionData] = useFirestoreData<AboutVisionMissionData>("esn_about_vision_mission", initialVisionMissionData);
   const [presenceData] = useFirestoreData<AboutGlobalPresenceData>("esn_about_global_presence", initialGlobalPresenceData);
@@ -83,25 +67,13 @@ export default function About() {
     s.label.toLowerCase().includes("nation") ||
     s.iconName === "Globe2"
   );
-  const communitiesStat = statsList.find(s =>
-    s.label.toLowerCase().includes("communit") ||
-    s.label.toLowerCase().includes("chapter")
-  );
 
   const formattedTrees = treeStat ? `${formatNumber(treeStat.value)}${treeStat.suffix !== undefined ? treeStat.suffix : "+"}` : "2.4M+";
   const formattedCountries = countriesStat ? `${formatNumber(countriesStat.value)}${countriesStat.suffix !== undefined ? countriesStat.suffix : "+"}` : "190+";
-  const formattedCommunities = communitiesStat ? `${formatNumber(communitiesStat.value)}${communitiesStat.suffix !== undefined ? communitiesStat.suffix : "+"}` : "12K+";
 
   const currentYear = new Date().getFullYear();
   const yearsOfImpactNumber = Math.max(currentYear - 2019, 7);
   const yearsOfImpact = `${yearsOfImpactNumber} Yrs`;
-
-  const heroStatCards = [
-    { v: formattedCountries, l: countriesStat?.label || "Countries", icon: Globe2 },
-    { v: formattedTrees, l: treeStat?.label || "Trees Planted", icon: TreePine },
-    { v: formattedCommunities, l: communitiesStat?.label || "Communities", icon: Users },
-    { v: yearsOfImpact, l: "Of Impact", icon: Calendar },
-  ];
 
   const storyStatBadges = [
     { v: formattedCountries, l: "Countries" },
@@ -131,169 +103,17 @@ export default function About() {
   const advisorTeamList = teamData.filter(t => t.category === "Advisor");
   const [selectedMember, setSelectedMember] = useState<AboutTeamMember | null>(null);
 
-  // Interactive click-to-grow plants state
-  const [plants, setPlants] = useState<{ id: number; x: number; y: number }[]>([]);
-
-  const handleHeroClick = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest('button, a')) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const newPlant = { id: Date.now(), x, y };
-    setPlants(prev => [...prev, newPlant]);
-    setTimeout(() => {
-      setPlants(prev => prev.filter(p => p.id !== newPlant.id));
-    }, 4000);
-  };
-
   return (
-    <div className="pt-20 overflow-x-hidden">
+    <div className="overflow-x-hidden">
 
-      {/* ── Hero ─────────────────────────────────────────────────────────────── */}
-      <section 
-        onClick={handleHeroClick}
-        className="relative min-h-[90vh] flex items-center bg-gradient-to-br from-[#071a0f] via-[#0B5D3F] to-[#173B63] overflow-hidden cursor-crosshair"
-      >
-        {/* Click-spawned interactive plants */}
-        <AnimatePresence>
-          {plants.map(plant => (
-            <motion.div
-              key={plant.id}
-              initial={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.5 } }}
-              className="absolute z-[100] pointer-events-none"
-              style={{ left: plant.x, top: plant.y, x: "-50%", y: "-100%" }}
-            >
-              <svg width="110" height="150" viewBox="0 0 80 100" fill="none" className="drop-shadow-[0_0_30px_rgba(76,175,80,0.6)]">
-                <defs>
-                  <linearGradient id="stemGradAbout" x1="0%" y1="100%" x2="0%" y2="0%">
-                    <stop offset="0%" stopColor="#2E7D32" />
-                    <stop offset="100%" stopColor="#81C784" />
-                  </linearGradient>
-                  <linearGradient id="leafGradLeftAbout" x1="100%" y1="100%" x2="0%" y2="0%">
-                    <stop offset="0%" stopColor="#4CAF50" />
-                    <stop offset="100%" stopColor="#C8E6C9" />
-                  </linearGradient>
-                  <linearGradient id="leafGradRightAbout" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#388E3C" />
-                    <stop offset="100%" stopColor="#A5D6A7" />
-                  </linearGradient>
-                </defs>
-                <motion.path d="M40 100 Q35 55 40 10" stroke="url(#stemGradAbout)" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, ease: "easeOut" }} />
-                <motion.g style={{ transformOrigin: "38px 80px" }} initial={{ scale: 0, opacity: 0 }} animate={{ scale: 0.75, opacity: 1 }} transition={{ delay: 0.2, type: "spring", stiffness: 350, damping: 15 }}>
-                  <path d="M38 80 C55 80, 60 65, 55 55 C45 60, 38 70, 38 80 Z" fill="url(#leafGradRightAbout)"/>
-                  <path d="M38 80 Q45 70 52 58" stroke="#1B5E20" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
-                </motion.g>
-                <motion.g style={{ transformOrigin: "37px 60px" }} initial={{ scale: 0, opacity: 0 }} animate={{ scale: 0.7, opacity: 1 }} transition={{ delay: 0.35, type: "spring", stiffness: 350, damping: 15 }}>
-                  <path d="M37 60 C20 60, 15 45, 20 35 C30 40, 37 50, 37 60 Z" fill="url(#leafGradLeftAbout)"/>
-                  <path d="M37 60 Q27 50 23 39" stroke="#1B5E20" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
-                </motion.g>
-                <motion.g style={{ transformOrigin: "40px 40px" }} initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.5, type: "spring", stiffness: 350, damping: 15 }}>
-                  <path d="M40 40 C60 40, 70 20, 65 10 C50 15, 40 25, 40 40 Z" fill="url(#leafGradRightAbout)" />
-                  <path d="M40 40 Q55 25 62 14" stroke="#1B5E20" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
-                </motion.g>
-                <motion.g style={{ transformOrigin: "40px 20px" }} initial={{ scale: 0, opacity: 0 }} animate={{ scale: 0.9, opacity: 1 }} transition={{ delay: 0.65, type: "spring", stiffness: 350, damping: 15 }}>
-                  <path d="M40 20 C20 20, 10 10, 15 0 C25 5, 40 10, 40 20 Z" fill="url(#leafGradLeftAbout)" />
-                  <path d="M40 20 Q25 10 17 3" stroke="#1B5E20" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
-                </motion.g>
-                <motion.circle cx="60" cy="15" r="2.5" fill="#A5D6A7" initial={{ scale: 0, opacity: 0, y: 10 }} animate={{ scale: [0, 1, 0], opacity: [0, 1, 0], y: -8 }} transition={{ delay: 0.5, duration: 1.5, ease: "easeInOut" }} />
-                <motion.circle cx="15" cy="30" r="2" fill="#C8E6C9" initial={{ scale: 0, opacity: 0, y: 8 }} animate={{ scale: [0, 1, 0], opacity: [0, 1, 0], y: -12 }} transition={{ delay: 0.7, duration: 1.2, ease: "easeInOut" }} />
-                <motion.circle cx="35" cy="5" r="2.5" fill="#E8F5E9" initial={{ scale: 0, opacity: 0, y: 15 }} animate={{ scale: [0, 1, 0], opacity: [0, 1, 0], y: -15 }} transition={{ delay: 0.85, duration: 1.4, ease: "easeInOut" }} />
-                <motion.circle cx="65" cy="55" r="1.5" fill="#81C784" initial={{ scale: 0, opacity: 0, y: 10 }} animate={{ scale: [0, 1, 0], opacity: [0, 1, 0], y: -10 }} transition={{ delay: 0.4, duration: 1.2, ease: "easeInOut" }} />
-              </svg>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-
-        {/* Background image */}
-        <div className="absolute inset-0">
-          <img
-            src="/Climate Reality Leadership Corps Training | Representing Bangladesh.jpeg"
-            alt=""
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0B5D3F]/60 to-[#071a0f]/80" />
-        </div>
-
-        {/* Falling Leaves */}
-        {[1.5, 3, 0, 4.5, 2, 6].map((delay, i) => (
-          <FallingLeaf key={i} delay={delay} x={10 + i * 15} />
-        ))}
-
-        {/* Floating particles */}
-        {Array.from({ length: 16 }, (_, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full bg-[#4CAF50]/40 z-10"
-            style={{
-              width: 3 + (i % 4),
-              height: 3 + (i % 4),
-              left: `${(i * 6.5) % 100}%`,
-              top: `${(i * 7.3) % 100}%`,
-            }}
-            animate={{ y: [0, -30, 0], opacity: [0.3, 0.8, 0.3] }}
-            transition={{ duration: 4 + i * 0.4, delay: i * 0.3, repeat: Infinity, ease: "easeInOut" }}
-          />
-        ))}
-
-        {/* Decorative orbs */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-[#4CAF50]/15 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#D6A95A]/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#173B63]/20 rounded-full blur-3xl" />
-
-        <div className="relative w-full max-w-7xl mx-auto px-6 py-24">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left text */}
-            <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-              <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-xs font-bold px-4 py-2 rounded-full mb-8 uppercase tracking-widest">
-                <Leaf size={12} className="text-[#4CAF50]" /> {heroData?.foundedText || "Founded 2019 · Dhaka, Bangladesh"}
-              </div>
-              <h1 className="text-white mb-6 leading-tight" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                {heroData?.title1 || "Shaping the World's"}<br />
-                <span className="text-[#4CAF50]">{heroData?.title2 || "Environmental Future"}</span>
-              </h1>
-              <p className="text-white/75 text-xl leading-relaxed mb-8 max-w-lg">
-                {heroData?.description || "We are a global movement of scientists, advocates, and community leaders united by one conviction: a healthy planet is not a privilege — it is the foundation of human dignity."}
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link to="/projects" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3.5 rounded-full font-semibold hover:bg-[#43a047] transition-all hover:scale-105 shadow-lg shadow-[#4CAF50]/30">
-                  See Our Work <ArrowRight size={16} />
-                </Link>
-                <Link to="/donate" className="inline-flex items-center gap-2 bg-white/10 border border-white/30 text-white px-7 py-3.5 rounded-full font-semibold hover:bg-white/20 transition-all">
-                  Support the Mission
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* Right — stat cards grid */}
-            <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="grid grid-cols-2 gap-4">
-              {heroStatCards.map((s, i) => (
-                <motion.div
-                  key={s.l}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.4 + i * 0.1 }}
-                  className="bg-white/10 border border-white/15 backdrop-blur-md rounded-3xl p-6 text-center hover:bg-white/15 transition-all"
-                >
-                  <div className="w-12 h-12 bg-[#4CAF50]/20 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                    <s.icon size={22} className="text-[#4CAF50]" />
-                  </div>
-                  <div className="text-3xl font-black text-white mb-1" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{s.v}</div>
-                  <div className="text-white/60 text-sm font-medium">{s.l}</div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40">
-          <span className="text-xs tracking-widest uppercase">Scroll to explore</span>
-          <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.8, repeat: Infinity }} className="w-5 h-8 border-2 border-white/30 rounded-full flex items-center justify-center">
-            <div className="w-1 h-2 bg-white/50 rounded-full" />
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        image="/Climate Reality Leadership Corps Training | Representing Bangladesh.jpeg"
+        icon={Leaf}
+        eyebrow={heroData?.foundedText || "Founded 2019 · Dhaka, Bangladesh"}
+        title={<>{heroData?.title1 || "Shaping the World's"}{" "}<span className="text-[#4CAF50]">{heroData?.title2 || "Environmental Future"}</span></>}
+        subtitle={heroData?.description || "We are a global movement of scientists, advocates, and community leaders united by one conviction: a healthy planet is not a privilege — it is the foundation of human dignity."}
+        breadcrumbs={[{ label: "About Us" }]}
+      />
 
       {/* ── Who We Are ─────────────────────────────────────────────────────── */}
       <section className="py-0 bg-white overflow-hidden">
@@ -381,85 +201,48 @@ export default function About() {
               transition={{ duration: 0.7, delay: 0.15 }}
               className="order-1 lg:order-2 relative"
             >
-              {/* Main image */}
-              <div className="rounded-3xl overflow-hidden shadow-2xl shadow-[#0B5D3F]/15 h-[320px] sm:h-[400px] lg:h-[520px] relative">
-                <ImageWithFallback
-                  src="/canada conference.jpeg"
-                  alt="ESN conference"
-                  className="w-full h-full object-cover"
-                />
-                {/* Gradient overlay with stat */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071a0f]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <div className="flex gap-3 flex-wrap">
+              <div className="flex flex-col gap-4">
+                {/* Main image */}
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-[#0B5D3F]/15 h-[300px] sm:h-[380px] lg:h-[420px]">
+                  <ImageWithFallback
+                    src="/canada conference.jpeg"
+                    alt="ESN at an international climate conference"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071a0f]/30 via-transparent to-transparent" />
+
+                  {/* Recognition badge — sits inside the photo */}
+                  <div className="absolute top-4 left-4 flex items-center gap-2.5 bg-white/95 backdrop-blur-sm rounded-2xl pl-2 pr-4 py-2 shadow-lg">
+                    <div className="w-9 h-9 bg-[#D6A95A]/15 rounded-xl flex items-center justify-center shrink-0">
+                      <Award size={17} className="text-[#D6A95A]" />
+                    </div>
+                    <div className="leading-tight">
+                      <div className="font-bold text-gray-900 text-sm">UN Recognized</div>
+                      <div className="text-[11px] text-gray-500">ECOSOC Special Status</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Secondary image + stats */}
+                <div className="grid grid-cols-5 gap-4">
+                  <div className="col-span-2 rounded-2xl overflow-hidden shadow-lg shadow-[#0B5D3F]/10 min-h-[140px]">
+                    <ImageWithFallback
+                      src="/represent bangladesh.jpeg"
+                      alt="ESN representing Bangladesh"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="col-span-3 rounded-2xl bg-gradient-to-br from-[#0B5D3F] to-[#0A3D2A] p-4 sm:p-5 grid grid-cols-3 items-center divide-x divide-white/15 shadow-lg shadow-[#0B5D3F]/20">
                     {storyStatBadges.map((s) => (
-                      <div key={s.l} className="bg-white/15 backdrop-blur-md border border-white/20 rounded-xl px-4 py-2.5 text-center">
-                        <div className="text-white font-black text-lg leading-none" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{s.v}</div>
-                        <div className="text-white/70 text-[10px] font-semibold mt-0.5 uppercase tracking-wider">{s.l}</div>
+                      <div key={s.l} className="text-center px-1">
+                        <div className="text-white font-black text-xl sm:text-2xl leading-none" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{s.v}</div>
+                        <div className="text-[#A5D6A7] text-[10px] sm:text-[11px] font-semibold mt-1.5 uppercase tracking-wider leading-tight">{s.l}</div>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
-
-              {/* Floating secondary image */}
-              <div className="absolute -bottom-6 -right-3 lg:-right-8 w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-4 border-white shadow-2xl z-10">
-                <ImageWithFallback
-                  src="/represent bangladesh.jpeg"
-                  alt="ESN Bangladesh team"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Floating award badge */}
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-5 -left-3 lg:-left-6 bg-white rounded-2xl p-4 shadow-2xl border border-[#D6A95A]/20 z-10"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 bg-gradient-to-br from-[#D6A95A]/20 to-[#D6A95A]/5 rounded-xl flex items-center justify-center shrink-0">
-                    <Award size={20} className="text-[#D6A95A]" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-gray-900 text-sm whitespace-nowrap">UN Recognized</div>
-                    <div className="text-[11px] text-gray-500 whitespace-nowrap">ECOSOC Special Status</div>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Margin bottom on mobile for floating elements */}
-              <div className="h-8 lg:h-0" />
             </motion.div>
-          </div>
-        </div>
-
-        {/* Bottom accent bar — Key pillars */}
-        <div className="border-t border-gray-100 bg-[#F6FBF8]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {valuesData.slice(0, 4).map((p, i) => (
-                <motion.div
-                  key={p.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex gap-4 items-start group"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-[#0B5D3F]/10 flex items-center justify-center shrink-0 group-hover:bg-[#0B5D3F] transition-colors">
-                    {(() => {
-                      const Icon = resolveIcon(p.iconName || "");
-                      return <Icon size={18} className="text-[#0B5D3F] group-hover:text-white transition-colors" />;
-                    })()}
-                  </div>
-                  <div>
-                    <div className="font-bold text-gray-900 text-sm mb-0.5">{p.title}</div>
-                    <div className="text-gray-500 text-xs leading-relaxed">{p.description}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -1178,36 +961,42 @@ export default function About() {
       </section>
 
       {/* ── Final CTA ─────────────────────────────────────────────────────────── */}
-      <section className="relative py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#071a0f] via-[#0B5D3F] to-[#173B63]" />
-        <div className="absolute inset-0 opacity-10">
-          <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&auto=format&q=60&w=800" alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-        </div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#4CAF50]/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#D6A95A]/10 rounded-full blur-3xl" />
+      <section className="py-20 sm:py-24 bg-[#F6FBF8]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0B5D3F] to-[#0A3D2A] px-6 py-12 sm:px-12 lg:px-16 lg:py-16 shadow-2xl shadow-[#0B5D3F]/20"
+          >
+            <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#4CAF50]/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -left-16 w-64 h-64 bg-[#D6A95A]/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative max-w-4xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-xs font-bold px-4 py-2 rounded-full mb-8 uppercase tracking-widest">
-              <Leaf size={12} className="text-[#4CAF50]" /> Join the Movement
-            </div>
-            <h2 className="text-white mb-6 leading-tight">
-              The Planet Needs<br />
-              <span className="text-[#4CAF50]">Your Chapter</span> in This Story
-            </h2>
-            <p className="text-white/70 text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
-              Whether you volunteer on the ground, support us financially, or advocate in your community — there is a role for every committed person in this movement.
-            </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Link to="/volunteer" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#43a047] transition-all hover:scale-105 shadow-lg shadow-[#4CAF50]/30">
-                Become a Volunteer <ArrowRight size={16} />
-              </Link>
-              <Link to="/donate" className="inline-flex items-center gap-2 bg-[#D6A95A] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#c49a4a] transition-all hover:scale-105 shadow-lg shadow-[#D6A95A]/30">
-                Donate to ESN
-              </Link>
-              <Link to="/contact" className="inline-flex items-center gap-2 bg-white/10 border border-white/30 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/20 transition-all">
-                Partner With Us
-              </Link>
+            <div className="relative grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-center">
+              <div>
+                <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-white text-xs font-bold px-4 py-2 rounded-full mb-6 uppercase tracking-widest">
+                  <Leaf size={12} className="text-[#4CAF50]" /> Join the Movement
+                </div>
+                <h2 className="text-white mb-4 leading-tight" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                  The Planet Needs <span className="text-[#81C784]">Your Chapter</span> in This Story
+                </h2>
+                <p className="text-white/70 text-lg leading-relaxed max-w-xl">
+                  Whether you volunteer on the ground, support us financially, or advocate in your community — there is a role for every committed person in this movement.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <Link to="/volunteer" className="group flex items-center justify-between gap-3 bg-[#4CAF50] text-white px-6 py-4 rounded-2xl font-semibold hover:bg-[#43a047] transition-all shadow-lg shadow-black/10">
+                  Become a Volunteer <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link to="/donate" className="group flex items-center justify-between gap-3 bg-white text-[#0B5D3F] px-6 py-4 rounded-2xl font-semibold hover:bg-[#F6FBF8] transition-all">
+                  Support ESN <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link to="/contact" className="group flex items-center justify-between gap-3 bg-white/10 border border-white/20 text-white px-6 py-4 rounded-2xl font-semibold hover:bg-white/15 transition-all">
+                  Partner With Us <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
             </div>
           </motion.div>
         </div>

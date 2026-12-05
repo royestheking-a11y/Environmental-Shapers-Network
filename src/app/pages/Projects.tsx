@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PageHero } from "../components/layout/PageHero";
 import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router";
 import { MapPin, Filter, Search, ExternalLink, Calendar, Users, Target, Leaf, TreePine, Droplets, Wind, Sun, Mountain, Globe2 } from "lucide-react";
@@ -26,22 +27,15 @@ export default function Projects() {
   });
 
   return (
-    <div className="pt-20">
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0B5D3F] to-[#173B63] py-20">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white text-sm font-semibold px-5 py-2 rounded-full mb-6">
-              <MapPin size={14} />
-              Our Projects
-            </div>
-            <h1 className="text-white mb-4">{projectCount} Projects Worldwide</h1>
-            <p className="text-white/70 text-lg max-w-xl mx-auto">
-              From forest restoration to marine conservation — explore our global portfolio of environmental impact projects.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        image="https://images.unsplash.com/photo-1511497584788-876760111969?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={MapPin}
+        eyebrow="Our Projects"
+        title={`${projectCount} Projects Worldwide`}
+        subtitle="From forest restoration to marine conservation — explore our global portfolio of environmental impact projects."
+        breadcrumbs={[{ label: "Projects" }]}
+      />
 
       {/* Filters */}
       <section className="sticky top-20 z-30 bg-white border-b border-gray-100 py-4 shadow-sm">

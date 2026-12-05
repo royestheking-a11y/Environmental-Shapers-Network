@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { Link } from "react-router";
-import { ArrowRight, Heart, Leaf, Target, Users, Calendar } from "lucide-react";
+import { ArrowRight, Heart, Target, Users, Calendar } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getInitialCampaigns, Campaign } from "../../pages/admin/sections/CampaignsView";
 import { useFirestoreData } from "../../../lib/useFirestore";
@@ -138,7 +138,7 @@ export function CampaignsSection() {
                       className="flex-1 text-center py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white transition-all duration-300 hover:opacity-95 shadow-xs flex items-center justify-center gap-1.5"
                       style={{ backgroundColor: campaign.color }}
                     >
-                      <Heart size={14} fill="currentColor" /> Donate Now
+                      <Heart size={14} fill="currentColor" /> Support Now
                     </Link>
                     <Link
                       to={`/donate?campaign=${encodeURIComponent(campaign.title)}`}
@@ -153,34 +153,6 @@ export function CampaignsSection() {
             );
           })}
         </RollingCarousel>
-
-        {/* Campaign CTA Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-14 bg-gradient-to-r from-[#0B5D3F] to-[#173B63] rounded-3xl p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6"
-        >
-          <div className="flex items-start gap-5">
-            <div className="w-16 h-16 bg-white/15 rounded-2xl flex items-center justify-center shrink-0">
-              <Leaf size={30} className="text-[#4CAF50]" />
-            </div>
-            <div>
-              <h3 className="text-white mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                Start Your Own Campaign
-              </h3>
-              <p className="text-white/70 max-w-md">
-                Have a local environmental idea? We provide the platform, tools, and global network to turn your vision into action.
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/partner"
-            className="shrink-0 bg-[#4CAF50] hover:bg-[#43a047] text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-green-500/30"
-          >
-            Launch a Campaign
-          </Link>
-        </motion.div>
       </div>
     </section>
   );

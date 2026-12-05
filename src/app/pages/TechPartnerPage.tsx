@@ -1,58 +1,28 @@
 import { motion } from "motion/react";
+import { PageHero } from "../components/layout/PageHero";
 import { ChevronRight, Code, ExternalLink, Mail, Monitor, Smartphone, Server } from "lucide-react";
 import { Link } from "react-router";
 
 export default function TechPartnerPage() {
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      {/* Hero Section */}
-      <section className="relative pt-40 pb-20 bg-gradient-to-br from-[#0B5D3F] via-[#173B63] to-[#0a1a0e] overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
-          </svg>
+      <PageHero
+        image="https://images.unsplash.com/photo-1451187580459-43490279c0fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={Code}
+        eyebrow="Technology Partner"
+        title="Digital Excellence for Global Impact"
+        subtitle="The Environmental Shapers Network platform was engineered and designed by Rizqara Tech, bringing premium digital experiences to the forefront of environmental action."
+        breadcrumbs={[{ label: "Technology Partner" }]}
+      >
+        <div className="inline-flex items-center gap-4 bg-white/10 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/15">
+          <img src="/logo-white.png" alt="ESN" className="h-9 w-auto object-contain" />
+          <span className="text-white/40 text-xl">×</span>
+          <img src="/rizqaratech.png" alt="Rizqara Tech" className="h-9 w-auto object-contain" />
         </div>
-        
-        <div className="max-w-6xl mx-auto px-6 relative z-10 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-sm font-bold px-5 py-2 rounded-full mb-6 uppercase tracking-wider backdrop-blur-md">
-              <Code size={14} /> Technology Partner
-            </div>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-10">
-              <div className="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 shadow-2xl">
-                <img src="/logo-white.png" alt="ESN" className="h-16 w-auto object-contain" />
-              </div>
-              <div className="text-white/40 font-light text-2xl hidden md:block">×</div>
-              <div className="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 shadow-2xl">
-                <img src="/rizqaratech.png" alt="Rizqara Tech" className="h-16 w-auto object-contain" />
-              </div>
-            </div>
-            
-            <h1 className="text-white mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(2rem, 4vw, 3.5rem)", fontWeight: 900 }}>
-              Digital Excellence for Global Impact
-            </h1>
-            <p className="text-white/70 max-w-2xl mx-auto text-lg">
-              The Environmental Shapers Network platform was engineered and designed by Rizqara Tech, 
-              bringing premium digital experiences to the forefront of environmental action.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      </PageHero>
 
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="flex items-center gap-2 text-sm text-gray-400 mb-12">
-          <Link to="/" className="hover:text-[#0B5D3F] transition-all">Home</Link>
-          <ChevronRight size={14} />
-          <span className="text-gray-700 font-medium">Technology Partner</span>
-        </div>
-
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
           <div>
             <div className="text-[#4CAF50] text-sm font-bold uppercase tracking-wider mb-2">About Our Partner</div>

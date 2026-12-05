@@ -19,6 +19,7 @@ const ProgramPage = lazy(() => import("./pages/ProgramPage"));
 const OrganizationPage = lazy(() => import("./pages/OrganizationPage"));
 const GetInvolvedPage = lazy(() => import("./pages/GetInvolvedPage"));
 const AllPrograms = lazy(() => import("./pages/AllPrograms"));
+const Methodology = lazy(() => import("./pages/Methodology"));
 const Campaigns = lazy(() => import("./pages/Campaigns"));
 const KnowledgeHub = lazy(() => import("./pages/KnowledgeHub"));
 const MediaCenter = lazy(() => import("./pages/MediaCenter"));
@@ -46,10 +47,11 @@ export const router = createBrowserRouter([
       { path: "thematic-areas", Component: ThematicAreaPage },
       { path: "thematic-areas/:area", Component: ThematicAreaPage },
       // Methodology / What We Do
-      { path: "what-we-do", Component: Home },
+      { path: "what-we-do", Component: Methodology },
       // Programs
       { path: "programs", Component: AllPrograms },
       { path: "programs/youth", Component: YouthEngagement },
+      { path: "programs/methodology", Component: Methodology },
       { path: "programs/:program", Component: ProgramPage },
       { path: "insights", Component: ProgramPage },
       { path: "events", Component: ProgramPage },

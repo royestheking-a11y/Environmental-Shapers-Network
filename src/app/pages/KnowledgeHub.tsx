@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { PageHero } from "../components/layout/PageHero";
 import { Link } from "react-router";
 import { motion } from "motion/react";
 import {
@@ -131,48 +132,32 @@ export default function KnowledgeHub() {
         </div>
       )}
 
-      {/* Hero */}
-      <section className="relative py-28 bg-gradient-to-br from-[#0B5D3F] via-[#0E4733] to-[#173B63] overflow-hidden text-white">
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{ backgroundImage: "radial-gradient(circle at 70% 30%, #4CAF50, transparent 60%)" }}
-        />
-        <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white text-xs font-bold px-4 py-2 rounded-full mb-6 uppercase tracking-wider">
-              <BookOpen size={14} />
-              {settings.badge || "Open Access Knowledge Hub"}
-            </div>
-            <h1
-              className="text-white mb-4 text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight whitespace-pre-line"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              {settings.title || "Evidence for a\nSustainable Planet"}
-            </h1>
-            <p className="text-white/80 text-base sm:text-lg max-w-xl mb-8 leading-relaxed">
-              {settings.subtitle ||
-                "Access ESN's open-access repository of peer-reviewed research, policy recommendations, community toolkits, and climate datasets."}
-            </p>
-            <div className="flex items-center max-w-lg bg-white rounded-2xl p-2 gap-3 shadow-xl">
-              <Search size={18} className="text-gray-400 ml-2 shrink-0" />
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={settings.searchPlaceholder || "Search publications, topics, SDGs…"}
-                className="flex-1 bg-transparent outline-none text-gray-800 text-sm font-medium"
-              />
-              {search && (
-                <button onClick={() => setSearch("")} className="text-gray-400 hover:text-gray-600 text-xs px-2">
-                  Clear
-                </button>
-              )}
-              <button className="bg-[#0B5D3F] text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#0a5237] transition-all shadow-md">
-                Search
-              </button>
-            </div>
-          </motion.div>
+      <PageHero
+        image={(settings as any).heroImage || "https://images.unsplash.com/photo-1532094349884-543bc11b234d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"}
+        icon={BookOpen}
+        eyebrow={settings.badge || "Open Access Knowledge Hub"}
+        title={<span className="whitespace-pre-line">{settings.title || "Evidence for a\nSustainable Planet"}</span>}
+        subtitle={settings.subtitle || "Access ESN's open-access repository of peer-reviewed research, policy recommendations, community toolkits, and climate datasets."}
+        breadcrumbs={[{ label: "Resources" }, { label: "Knowledge Hub" }]}
+      >
+        <div className="flex items-center max-w-lg bg-white rounded-2xl p-2 gap-3 shadow-xl">
+          <Search size={18} className="text-gray-400 ml-2 shrink-0" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={settings.searchPlaceholder || "Search publications, topics, SDGs…"}
+            className="flex-1 bg-transparent outline-none text-gray-800 text-sm font-medium"
+          />
+          {search && (
+            <button onClick={() => setSearch("")} className="text-gray-400 hover:text-gray-600 text-xs px-2">
+              Clear
+            </button>
+          )}
+          <button className="bg-[#0B5D3F] text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#0a5237] transition-all shadow-md">
+            Search
+          </button>
         </div>
-      </section>
+      </PageHero>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
         {/* Stats */}

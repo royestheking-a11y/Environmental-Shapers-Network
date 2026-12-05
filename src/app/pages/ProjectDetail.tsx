@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router";
+import { PageHero } from "../components/layout/PageHero";
 import { motion } from "motion/react";
 import {
   MapPin, Calendar, Users, Target, ChevronRight, ArrowLeft,
@@ -482,44 +483,34 @@ export default function ProjectDetail() {
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      {/* Hero */}
-      <section className="relative h-[70vh] min-h-[500px] flex items-end overflow-hidden">
-        <ImageWithFallback src={project.img} alt={project.title} className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a0e]/95 via-[#0a1a0e]/50 to-transparent" />
-        <div className="relative z-10 max-w-6xl mx-auto px-6 pb-14 w-full">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-sm text-white/60 mb-5">
-              <Link to="/" className="hover:text-white transition-colors">Home</Link>
-              <ChevronRight size={14} />
-              <Link to="/projects" className="hover:text-white transition-colors">Projects</Link>
-              <ChevronRight size={14} />
-              <span className="text-white/80 truncate max-w-xs">{project.title}</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className={`text-xs font-bold px-3 py-1.5 rounded-full ${project.status === "Active" ? "bg-[#4CAF50] text-white" : "bg-gray-500 text-white"}`}>{project.status}</span>
-              <span className="bg-[#D6A95A] text-white text-xs font-bold px-3 py-1.5 rounded-full">{project.theme}</span>
-              <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full">{project.category}</span>
-              {project.programSlug && (
-                <Link
-                  to={`/programs/${project.programSlug}`}
-                  className="bg-[#0B5D3F]/90 hover:bg-[#0B5D3F] border border-emerald-400/40 text-emerald-100 hover:text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1 shadow-sm"
-                >
-                  <span>Program: {project.category}</span>
-                  <ChevronRight size={12} />
-                </Link>
-              )}
-            </div>
-            <h1 className="text-white mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.8rem, 5vw, 3.2rem)", fontWeight: 900 }}>{project.title}</h1>
-            <p className="text-white/80 text-lg mb-5 max-w-2xl">{project.tagline}</p>
-            <div className="flex flex-wrap items-center gap-6 text-sm text-white/70">
-              <span className="flex items-center gap-1.5"><MapPin size={14} className="text-[#4CAF50]" /> {project.location}</span>
-              <span className="flex items-center gap-1.5"><Calendar size={14} className="text-[#4CAF50]" /> Since {project.year}</span>
-              <span className="flex items-center gap-1.5"><Users size={14} className="text-[#4CAF50]" /> {project.volunteers.toLocaleString()} volunteers</span>
-            </div>
-          </motion.div>
+      <PageHero
+        image={project.img}
+        icon={MapPin}
+        eyebrow="ESN Project"
+        title={project.title}
+        subtitle={project.tagline}
+        breadcrumbs={[{ label: "Projects", href: "/projects" }, { label: project.title }]}
+      >
+        <div className="flex flex-wrap items-center gap-3 mb-5">
+          <span className={`text-xs font-bold px-3 py-1.5 rounded-full ${project.status === "Active" ? "bg-[#4CAF50] text-white" : "bg-gray-500 text-white"}`}>{project.status}</span>
+          <span className="bg-[#D6A95A] text-white text-xs font-bold px-3 py-1.5 rounded-full">{project.theme}</span>
+          <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full">{project.category}</span>
+          {project.programSlug && (
+            <Link
+              to={`/programs/${project.programSlug}`}
+              className="bg-[#0B5D3F]/90 hover:bg-[#0B5D3F] border border-emerald-400/40 text-emerald-100 hover:text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1 shadow-sm"
+            >
+              <span>Program: {project.category}</span>
+              <ChevronRight size={12} />
+            </Link>
+          )}
         </div>
-      </section>
+        <div className="flex flex-wrap items-center gap-6 text-sm text-white/70">
+          <span className="flex items-center gap-1.5"><MapPin size={14} className="text-[#4CAF50]" /> {project.location}</span>
+          <span className="flex items-center gap-1.5"><Calendar size={14} className="text-[#4CAF50]" /> Since {project.year}</span>
+          <span className="flex items-center gap-1.5"><Users size={14} className="text-[#4CAF50]" /> {project.volunteers.toLocaleString()} volunteers</span>
+        </div>
+      </PageHero>
 
       {/* Stats Bar */}
       <div className="bg-[#0B5D3F] py-6">

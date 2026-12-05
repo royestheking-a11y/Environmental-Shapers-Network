@@ -1,4 +1,5 @@
 import { useParams, Link, useLocation } from "react-router";
+import { PageHero } from "../components/layout/PageHero";
 import { motion, useInView } from "motion/react";
 import { useRef, useMemo, useState } from "react";
 import {
@@ -100,7 +101,7 @@ const programData: Record<string, {
     ],
     ctaTitle: "Support Forest Restoration",
     ctaDesc: "Fund a tree nursery, sponsor a planting campaign, or partner with us to restore critical landscapes.",
-    ctaLink1: { text: "Donate Now", url: "/donate" },
+    ctaLink1: { text: "Support Now", url: "/donate" },
     ctaLink2: { text: "Partner With Us", url: "/contact" }
   },
   "ocean-action": {
@@ -174,7 +175,7 @@ const programData: Record<string, {
     ],
     ctaTitle: "Power the Transition",
     ctaDesc: "Help us build solar micro-grids and provide clean energy access to those who need it most.",
-    ctaLink1: { text: "Donate for Energy", url: "/donate" },
+    ctaLink1: { text: "Support Clean Energy", url: "/donate" },
     ctaLink2: { text: "Learn More", url: "/about" }
   },
   "climate-adaptation": {
@@ -248,7 +249,7 @@ const programData: Record<string, {
     ],
     ctaTitle: "Protect Wildlife",
     ctaDesc: "Sponsor a community ranger or fund habitat protection initiatives.",
-    ctaLink1: { text: "Donate", url: "/donate" },
+    ctaLink1: { text: "Support Us", url: "/donate" },
     ctaLink2: { text: "Explore Campaigns", url: "/campaigns" }
   },
   "education": {
@@ -398,34 +399,16 @@ function StatCard({ value, label, i }: { value: string; label: string; i: number
   );
 }
 
-function HeroBlock({ heroImage, label, tagline, icon: Icon, breadcrumb }: any) {
+function HeroBlock({ heroImage, label, tagline, icon, breadcrumb }: any) {
   return (
-    <section className="relative h-[65vh] min-h-[420px] flex items-end overflow-hidden">
-      <div className="absolute inset-0">
-        <ImageWithFallback src={heroImage} alt={label} className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a0e]/90 via-[#0a1a0e]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1a0e]/60 to-transparent" />
-      </div>
-      <div className="relative z-10 max-w-6xl mx-auto px-6 pb-16 w-full">
-        <div className="flex items-center gap-2 text-white/60 text-sm mb-5">
-          <Link to="/" className="hover:text-white transition-colors">Home</Link>
-          <ChevronRight size={13} />
-          <span className="text-white/40">Programs</span>
-          <ChevronRight size={13} />
-          <span className="text-white">{label}</span>
-        </div>
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
-              <Icon size={24} className="text-[#4CAF50]" />
-            </div>
-            <span className="text-[#4CAF50] text-sm font-bold uppercase tracking-wider">{breadcrumb}</span>
-          </div>
-          <h1 className="text-white mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 800 }}>{label}</h1>
-          <p className="text-white/75 max-w-2xl" style={{ fontSize: "clamp(1rem, 1.5vw, 1.15rem)" }}>{tagline}</p>
-        </motion.div>
-      </div>
-    </section>
+    <PageHero
+      image={heroImage}
+      title={label}
+      subtitle={tagline}
+      icon={icon}
+      eyebrow={breadcrumb}
+      breadcrumbs={[{ label: "Programs", href: "/programs" }, { label }]}
+    />
   );
 }
 
@@ -1057,7 +1040,7 @@ export default function ProgramPage() {
       ],
       ctaTitle: baseProgram?.ctaTitle || `Support ${dbProgram.title}`,
       ctaDesc: baseProgram?.ctaDesc || `Help scale our ${dbProgram.title.toLowerCase()} initiatives across vulnerable regions.`,
-      ctaLink1: baseProgram?.ctaLink1 || { text: "Donate to Program", url: "/donate" },
+      ctaLink1: baseProgram?.ctaLink1 || { text: "Support This Program", url: "/donate" },
       ctaLink2: baseProgram?.ctaLink2 || { text: "Partner With Us", url: "/contact" }
     };
     return <GenericProgramPage d={dynamicData} />;

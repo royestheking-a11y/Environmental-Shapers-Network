@@ -6,7 +6,7 @@ import {
   Plus, Search, Edit3, Trash2, X, AlertTriangle, Download, CheckCircle2, Leaf,
   Calendar, Sparkles
 } from "lucide-react";
-import * as Icons from "lucide-react";
+import { resolveIcon as resolveIconLazy } from "../../../../lib/resolveIcon";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
 
 export interface ProgramStat {
@@ -239,8 +239,7 @@ const blankProgram: Omit<ProgramData, "id"> = {
 };
 
 export function resolveIcon(name: string) {
-  const Icon = (Icons as any)[name] || Leaf;
-  return Icon;
+  return resolveIconLazy(name);
 }
 
 export function ProgramsView() {

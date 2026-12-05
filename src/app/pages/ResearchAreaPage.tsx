@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router";
+import { PageHero } from "../components/layout/PageHero";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 import { ArrowRight, Leaf, Waves, Sun, Database, Users, Building, ChevronRight, Globe2, BookOpen, Download, FileText } from "lucide-react";
@@ -236,37 +237,14 @@ export default function ResearchAreaPage() {
 
   return (
     <div className="bg-[#F6FBF8]">
-      {/* Hero */}
-      <section className="relative h-[65vh] min-h-[450px] flex items-end overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={data.heroImage} alt={data.label} className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a0e]/90 via-[#0a1a0e]/50 to-transparent" />
-        </div>
-        <div className="relative z-10 max-w-6xl mx-auto px-6 pb-16 w-full">
-          <div className="flex items-center gap-2 text-white/60 text-sm mb-5">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight size={13} />
-            <span className="text-white/40">Research</span>
-            <ChevronRight size={13} />
-            <span className="text-white">{data.label}</span>
-          </div>
-
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-sm">
-                <Icon size={24} className="text-white" />
-              </div>
-              <span className="text-white/80 text-sm font-semibold uppercase tracking-wider">Research Area</span>
-            </div>
-            <h1 className="text-white mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(2rem, 4vw, 3.5rem)", fontWeight: 800 }}>
-              {data.label}
-            </h1>
-            <p className="text-white/80 max-w-2xl" style={{ fontSize: "clamp(1rem, 1.2vw, 1.15rem)" }}>
-              {data.tagline}
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        image={data.heroImage}
+        icon={Icon}
+        eyebrow="Research Area"
+        title={data.label}
+        subtitle={data.tagline}
+        breadcrumbs={[{ label: "Research & Policy", href: "/research" }, { label: data.label }]}
+      />
 
       <div className="max-w-6xl mx-auto px-6 py-16 flex flex-col gap-16">
         {/* Stats */}

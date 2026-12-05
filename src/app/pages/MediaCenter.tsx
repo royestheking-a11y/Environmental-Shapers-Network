@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { PageHero } from "../components/layout/PageHero";
 import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router";
 import {
@@ -180,32 +181,23 @@ export default function MediaCenter() {
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      {/* Hero */}
-      <section className="relative py-28 bg-gradient-to-br from-[#0B5D3F] via-[#0E4733] to-[#173B63] overflow-hidden text-white">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white text-xs font-bold px-4 py-2 rounded-full mb-6 uppercase tracking-wider">
-              <Camera size={14} className="text-[#4CAF50]" />
-              Official Press & Media Center
-            </div>
-            <h1 className="text-white mb-4 text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-              Press Imagery & Newsroom
-            </h1>
-            <p className="text-white/80 text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
-              High-resolution press photography, official conference delegations, news releases, and expert spokespeople for international journalists and media partners.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link to="/contact" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3.5 rounded-full font-bold text-sm hover:bg-[#43a047] transition-all hover:scale-105 shadow-lg shadow-[#4CAF50]/30">
-                Media Inquiries & Interviews <ArrowRight size={15} />
-              </Link>
-              <a href="#press-releases" className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white px-7 py-3.5 rounded-full font-bold text-sm transition-all">
-                View Press Releases <Newspaper size={15} />
-              </a>
-            </div>
-          </motion.div>
+      <PageHero
+        image="/Commonwealth Secretariat at COP27.jpeg"
+        icon={Camera}
+        eyebrow="Official Press & Media Center"
+        title="Press Imagery & Newsroom"
+        subtitle="High-resolution press photography, official conference delegations, news releases, and expert spokespeople for international journalists and media partners."
+        breadcrumbs={[{ label: "Resources" }, { label: "Media Center" }]}
+      >
+        <div className="flex flex-wrap gap-4">
+          <Link to="/contact" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3.5 rounded-full font-bold text-sm hover:bg-[#43a047] transition-all hover:scale-105 shadow-lg shadow-[#4CAF50]/30">
+            Media Inquiries & Interviews <ArrowRight size={15} />
+          </Link>
+          <a href="#press-releases" className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white px-7 py-3.5 rounded-full font-bold text-sm transition-all">
+            View Press Releases <Newspaper size={15} />
+          </a>
         </div>
-      </section>
+      </PageHero>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         {/* Quick Access Badges */}

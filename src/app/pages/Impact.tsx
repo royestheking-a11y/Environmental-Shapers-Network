@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
+import { PageHero } from "../components/layout/PageHero";
 import { Link } from "react-router";
 import { motion, useInView } from "motion/react";
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from "recharts";
@@ -100,22 +101,15 @@ export default function Impact() {
   const calcHectares = (calcTrees / 500).toFixed(1);
 
   return (
-    <div className="pt-20">
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-[#0B5D3F] to-[#173B63] py-20">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white text-sm font-semibold px-5 py-2 rounded-full mb-6">
-              <TrendingUp size={14} />
-              Impact Dashboard
-            </div>
-            <h1 className="text-white mb-4">Measuring Real Change</h1>
-            <p className="text-white/70 text-lg max-w-xl mx-auto">
-              Transparent, data-driven reporting of our environmental and social impact across all programs and geographies.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        image="https://images.unsplash.com/photo-1448375240586-882707db888b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={TrendingUp}
+        eyebrow="Impact Dashboard"
+        title="Measuring Real Change"
+        subtitle="Transparent, data-driven reporting of our environmental and social impact across all programs and geographies."
+        breadcrumbs={[{ label: "Impact" }]}
+      />
 
       {/* KPIs: 1-to-1 Unified with Admin & Homepage */}
       <section ref={ref} className="py-16 bg-white">

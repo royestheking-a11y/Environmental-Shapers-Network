@@ -29,14 +29,15 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            // Let Rollup split Lucide per icon so only the icons a page uses are loaded
+            if (id.includes('lucide-react')) {
+              return undefined;
+            }
             if (id.includes('firebase')) {
               return 'vendor-firebase';
             }
             if (id.includes('motion')) {
               return 'vendor-motion';
-            }
-            if (id.includes('lucide-react')) {
-              return 'vendor-icons';
             }
             if (id.includes('react-router') || id.includes('react-dom') || id.includes('react/')) {
               return 'vendor-react';

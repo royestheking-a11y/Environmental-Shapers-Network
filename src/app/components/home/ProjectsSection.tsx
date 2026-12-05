@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import {
-  MapPin, ArrowRight, Filter, Calendar, CheckCircle2,
+  MapPin, ArrowRight, Calendar, CheckCircle2,
   Sparkles, TreePine, Users, Building2
 } from "lucide-react";
 import { ImageWithFallback } from "../ui/ImageWithFallback";
@@ -23,66 +22,19 @@ const typeColors: Record<string, string> = {
 };
 
 export function ProjectsSection() {
-  const [activeTab, setActiveTab] = useState<"events" | "projects">("events");
   const [eventsList] = useFirestoreData<ESNEvent[]>("esn_events", getInitialEvents());
   const [projects] = useFirestoreData<Project[]>("esn_projects_admin", getInitialProjects());
   
-  const [activeEventCategory, setActiveEventCategory] = useState("All");
-  const [activeProjectCategory, setActiveProjectCategory] = useState("All");
-
-  const eventCategories = ["All", "Summit", "Field", "Webinar", "Gala", "Hackathon"];
-  const projectCategories = ["All", "Forest", "Ocean", "Climate", "Energy", "Community"];
-
   const rawEvents = eventsList && eventsList.length > 0 ? eventsList : getInitialEvents();
-  const filteredEvents = activeEventCategory === "All"
-    ? rawEvents
-    : rawEvents.filter((e) => (e.type || "").toLowerCase() === activeEventCategory.toLowerCase());
-
-  const filteredProjects = activeProjectCategory === "All"
-    ? projects
-    : projects.filter((p) => p.category === activeProjectCategory);
+  const filteredEvents = rawEvents;
+  const filteredProjects = projects;
 
   return (
     <section className="py-16 bg-[#F6FBF8] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
-        {/* Section View Mode Switcher Pill */}
-        <div className="flex items-center justify-center sm:justify-start mb-8">
-          <div className="inline-flex items-center bg-white p-1.5 rounded-full border border-gray-200/80 shadow-xs gap-1.5">
-            <button
-              onClick={() => setActiveTab("events")}
-              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 ${
-                activeTab === "events"
-                  ? "bg-[#0B5D3F] text-white shadow-md shadow-[#0B5D3F]/20"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100/70"
-              }`}
-            >
-              <Calendar size={14} className={activeTab === "events" ? "text-emerald-300" : "text-gray-500"} />
-              Featured Events
-              <span className={`text-[10px] px-2 py-0.5 rounded-full ${activeTab === "events" ? "bg-white/20 text-white" : "bg-emerald-100 text-[#0B5D3F]"}`}>
-                {rawEvents.length}
-              </span>
-            </button>
-            <button
-              onClick={() => setActiveTab("projects")}
-              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 ${
-                activeTab === "projects"
-                  ? "bg-[#0B5D3F] text-white shadow-md shadow-[#0B5D3F]/20"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100/70"
-              }`}
-            >
-              <MapPin size={14} className={activeTab === "projects" ? "text-emerald-300" : "text-gray-500"} />
-              Featured Projects
-              <span className={`text-[10px] px-2 py-0.5 rounded-full ${activeTab === "projects" ? "bg-white/20 text-white" : "bg-gray-100 text-gray-500"}`}>
-                {projects.length}
-              </span>
-            </button>
-          </div>
-        </div>
-
         {/* 1. Rolling Events Carousel (Highlighted Default) */}
-        {activeTab === "events" && (
-          <RollingCarousel
+        <RollingCarousel
             autoPlay={true}
             autoPlayInterval={4500}
             badge={
@@ -103,24 +55,6 @@ export function ProjectsSection() {
               >
                 All Events & Campaigns <ArrowRight size={16} />
               </Link>
-            }
-            subHeader={
-              <div className="flex items-center gap-2 flex-wrap">
-                <Filter size={15} className="text-gray-400 mr-1" />
-                {eventCategories.map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => setActiveEventCategory(cat)}
-                    className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                      activeEventCategory === cat
-                        ? "bg-[#0B5D3F] text-white shadow-md shadow-[#0B5D3F]/20"
-                        : "bg-white text-gray-600 hover:bg-[#0B5D3F]/10 hover:text-[#0B5D3F] border border-gray-200"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
             }
             itemClassName="w-[88vw] sm:w-[350px] md:w-[380px] shrink-0 snap-start"
           >
@@ -238,10 +172,9 @@ export function ProjectsSection() {
               );
             })}
           </RollingCarousel>
-        )}
 
         {/* 2. Rolling Projects Carousel */}
-        {activeTab === "projects" && (
+        <div className="mt-20">
           <RollingCarousel
             autoPlay={true}
             autoPlayInterval={5000}
@@ -263,24 +196,6 @@ export function ProjectsSection() {
               >
                 All Projects <ArrowRight size={16} />
               </Link>
-            }
-            subHeader={
-              <div className="flex items-center gap-2 flex-wrap">
-                <Filter size={15} className="text-gray-400 mr-1" />
-                {projectCategories.map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => setActiveProjectCategory(cat)}
-                    className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                      activeProjectCategory === cat
-                        ? "bg-[#0B5D3F] text-white shadow-lg shadow-[#0B5D3F]/20"
-                        : "bg-white text-gray-600 hover:bg-[#0B5D3F]/10 hover:text-[#0B5D3F] border border-gray-200"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
             }
             itemClassName="w-[88vw] sm:w-[350px] md:w-[380px] shrink-0 snap-start"
           >
@@ -349,7 +264,7 @@ export function ProjectsSection() {
               );
             })}
           </RollingCarousel>
-        )}
+        </div>
       </div>
     </section>
   );

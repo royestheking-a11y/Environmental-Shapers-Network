@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router";
+import { PageHero } from "../components/layout/PageHero";
 import { motion, useInView } from "motion/react";
 import { useRef, useState, useMemo } from "react";
 import { useFirestoreData } from "../../lib/useFirestore";
@@ -424,36 +425,27 @@ export default function ThematicAreaPage() {
     });
 
     return (
-      <div className="bg-[#F8FCF9] min-h-screen pt-28 pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Directory Hero */}
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#0A3D2A]/10 shadow-sm mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-[#0A3D2A]" />
-              <span className="text-[#0A3D2A] text-xs font-bold uppercase tracking-[0.2em]">
-                Strategic Focus Areas
-              </span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-serif font-black text-[#0A3D2A] mb-6 leading-tight">
-              Themes Driving Systemic Environmental Change
-            </h1>
-            <p className="text-gray-600 text-base sm:text-lg leading-relaxed font-normal">
-              Explore our nine core thematic pillars cutting across research, community action, innovation, and global policy.
-            </p>
-
-            {/* Search Bar */}
-            <div className="mt-8 relative max-w-md mx-auto">
-              <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search thematic areas, SDGs, or topics..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-gray-200 focus:outline-none focus:border-[#0A3D2A] text-sm shadow-sm"
-              />
-            </div>
+      <div className="bg-[#F8FCF9] min-h-screen pb-24">
+        <PageHero
+          image="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+          icon={Sparkles}
+          eyebrow="Strategic Focus Areas"
+          title="Themes Driving Systemic Environmental Change"
+          subtitle="Explore our nine core thematic pillars cutting across research, community action, innovation, and global policy."
+          breadcrumbs={[{ label: "Thematic Areas" }]}
+        >
+          <div className="relative max-w-md">
+            <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input
+              type="text"
+              placeholder="Search thematic areas, SDGs, or topics..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-gray-200 focus:outline-none focus:border-[#0A3D2A] text-sm shadow-xl text-gray-800"
+            />
           </div>
-
+        </PageHero>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
           {/* 9 Grid Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {filtered.map((item, idx) => {
@@ -502,48 +494,14 @@ export default function ThematicAreaPage() {
 
   return (
     <div className="bg-[#F8FCF9] min-h-screen">
-      {/* ─── Hero Section ─── */}
-      <section className="relative h-[72vh] min-h-[520px] flex items-end overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={data.heroImage} alt={data.label} className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#061E14]/95 via-[#061E14]/60 to-black/30" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#061E14]/80 to-transparent" />
-        </div>
-        
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-white/70 text-xs sm:text-sm mb-6 font-medium">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight size={13} />
-            <Link to="/thematic-areas" className="hover:text-white transition-colors">Thematic Areas</Link>
-            <ChevronRight size={13} />
-            <span className="text-emerald-400 font-bold">{data.label}</span>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="max-w-4xl"
-          >
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white">
-                <Icon size={24} />
-              </div>
-              <span className="text-emerald-300 text-xs sm:text-sm font-bold uppercase tracking-widest bg-emerald-950/60 px-3.5 py-1.5 rounded-full border border-emerald-500/30">
-                {data.tag}
-              </span>
-            </div>
-            
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-black text-white mb-4 leading-[1.15] tracking-tight">
-              {data.label}
-            </h1>
-            <p className="text-white/85 text-base sm:text-xl font-light leading-relaxed max-w-3xl">
-              {data.tagline}
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        image={data.heroImage}
+        icon={Icon}
+        eyebrow={data.tag}
+        title={data.label}
+        subtitle={data.tagline}
+        breadcrumbs={[{ label: "Thematic Areas", href: "/thematic-areas" }, { label: data.label }]}
+      />
 
       {/* ─── Main Content ─── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 flex flex-col gap-16 sm:gap-20">
@@ -732,7 +690,7 @@ export default function ThematicAreaPage() {
                 to="/donate" 
                 className="inline-flex items-center gap-2 bg-[#52C794] text-[#0A261B] px-8 py-4 rounded-full font-bold text-sm hover:bg-[#66e2ad] shadow-lg shadow-[#52C794]/30 hover:scale-105 transition-all"
               >
-                <Users size={16} /> Donate to This Theme
+                <Users size={16} /> Support This Theme
               </Link>
               <Link 
                 to="/contact" 

@@ -1,47 +1,12 @@
 import { useParams, Link, Navigate } from "react-router";
+import { PageHero as SharedPageHero } from "../components/layout/PageHero";
 import { useFirestoreData } from "../../lib/useFirestore";
 import { getInitialEvents, ESNEvent } from "./admin/sections/EventsView";
 import { Calendar, MapPin, Users, Clock, Video, Globe2, ArrowRight, ChevronRight, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
 
-function PageHero({ title, sub }: { title: string; sub: string }) {
-  return (
-    <section className="relative py-20 sm:py-24 bg-gradient-to-br from-[#0B5D3F] via-[#0E4733] to-[#173B63] overflow-hidden text-white">
-      <div className="absolute inset-0 opacity-20" style={{
-        backgroundImage: "radial-gradient(circle at 20% 50%, #4CAF50 0%, transparent 50%), radial-gradient(circle at 80% 50%, #D6A95A 0%, transparent 50%)"
-      }} />
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <div className="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-white text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider backdrop-blur-xs">
-            <Sparkles size={13} className="text-emerald-300" />
-            <span>ESN Events & Mobilizations</span>
-          </div>
-          <h1 className="text-white mb-4 text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-            {title}
-          </h1>
-          <p className="text-white/80 text-base sm:text-lg max-w-xl leading-relaxed">{sub}</p>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
 
-function Breadcrumb({ current, parents }: { current: string, parents?: {label: string, href: string}[] }) {
-  return (
-    <div className="flex items-center gap-2 text-sm text-gray-400 mb-8 flex-wrap">
-      <Link to="/" className="hover:text-[#0B5D3F] transition-colors">Home</Link>
-      <ChevronRight size={14} />
-      {parents?.map((p, i) => (
-        <div key={i} className="flex items-center gap-2">
-          <Link to={p.href} className="hover:text-[#0B5D3F] transition-colors">{p.label}</Link>
-          <ChevronRight size={14} />
-        </div>
-      ))}
-      <span className="text-gray-700 font-medium">{current}</span>
-    </div>
-  );
-}
 
 export default function EventDetail() {
   const { id } = useParams<{ id: string }>();
@@ -57,13 +22,16 @@ export default function EventDetail() {
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      <PageHero 
-        title={event.title} 
-        sub={`${event.type} • ${event.mode}`} 
+      <SharedPageHero
+        image={event.image}
+        icon={Calendar}
+        eyebrow="ESN Events & Mobilizations"
+        title={event.title}
+        subtitle={`${event.type} • ${event.mode}`}
+        breadcrumbs={[{ label: "Events", href: "/events" }, { label: event.title }]}
       />
 
       <div className="max-w-6xl mx-auto px-6 py-12">
-        <Breadcrumb current={event.title} parents={[{ label: "Events", href: "/events" }]} />
         
         <div className="grid lg:grid-cols-[1fr_350px] gap-12 mt-8">
           {/* Main Content */}

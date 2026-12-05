@@ -3,22 +3,22 @@ import { Link } from "react-router";
 import { useSettings } from "../../utils/useSettings";
 import { motion } from "motion/react";
 import {
-  MapPin, Phone, Mail, Globe, ArrowRight,
+  MapPin, Mail, Globe, ArrowRight,
   Twitter, Facebook, Instagram, Linkedin, Youtube,
   Leaf, TreePine, Heart
 } from "lucide-react";
 import { fetchFirestoreData, saveFirestoreData } from "../../../lib/useFirestore";
 const esnLogoWhite = "/logo-white.png";
 
-const sdgDetails: Record<number, { title: string; desc: string }> = {
-  6: { title: "Clean Water", desc: "Ensuring availability and sustainable management of water and sanitation for all." },
-  7: { title: "Clean Energy", desc: "Ensuring access to affordable, reliable, sustainable, and modern energy for all." },
-  11: { title: "Sustainable Cities", desc: "Making cities and human settlements inclusive, safe, resilient, and sustainable." },
-  12: { title: "Responsible Consumption", desc: "Ensuring sustainable consumption and production patterns." },
-  13: { title: "Climate Action", desc: "Taking urgent action to combat climate change and its impacts." },
-  14: { title: "Life Below Water", desc: "Conserving and sustainably using the oceans, seas, and marine resources." },
-  15: { title: "Life on Land", desc: "Protecting, restoring, and promoting sustainable use of terrestrial ecosystems." },
-  17: { title: "Partnerships", desc: "Strengthening the means of implementation for sustainable development." }
+const sdgDetails: Record<number, { title: string; desc: string; color: string }> = {
+  6: { title: "Clean Water", desc: "Ensuring availability and sustainable management of water and sanitation for all.", color: "#26BDE2" },
+  7: { title: "Clean Energy", desc: "Ensuring access to affordable, reliable, sustainable, and modern energy for all.", color: "#FCC30B" },
+  11: { title: "Sustainable Cities", desc: "Making cities and human settlements inclusive, safe, resilient, and sustainable.", color: "#FD9D24" },
+  12: { title: "Responsible Consumption", desc: "Ensuring sustainable consumption and production patterns.", color: "#BF8B2E" },
+  13: { title: "Climate Action", desc: "Taking urgent action to combat climate change and its impacts.", color: "#3F7E44" },
+  14: { title: "Life Below Water", desc: "Conserving and sustainably using the oceans, seas, and marine resources.", color: "#0A97D9" },
+  15: { title: "Life on Land", desc: "Protecting, restoring, and promoting sustainable use of terrestrial ecosystems.", color: "#56C02B" },
+  17: { title: "Partnerships", desc: "Strengthening the means of implementation for sustainable development.", color: "#19486A" }
 };
 
 function SDGIcon({ sdg }: { sdg: number }) {
@@ -30,8 +30,9 @@ function SDGIcon({ sdg }: { sdg: number }) {
       <button
         onClick={() => setOpen(!open)}
         onBlur={() => setOpen(false)}
-        className={`w-9 h-9 rounded-lg flex items-center justify-center text-xs font-bold transition-all duration-300 ${
-          open ? "bg-[#4CAF50] text-white border-transparent" : "bg-white/15 text-white/60 border border-white/10 hover:bg-white/25 hover:text-white"
+        style={{ backgroundColor: detail?.color }}
+        className={`w-9 h-9 rounded-lg flex items-center justify-center text-xs font-bold text-white transition-all duration-300 hover:scale-110 hover:brightness-110 ${
+          open ? "ring-2 ring-white ring-offset-2 ring-offset-[#0a1f14] scale-110" : ""
         }`}
       >
         {sdg}
@@ -46,7 +47,7 @@ function SDGIcon({ sdg }: { sdg: number }) {
         <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45" />
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-black text-white bg-[#4CAF50] px-2 py-0.5 rounded-full">
+            <span className="text-xs font-black text-white px-2 py-0.5 rounded-full" style={{ backgroundColor: detail?.color }}>
               SDG {sdg}
             </span>
           </div>
@@ -57,38 +58,6 @@ function SDGIcon({ sdg }: { sdg: number }) {
     </div>
   );
 }
-
-const footerLinks = {
-  Organization: [
-    { label: "About ESN", href: "/about" },
-    { label: "Our Team", href: "/our-team" },
-    { label: "Board & Governance", href: "/board" },
-    { label: "Thematic Focus Areas", href: "/thematic-areas" },
-    { label: "Annual Reports", href: "/reports" },
-    { label: "Awards & Recognition", href: "/awards" },
-  ],
-  Programs: [
-    { label: "All Programs", href: "/programs" },
-    { label: "Youth Development", href: "/programs/youth" },
-    { label: "Events & Campaigns", href: "/events" },
-    { label: "Research & Policy", href: "/research" },
-    { label: "Community Projects", href: "/projects" },
-  ],
-  "Get Involved": [
-    { label: "Volunteer", href: "/volunteer" },
-    { label: "Global Representatives", href: "/global-representatives" },
-    { label: "Membership", href: "/membership" },
-    { label: "Campus Chapters", href: "/campus-chapters" },
-    { label: "Partner With Us", href: "/partner" },
-    { label: "Career Opportunities", href: "/careers" },
-  ],
-  Resources: [
-    { label: "Knowledge Hub", href: "/knowledge-hub" },
-    { label: "Media Center", href: "/media-center" },
-    { label: "Impact Dashboard", href: "/impact" },
-    { label: "Contact Us", href: "/contact" },
-  ],
-};
 
 export function Footer() {
   const settings = useSettings();
@@ -129,19 +98,20 @@ export function Footer() {
   };
   
   return (
-    <footer className="relative bg-[#0a1f14] text-white overflow-hidden">
-      {/* Animated Mountains SVG */}
-      <div className="absolute top-0 left-0 right-0 overflow-hidden leading-none">
-        <svg viewBox="0 0 1440 120" className="w-full" preserveAspectRatio="none">
+    <footer className="relative text-white overflow-hidden bg-[#F6FBF8]">
+      {/* Mountains */}
+      <div className="leading-none -mb-px">
+        <svg viewBox="0 0 1440 120" className="w-full h-16 sm:h-20 lg:h-24 block" preserveAspectRatio="none" aria-hidden="true">
           <path
-            d="M0,80 L120,40 L240,70 L360,20 L480,60 L600,10 L720,50 L840,25 L960,55 L1080,15 L1200,45 L1320,30 L1440,60 L1440,0 L0,0 Z"
-            fill="#F6FBF8"
+            d="M0,80 L120,40 L240,70 L360,20 L480,60 L600,10 L720,50 L840,25 L960,55 L1080,15 L1200,45 L1320,30 L1440,60 L1440,120 L0,120 Z"
+            fill="#0a1f14"
           />
         </svg>
       </div>
 
+      <div className="relative bg-[#0a1f14]">
       {/* Newsletter Section */}
-      <div className="relative pt-24 pb-16 border-b border-white/10">
+      <div className="relative pt-10 sm:pt-12 lg:pt-14 pb-16 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -191,9 +161,9 @@ export function Footer() {
 
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_auto_1fr] gap-10 lg:gap-14 items-start">
           {/* Brand Column */}
-          <div className="lg:col-span-2">
+          <div>
             <img src={esnLogoWhite} alt="ESN" className="h-14 w-auto mb-6" />
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
               {settings.siteName} is a global platform for environmental action, innovation, and collaboration. {settings.tagline}
@@ -212,12 +182,17 @@ export function Footer() {
                 </a>
               ))}
             </div>
+          </div>
 
-            {/* Contact Info */}
-            <div className="mt-8 flex flex-col gap-3">
-              <div className="flex items-center gap-3 text-sm text-gray-400">
-                <MapPin size={15} className="text-[#4CAF50] shrink-0" />
-                <span>{settings.officeLocation || "Dhaka, Bangladesh & California, United States of America"}</span>
+          {/* Contact Info */}
+          <div>
+            <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+              Contact
+            </h4>
+            <div className="flex flex-col gap-3">
+              <div className="flex items-start lg:items-center gap-3 text-sm text-gray-400">
+                <MapPin size={15} className="text-[#4CAF50] shrink-0 mt-0.5 lg:mt-0" />
+                <span className="lg:whitespace-nowrap">{settings.officeLocation || "Dhaka, Bangladesh & California, United States of America"}</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-400">
                 <Mail size={15} className="text-[#4CAF50] shrink-0" />
@@ -228,8 +203,14 @@ export function Footer() {
                 <span>www.esnglobal.org</span>
               </div>
             </div>
+          </div>
 
-            <div className="mt-6 flex flex-col gap-2 text-sm text-gray-400 bg-white/5 p-4 rounded-xl border border-white/10">
+          {/* Organization Info */}
+          <div>
+            <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+              Organization
+            </h4>
+            <div className="flex flex-col gap-2 text-sm text-gray-400 bg-white/5 p-4 rounded-xl border border-white/10">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
                 <span className="text-gray-500">Organization:</span>
                 <span className="text-white font-medium text-left sm:text-right">{settings.siteName || "Environmental Shapers Network"}</span>
@@ -241,46 +222,6 @@ export function Footer() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
                 <span className="text-gray-500">User ID:</span>
                 <span className="text-white font-medium text-left sm:text-right">enviro.sn@gmail.com</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Link Columns & Payment Banner */}
-          <div className="lg:col-span-4 flex flex-col justify-between">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              {Object.entries(footerLinks).map(([title, links]) => (
-                <div key={title}>
-                  <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                    {title}
-                  </h4>
-                  <ul className="flex flex-col gap-3">
-                    {links.map((link) => (
-                      <li key={link.label}>
-                        <Link
-                          to={link.href}
-                          className="text-gray-400 hover:text-[#4CAF50] text-sm transition-colors duration-200 hover:translate-x-1 inline-block"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            {/* Secured Online Payment Banner */}
-            <div className="mt-8 pt-6 border-t border-white/10">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-3">
-                Secured Online Payment Gateways
-              </p>
-              <div className="rounded-xl overflow-hidden shadow-lg bg-white">
-                <img
-                  src="/payment-banner.webp"
-                  alt="Secured Online Payment Gateways - SSLCOMMERZ, Visa, MasterCard, AMEX, bKash, Rocket, Nagad"
-                  className="w-full h-auto block object-contain"
-                  loading="lazy"
-                />
               </div>
             </div>
           </div>
@@ -320,6 +261,7 @@ export function Footer() {
             Developed by <Link to="/tech-partner" className="text-[#4CAF50] hover:underline font-bold transition-all hover:text-[#43a047]">Rizqara Tech</Link>
           </div>
         </div>
+      </div>
       </div>
     </footer>
   );

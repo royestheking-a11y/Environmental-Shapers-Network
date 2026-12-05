@@ -49,7 +49,7 @@ export function FloatingAI() {
       return "Our Vision 2050 is ambitious! We aim to establish 5,000+ Net-Zero Communities, achieve total Climate Justice, and build a fully Restored Planet by 2050.";
     }
     if (/\b(donate|support|fund|give|money|contribute)\b/.test(text)) {
-      return "Thank you for your generosity! 100% of your contributions go toward our grassroots initiatives. You can support our ecosystem restoration projects by clicking the 'Donate' button in our main navigation bar.";
+      return "Thank you for your generosity! 100% of your contributions go toward our grassroots initiatives. You can support our ecosystem restoration projects by clicking the 'Support Us' button in our main navigation bar.";
     }
     if (/\b(team|who|people|members|staff|founder|advisor|bd team)\b/.test(text)) {
       return "Our network is led by global climate scientists, dedicated youth advocates, and specialized regional teams (like our BD Team in Bangladesh). We are also guided by world-renowned advisors like Prof. Johan Rockström.";

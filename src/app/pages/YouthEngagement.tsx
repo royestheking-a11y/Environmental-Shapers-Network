@@ -1,4 +1,5 @@
 import { YouthDevelopmentSection } from "../components/home/YouthDevelopmentSection";
+import { PageHero } from "../components/layout/PageHero";
 import { ArrowRight, CheckCircle, Users, Globe2, BookOpen, MapPin, ChevronRight, TreePine } from "lucide-react";
 import { Link } from "react-router";
 import { useFirestoreData } from "../../lib/useFirestore";
@@ -32,8 +33,15 @@ export default function YouthEngagement() {
   const typeColors: Record<string, string> = { Summit: "#0B5D3F", Campaign: "#4CAF50", Hackathon: "#173B63", Forum: "#1565C0", Delegation: "#E65100", Gala: "#D6A95A" };
 
   return (
-    <div className="pt-24">
-
+    <div>
+      <PageHero
+        image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={Users}
+        eyebrow="ESN Programs"
+        title="Youth Development"
+        subtitle="Empowering the next generation of climate leaders through leadership training, campus chapters, and hands-on environmental action."
+        breadcrumbs={[{ label: "Programs", href: "/programs" }, { label: "Youth Development" }]}
+      />
 
       {/* The existing youth stats and initiatives from the homepage */}
       <YouthDevelopmentSection />

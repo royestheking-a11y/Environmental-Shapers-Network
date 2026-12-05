@@ -1,4 +1,5 @@
 import { useLocation, Link } from "react-router";
+import { PageHero } from "../components/layout/PageHero";
 import { motion } from "motion/react";
 import { ChevronRight, Shield, FileText, Calendar, Cookie, Accessibility } from "lucide-react";
 
@@ -34,24 +35,16 @@ const toc = {
 function PrivacyPolicy() {
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      <section className="bg-gradient-to-br from-[#0B5D3F] to-[#173B63] pt-40 pb-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-white text-sm font-bold px-5 py-2 rounded-full mb-5 uppercase tracking-wider">
-              <Shield size={14} /> Legal
-            </div>
-            <h1 className="text-white mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900 }}>Privacy Policy</h1>
-            <p className="text-white/70">Last updated: July 1, 2026</p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        image="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={Shield}
+        eyebrow="Legal"
+        title="Privacy Policy"
+        subtitle="Last updated: July 1, 2026"
+        breadcrumbs={[{ label: "Privacy Policy" }]}
+      />
 
       <div className="max-w-5xl mx-auto px-6 py-16">
-        <div className="flex items-center gap-2 text-sm text-gray-400 mb-10">
-          <Link to="/" className="hover:text-[#0B5D3F]">Home</Link>
-          <ChevronRight size={14} />
-          <span className="text-gray-700">Privacy Policy</span>
-        </div>
         <div className="grid lg:grid-cols-4 gap-10">
           {/* TOC */}
           <div className="lg:col-span-1">
@@ -164,24 +157,16 @@ function PrivacyPolicy() {
 function TermsPage() {
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      <section className="bg-gradient-to-br from-[#173B63] to-[#0B5D3F] pt-40 pb-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-white text-sm font-bold px-5 py-2 rounded-full mb-5 uppercase tracking-wider">
-              <FileText size={14} /> Legal
-            </div>
-            <h1 className="text-white mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900 }}>Terms & Conditions</h1>
-            <p className="text-white/70">Last updated: July 1, 2026</p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        image="https://images.unsplash.com/photo-1426604966848-d7adac402bff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={FileText}
+        eyebrow="Legal"
+        title="Terms & Conditions"
+        subtitle="Last updated: July 1, 2026"
+        breadcrumbs={[{ label: "Terms & Conditions" }]}
+      />
 
       <div className="max-w-5xl mx-auto px-6 py-16">
-        <div className="flex items-center gap-2 text-sm text-gray-400 mb-10">
-          <Link to="/" className="hover:text-[#0B5D3F]">Home</Link>
-          <ChevronRight size={14} />
-          <span className="text-gray-700">Terms & Conditions</span>
-        </div>
         <div className="grid lg:grid-cols-4 gap-10">
           <div className="lg:col-span-1">
             <div className="bg-white rounded-2xl p-5 border border-gray-100 sticky top-24">
@@ -295,23 +280,15 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function CookiePolicyPage() {
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      <section className="bg-gradient-to-br from-[#0B5D3F] via-[#173B63] to-[#0B5D3F] pt-40 pb-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-white text-sm font-bold px-5 py-2 rounded-full mb-5 uppercase tracking-wider">
-              <Cookie size={14} /> Legal
-            </div>
-            <h1 className="text-white mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900 }}>Cookie Policy</h1>
-            <p className="text-white/70">Last updated: July 1, 2026</p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        image="https://images.unsplash.com/photo-1466611653911-95081537e5b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={Cookie}
+        eyebrow="Legal"
+        title="Cookie Policy"
+        subtitle="Last updated: July 1, 2026"
+        breadcrumbs={[{ label: "Cookie Policy" }]}
+      />
       <div className="max-w-4xl mx-auto px-6 py-16">
-        <div className="flex items-center gap-2 text-sm text-gray-400 mb-10">
-          <Link to="/" className="hover:text-[#0B5D3F]">Home</Link>
-          <ChevronRight size={14} />
-          <span className="text-gray-700">Cookie Policy</span>
-        </div>
         <div className="bg-white rounded-3xl p-10 border border-gray-100">
           <div className="flex items-center gap-3 p-4 bg-[#0B5D3F]/5 rounded-2xl mb-8">
             <Cookie size={16} className="text-[#0B5D3F]" />
@@ -373,23 +350,15 @@ function CookiePolicyPage() {
 function AccessibilityPage() {
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
-      <section className="bg-gradient-to-br from-[#173B63] to-[#0B5D3F] pt-40 pb-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-white text-sm font-bold px-5 py-2 rounded-full mb-5 uppercase tracking-wider">
-              <Accessibility size={14} /> Legal
-            </div>
-            <h1 className="text-white mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900 }}>Accessibility Statement</h1>
-            <p className="text-white/70">Last updated: July 1, 2026</p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        image="https://images.unsplash.com/photo-1469474968028-56623f02e42e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={Accessibility}
+        eyebrow="Legal"
+        title="Accessibility Statement"
+        subtitle="Last updated: July 1, 2026"
+        breadcrumbs={[{ label: "Accessibility Statement" }]}
+      />
       <div className="max-w-4xl mx-auto px-6 py-16">
-        <div className="flex items-center gap-2 text-sm text-gray-400 mb-10">
-          <Link to="/" className="hover:text-[#0B5D3F]">Home</Link>
-          <ChevronRight size={14} />
-          <span className="text-gray-700">Accessibility</span>
-        </div>
         <div className="bg-white rounded-3xl p-10 border border-gray-100">
           <div className="flex items-center gap-3 p-4 bg-[#173B63]/5 rounded-2xl mb-8">
             <Accessibility size={16} className="text-[#173B63]" />

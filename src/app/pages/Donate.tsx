@@ -1,4 +1,7 @@
 import { useState, useEffect } from "react";
+import { DonationGoals } from "../components/donate/DonationGoals";
+import { FundraisingGoal, FUNDRAISING_GOALS_KEY, getInitialFundraisingGoals } from "../../lib/fundraisingGoals";
+import { PageHero } from "../components/layout/PageHero";
 import { useSearchParams } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -136,6 +139,19 @@ export default function Donate() {
   const [projectsList] = useFirestoreData<any[]>("esn_projects_admin", getInitialProjects());
 
   const [project, setProject] = useState("General Donation");
+  const [goalsList] = useFirestoreData<FundraisingGoal[]>(FUNDRAISING_GOALS_KEY, getInitialFundraisingGoals());
+  const activeGoals = (goalsList && goalsList.length > 0 ? goalsList : getInitialFundraisingGoals()).filter((g) => g.active);
+
+  const handleGoalDonate = (goal: FundraisingGoal, goalAmount: number) => {
+    setCurrency("BDT");
+    setSelected(0);
+    setCustom(String(goalAmount));
+    setProject(goal.title);
+    setStep(1);
+    requestAnimationFrame(() => {
+      document.getElementById("donate-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
 
   useEffect(() => {
     if (campaignParam) {
@@ -181,7 +197,7 @@ export default function Donate() {
               <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, type: "spring" }} className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 size={40} className="text-[#4CAF50]" />
               </motion.div>
-              <h2 className="text-white mb-1">Donation Successful!</h2>
+              <h2 className="text-white mb-1">Thank You for Your Support!</h2>
               <p className="text-white/75">Thank you, {personalInfo.name || "Friend"}</p>
             </div>
             <div className="p-8">
@@ -196,7 +212,7 @@ export default function Donate() {
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-4 text-center pt-3 border-t border-gray-100">
-                  {[[`${activeCurrency.symbol}${amount}`, "Donated"], [trees + " Trees", "Planted"], [Math.floor(amount * 0.2) + " kg", "CO₂ Offset"]].map(([v, l]) => (
+                  {[[`${activeCurrency.symbol}${amount}`, "Given"], [trees + " Trees", "Planted"], [Math.floor(amount * 0.2) + " kg", "CO₂ Offset"]].map(([v, l]) => (
                     <div key={l}>
                       <div className="font-black text-[#0B5D3F]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{v}</div>
                       <div className="text-xs text-gray-400 mt-0.5">{l}</div>
@@ -209,7 +225,7 @@ export default function Donate() {
               </p>
               <div className="flex gap-3">
                 <button onClick={reset} className="flex-1 bg-[#F6FBF8] text-[#0B5D3F] font-semibold py-3 rounded-xl border border-[#0B5D3F]/20 hover:bg-[#0B5D3F]/5 transition-all">
-                  Donate Again
+                  Support Again
                 </button>
                 <button onClick={() => window.print()} className="flex-1 flex items-center justify-center gap-2 bg-[#0B5D3F] text-white font-semibold py-3 rounded-xl hover:bg-[#0a5237] transition-all">
                   <Download size={15} /> Download Receipt
@@ -223,26 +239,19 @@ export default function Donate() {
   }
 
   return (
-    <div className="pt-20 min-h-screen">
-      {/* Hero */}
-      <section className="relative py-20 overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&auto=format&q=70&w=900" alt="" decoding="async" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0B5D3F]/92 to-[#173B63]/88" />
-        </div>
-        <div className="relative max-w-4xl mx-auto px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-white text-sm font-semibold px-5 py-2 rounded-full mb-6">
-              <Heart size={14} fill="currentColor" className="text-[#4CAF50]" />
-              Make a Difference Today
-            </div>
-            <h1 className="text-white mb-4">Your Donation Plants Tomorrow</h1>
-            <p className="text-white/70 text-lg max-w-2xl mx-auto">100% of every donation funds real environmental projects. Choose your payment method — we support bKash, Nagad, Bank Transfer, PayPal, and Card.</p>
-          </motion.div>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHero
+        image="https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={Heart}
+        eyebrow="Support Our Mission"
+        title="Your Support Plants Tomorrow"
+        subtitle="100% of every contribution funds real environmental projects. Choose your payment method — we support bKash, Nagad, Bank Transfer, PayPal, and Card."
+        breadcrumbs={[{ label: "Support Us" }]}
+      />
 
-      <section className="py-12 bg-[#F6FBF8]">
+      <DonationGoals onDonate={handleGoalDonate} />
+
+      <section id="donate-form" className="py-12 bg-[#F6FBF8] scroll-mt-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           {/* Progress bar */}
           <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-6 mb-4 snap-x no-scrollbar w-full">
@@ -268,7 +277,7 @@ export default function Donate() {
                 {/* STEP 1 — Amount */}
                 {step === 1 && (
                   <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
-                    <h3 className="font-black text-gray-900 mb-6" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Choose Your Donation Amount</h3>
+                    <h3 className="font-black text-gray-900 mb-6" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Choose Your Support Amount</h3>
 
                     {/* Currency */}
 
@@ -284,7 +293,7 @@ export default function Donate() {
                     <div className="flex bg-[#F6FBF8] rounded-xl p-1 mb-8">
                       {(["once", "monthly"] as const).map((f) => (
                         <button key={f} onClick={() => setFrequency(f)} className={`flex-1 py-3 rounded-lg text-sm font-semibold transition-all ${frequency === f ? "bg-[#0B5D3F] text-white shadow-lg" : "text-gray-500 hover:text-gray-700"}`}>
-                          {f === "once" ? "One-time Donation" : "Monthly Giving"}
+                          {f === "once" ? "One-time Support" : "Monthly Support"}
                         </button>
                       ))}
                     </div>
@@ -310,8 +319,15 @@ export default function Donate() {
 
                     {/* Project selector */}
                     <div className="mb-8">
-                      <label className="block text-sm font-bold text-gray-700 mb-2">Direct Your Donation</label>
+                      <label className="block text-sm font-bold text-gray-700 mb-2">Direct Your Support</label>
                       <select value={project} onChange={(e) => setProject(e.target.value)} className="w-full px-4 py-3.5 rounded-xl bg-[#F6FBF8] border border-gray-200 focus:outline-none focus:border-[#4CAF50] font-medium transition-all">
+                        {activeGoals.length > 0 && (
+                          <optgroup label="Fundraising Goals">
+                            {activeGoals.map((g) => (
+                              <option key={g.id} value={g.title}>{g.title}</option>
+                            ))}
+                          </optgroup>
+                        )}
                         <optgroup label="General Funds">
                           <option value="General Donation">General Donation</option>
                           <option value="Emergency Fund">Emergency Fund</option>
@@ -727,7 +743,7 @@ export default function Donate() {
             <div className="flex flex-col gap-5">
               {/* Order summary */}
               <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm">
-                <h4 className="font-black text-gray-900 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Donation Summary</h4>
+                <h4 className="font-black text-gray-900 mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Support Summary</h4>
                 <div className="flex flex-col gap-3 text-sm mb-4">
                   {[["Amount", `${activeCurrency.symbol}${amount}`], ["Frequency", frequency === "monthly" ? "Monthly" : "One-time"], ["Project", project], ["Trees Planted", `${trees} trees`]].map(([l, v]) => (
                     <div key={l} className="flex justify-between">

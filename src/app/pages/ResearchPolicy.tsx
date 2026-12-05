@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { PageHero } from "../components/layout/PageHero";
 import { BookOpen, FileText, Download, ArrowRight, CheckCircle, ExternalLink, Sparkles } from "lucide-react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
@@ -75,22 +76,14 @@ export default function ResearchPolicy() {
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-b from-[#E6F3EB] to-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#4CAF50]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/80 border border-[#4CAF50]/20 text-[#0A3D2A] text-xs font-bold px-4 py-1.5 rounded-full mb-6 uppercase tracking-wider shadow-sm">
-            <Sparkles size={12} className="text-[#4CAF50]" />
-            Evidence-Based Action
-          </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-[#0A3D2A] mb-6 leading-tight" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-            Research & <span className="text-[#4CAF50]">Policy</span>
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed mb-10">
-            Our evidence-based research informs policy decisions and drives global environmental action. Explore our latest publications, reports, and policy briefs.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image="https://images.unsplash.com/photo-1532094349884-543bc11b234d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"
+        icon={Sparkles}
+        eyebrow="Evidence-Based Action"
+        title={<>Research & <span className="text-[#4CAF50]">Policy</span></>}
+        subtitle="Our evidence-based research informs policy decisions and drives global environmental action. Explore our latest publications, reports, and policy briefs."
+        breadcrumbs={[{ label: "Programs", href: "/programs" }, { label: "Research & Policy" }]}
+      />
 
       {/* Latest Publications */}
       <section className="py-24 bg-white">
