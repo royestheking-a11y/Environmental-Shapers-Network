@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
-import { ChevronDown, HeartHandshake, Globe2, ArrowRight } from "lucide-react";
+import { ChevronDown, HeartHandshake, Globe2 } from "lucide-react";
 
 const rightImages = [
   "/Climate Reality Leadership Corps Training | Representing Bangladesh.jpeg",

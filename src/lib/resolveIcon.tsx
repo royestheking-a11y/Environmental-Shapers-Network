@@ -3,7 +3,7 @@ import {
   Leaf, TreePine, Trees, Sprout, Globe2, Globe, Users, UsersRound, Heart, HandHeart,
   Sun, Waves, Droplets, Wind, Mountain, Target, Award, Calendar, Shield, ShieldAlert,
   Snowflake, BookOpen, GraduationCap, Microscope, Bug, Lightbulb, Building2, Recycle,
-  Zap, Star,
+  Zap, Star, MapPin, Database, Building,
 } from "lucide-react";
 
 type AnyIcon = ComponentType<any>;
@@ -17,7 +17,7 @@ const STATIC_ICONS: Record<string, AnyIcon> = {
   Leaf, TreePine, Trees, Sprout, Globe2, Globe, Users, UsersRound, Heart, HandHeart,
   Sun, Waves, Droplets, Wind, Mountain, Target, Award, Calendar, Shield, ShieldAlert,
   Snowflake, BookOpen, GraduationCap, Microscope, Bug, Lightbulb, Building2, Recycle,
-  Zap, Star,
+  Zap, Star, MapPin, Database, Building,
 };
 
 type IconLoaders = Record<string, () => Promise<{ default: AnyIcon }>>;

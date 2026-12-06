@@ -4,9 +4,8 @@ import { motion, useInView, AnimatePresence } from "motion/react";
 import { Link } from "react-router";
 import {
   Leaf, Target, Globe2, Users, Award, Calendar, ChevronRight,
-  TreePine, Heart, Star, Sprout, Shield, Lightbulb, HandHeart,
-  ArrowRight, Quote, MapPin, ExternalLink, Check, Zap, BookOpen, Sun,
-  X, ArrowUpRight, Sparkles
+  TreePine, Heart, Star, Sprout, Shield, Lightbulb, HandHeart, Quote, MapPin, ExternalLink, Check, Zap, BookOpen, Sun,
+  X, Sparkles
 } from "lucide-react";
 import { resolveIcon as resolveIconLazy } from "../../lib/resolveIcon";
 import { HelpCircle } from "lucide-react";
@@ -343,7 +342,7 @@ export default function About() {
                         {visionMissionData.megaVisionDescription}
                       </p>
                       <Link to="/projects" className="mt-6 inline-flex items-center gap-2 text-[#9E6B3C] font-bold text-sm bg-white px-5 py-2.5 rounded-full hover:bg-gray-100 transition-all shadow-lg">
-                        See 2050 Roadmap <ArrowRight size={16} />
+                        See 2050 Roadmap
                       </Link>
                     </div>
                   </div>
@@ -398,7 +397,7 @@ export default function About() {
               to="/impact"
               className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white px-7 py-3.5 rounded-full font-semibold text-xs tracking-wider uppercase transition-all hover:scale-105"
             >
-              Explore Full Audited Impact Report <ArrowRight size={14} />
+              Explore Full Audited Impact Report
             </Link>
           </div>
         </div>
@@ -935,8 +934,8 @@ export default function About() {
             <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.15 }} className="relative">
               <div className="rounded-3xl overflow-hidden shadow-2xl h-[500px]">
                 <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1580696499419-84ca9688f947?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=800"
-                  alt="Global impact"
+                  src={presenceData.image || "/Representing Bangladesh's Coastal Communities on the Global Stage.jpeg"}
+                  alt="ESN representing Bangladesh's coastal communities"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -988,13 +987,13 @@ export default function About() {
 
               <div className="flex flex-col gap-3">
                 <Link to="/volunteer" className="group flex items-center justify-between gap-3 bg-[#4CAF50] text-white px-6 py-4 rounded-2xl font-semibold hover:bg-[#43a047] transition-all shadow-lg shadow-black/10">
-                  Become a Volunteer <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                  Become a Volunteer
                 </Link>
                 <Link to="/donate" className="group flex items-center justify-between gap-3 bg-white text-[#0B5D3F] px-6 py-4 rounded-2xl font-semibold hover:bg-[#F6FBF8] transition-all">
-                  Support ESN <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                  Support ESN
                 </Link>
                 <Link to="/contact" className="group flex items-center justify-between gap-3 bg-white/10 border border-white/20 text-white px-6 py-4 rounded-2xl font-semibold hover:bg-white/15 transition-all">
-                  Partner With Us <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                  Partner With Us
                 </Link>
               </div>
             </div>

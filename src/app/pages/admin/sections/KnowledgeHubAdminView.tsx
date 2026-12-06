@@ -31,6 +31,7 @@ export interface KnowledgeHubSettings {
   ctaDescription: string;
   ctaButtonText: string;
   ctaButtonLink: string;
+  heroImage?: string;
 }
 
 export const defaultKnowledgeSettings: KnowledgeHubSettings = {
@@ -559,6 +560,17 @@ export default function KnowledgeHubAdminView() {
                 }
                 className="w-full px-4 py-3 rounded-xl bg-[#F6FBF8] border border-gray-200 text-sm font-medium focus:outline-none focus:border-[#4CAF50]"
                 placeholder="e.g. Search publications, topics, SDGs…"
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <ImageUploadField
+                label="Hero Cover Photo"
+                value={currentSettings.heroImage || ""}
+                onChange={(url) => setSettings({ ...currentSettings, heroImage: url })}
+                folder="knowledge-hub"
+                aspectRatio="wide"
+                helpText="Background photo for the top of the Knowledge Hub page. Leave empty to use the default."
               />
             </div>
 

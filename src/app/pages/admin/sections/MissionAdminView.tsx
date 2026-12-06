@@ -387,6 +387,10 @@ export default function MissionAdminView() {
       {/* TAB 2: CORE VALUES (ABOUT PAGE) */}
       {activeTab === "values" && (
         <div className="space-y-6">
+          <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-4 py-3 text-xs">
+            <span className="font-bold">Heads up:</span>
+            <span>Core Values are currently <strong>not shown anywhere on the public website</strong> (the values strip was removed from the About page). You can keep editing them here; they are saved for future use.</span>
+          </div>
           <div className="flex justify-end">
             <button
               onClick={() => {

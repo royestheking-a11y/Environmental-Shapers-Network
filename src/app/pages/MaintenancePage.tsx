@@ -235,7 +235,7 @@ export function MaintenancePage() {
                 href="/?preview=true"
                 className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-semibold hover:underline"
               >
-                Preview Site as Admin →
+                Preview Site as Admin
               </a>
             )}
           </div>

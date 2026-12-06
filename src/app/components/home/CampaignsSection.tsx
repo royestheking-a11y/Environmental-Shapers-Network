@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { Link } from "react-router";
-import { ArrowRight, Heart, Target, Users, Calendar } from "lucide-react";
+import { Heart, Target, Users, Calendar } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getInitialCampaigns, Campaign } from "../../pages/admin/sections/CampaignsView";
 import { useFirestoreData } from "../../../lib/useFirestore";
@@ -43,7 +43,7 @@ export function CampaignsSection() {
               to="/campaigns"
               className="inline-flex items-center gap-2 bg-[#F6FBF8] border border-[#0B5D3F]/20 text-[#0B5D3F] px-6 py-3 rounded-full font-semibold hover:bg-[#0B5D3F] hover:text-white transition-all duration-300"
             >
-              View All Campaigns <ArrowRight size={16} />
+              View All Campaigns
             </Link>
           }
           itemClassName="w-[85vw] sm:w-[340px] md:w-[380px] shrink-0 snap-start"
@@ -105,7 +105,6 @@ export function CampaignsSection() {
                               className="text-xs font-bold text-gray-900 hover:text-[#0B5D3F] transition-colors flex items-center gap-1 truncate"
                             >
                               <span className="truncate">{campaign.projectName}</span>
-                              <ArrowRight size={11} className="shrink-0" />
                             </Link>
                           </div>
                         </div>

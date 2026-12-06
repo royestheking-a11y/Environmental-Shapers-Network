@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
-import { Check, ArrowRight, Sparkles, ShieldCheck } from "lucide-react";
+import { Check, Sparkles, ShieldCheck } from "lucide-react";
 import { Link } from "react-router";
 import { useFirestoreData } from "../../../lib/useFirestore";
 import { getInitialMissionSection, MissionSectionData } from "../../pages/admin/sections/MissionAdminView";
@@ -150,7 +150,6 @@ export function MissionSection() {
                   className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 hover:text-white px-5 py-3 transition-colors"
                 >
                   <span>Learn about our strategy</span>
-                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </motion.div>
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Plus, Edit3, Trash2, AlertCircle, Save, LayoutTemplate, Users, History, AlignLeft, Image as ImageIcon, Target, Globe2, BarChart3, ArrowRight, Award, TreePine, Calendar, ExternalLink, Link2, Sparkles } from "lucide-react";
+import { Plus, Edit3, Trash2, AlertCircle, Save, LayoutTemplate, Users, History, AlignLeft, Image as ImageIcon, Target, Globe2, BarChart3, Award, TreePine, Calendar, ExternalLink, Link2, Sparkles } from "lucide-react";
 import { useFirestoreData, saveFirestoreData } from "../../../../lib/useFirestore";
 import { logAdminActivity } from "../../../../lib/activityLogger";
 import { resolveIcon } from "./ProgramsView";
@@ -94,6 +94,7 @@ export interface AboutGlobalPresenceData {
   milestoneLocationDate: string;
   milestoneProgress: number;
   milestoneGoal: string;
+  image?: string;
 }
 
 // Initial Data
@@ -162,10 +163,10 @@ export const initialGlobalPresenceData: AboutGlobalPresenceData = {
     { id: 5, region: "MENA", countries: "8 countries", iconName: "Sun", color: "#D6A95A" },
     { id: 6, region: "Europe & NA", countries: "10 countries", iconName: "TreePine", color: "#173B63" }
   ],
-  milestoneTitle: "1 Million Trees Planted",
-  milestoneLocationDate: "Sundarbans, Bangladesh · July 2023",
-  milestoneProgress: 84,
-  milestoneGoal: "Goal: 1.2M by Dec 2026"
+  milestoneTitle: "40,000+ Trees Planted",
+  milestoneLocationDate: "Sundarbans & coastal Bangladesh · Since 2019",
+  milestoneProgress: 80,
+  milestoneGoal: "Next goal: 50,000 trees"
 };
 
 
@@ -368,7 +369,7 @@ export default function AboutPageAdminView() {
           href="/admin/stats"
           className="px-4 py-2 rounded-xl bg-white border border-[#4CAF50]/40 text-[#0B5D3F] text-xs font-bold hover:bg-[#0B5D3F] hover:text-white transition-all flex items-center gap-1.5 shrink-0"
         >
-          Edit Impact Stats <ArrowRight size={13} />
+          Edit Impact Stats
         </a>
       </div>
 
@@ -963,6 +964,16 @@ export default function AboutPageAdminView() {
 
           <div>
             <h4 className="font-bold text-gray-900 mb-4 border-b pb-2">Latest Milestone Card</h4>
+            <div className="mb-4">
+              <ImageUploadField
+                label="Section Photo"
+                value={presenceData.image || ""}
+                onChange={(url) => setPresenceData({ ...presenceData, image: url })}
+                folder="about"
+                aspectRatio="portrait"
+                compact
+              />
+            </div>
             <div className="grid md:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-bold text-gray-600 mb-1.5 block">Milestone Title</label>

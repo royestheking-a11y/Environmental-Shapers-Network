@@ -3,7 +3,7 @@ import { PageHero } from "../components/layout/PageHero";
 import { Link } from "react-router";
 import { motion, useInView } from "motion/react";
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from "recharts";
-import { TreePine, Droplets, Wind, Globe2, Users, Target, TrendingUp, Award, Leaf, Calculator, ArrowRight, Sparkles, FileText } from "lucide-react";
+import { TreePine, Droplets, Wind, Globe2, Users, Target, TrendingUp, Award, Leaf, Calculator, Sparkles, FileText } from "lucide-react";
 import { useFirestoreData } from "../../lib/useFirestore";
 import { getInitialStats, StatItem } from "./admin/sections/StatsAdminView";
 import { resolveIcon } from "./admin/sections/ProgramsView";
@@ -392,7 +392,7 @@ export default function Impact() {
                 </p>
               </div>
               <Link to="/global-representatives" className="inline-flex items-center gap-2 text-xs font-bold text-[#0B5D3F] hover:text-[#4CAF50] transition-colors">
-                Meet Global Reps <ArrowRight size={14} />
+                Meet Global Reps
               </Link>
             </div>
 
@@ -407,7 +407,7 @@ export default function Impact() {
                 </p>
               </div>
               <Link to="/programs/youth" className="inline-flex items-center gap-2 text-xs font-bold text-[#173B63] hover:text-[#0B5D3F] transition-colors">
-                Explore Youth Programs <ArrowRight size={14} />
+                Explore Youth Programs
               </Link>
             </div>
 
@@ -422,7 +422,7 @@ export default function Impact() {
                 </p>
               </div>
               <Link to="/reports" className="inline-flex items-center gap-2 text-xs font-bold text-[#0B5D3F] hover:text-[#4CAF50] transition-colors">
-                Download Certified Reports <ArrowRight size={14} />
+                Download Certified Reports
               </Link>
             </div>
           </div>

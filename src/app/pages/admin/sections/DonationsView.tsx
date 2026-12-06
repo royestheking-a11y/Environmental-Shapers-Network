@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import {
   Heart, TrendingUp, TrendingDown, Download, Filter, Search,
   Eye, RefreshCw, CreditCard, ChevronDown, CheckCircle2,
-  Clock, XCircle, DollarSign, Users, Calendar, ArrowUpRight,
+  Clock, XCircle, DollarSign, Users, Calendar,
   TreePine, Droplets, Leaf, Globe2, Plus, Trash2, X
 } from "lucide-react";
 import {
@@ -427,7 +427,7 @@ export function DonationsView() {
               <p className="text-xs text-gray-400">Monthly donations & donor count (2026)</p>
             </div>
             <button className="text-xs text-[#0B5D3F] font-semibold flex items-center gap-1 hover:underline">
-              Full Report <ArrowUpRight size={12} />
+              Full Report
             </button>
           </div>
           <ResponsiveContainer width="100%" height={220}>

@@ -2,7 +2,7 @@ import { useParams, Link, Navigate } from "react-router";
 import { PageHero as SharedPageHero } from "../components/layout/PageHero";
 import { useFirestoreData } from "../../lib/useFirestore";
 import { getInitialEvents, ESNEvent } from "./admin/sections/EventsView";
-import { Calendar, MapPin, Users, Clock, Video, Globe2, ArrowRight, ChevronRight, Sparkles } from "lucide-react";
+import { Calendar, MapPin, Users, Clock, Video, Globe2, ChevronRight, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
 
@@ -180,7 +180,7 @@ export default function EventDetail() {
                   to={`/contact?subject=Registration%20for%20${encodeURIComponent(event.title)}&event=${encodeURIComponent(event.title)}`}
                   className="w-full inline-flex items-center justify-center gap-2 bg-[#0B5D3F] hover:bg-[#0a4d33] text-white px-6 py-4 rounded-xl font-bold transition-all hover:scale-[1.02] shadow-lg shadow-[#0B5D3F]/20"
                 >
-                  Register Now <ArrowRight size={18} />
+                  Register Now
                 </Link>
               ) : (
                 <div className="w-full text-center p-4 rounded-xl bg-gray-100 text-gray-600 font-semibold capitalize">

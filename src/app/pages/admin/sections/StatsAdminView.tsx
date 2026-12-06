@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
-  Plus, Search, Edit3, Trash2, AlertCircle, CheckCircle2, Sparkles,
+  Plus, Search, Edit3, Trash2, ChevronUp, ChevronDown, AlertCircle, CheckCircle2, Sparkles,
   TreePine, Droplets, Users, Globe2, Target, Award, Save, RefreshCw,
   ExternalLink, Eye, Info, X
 } from "lucide-react";
@@ -145,6 +145,15 @@ export default function StatsAdminView() {
     setResetConfirm(false);
   };
 
+  const moveStat = (id: number, dir: -1 | 1) => {
+    const idx = currentStats.findIndex(s => s.id === id);
+    const target = idx + dir;
+    if (idx < 0 || target < 0 || target >= currentStats.length) return;
+    const updated = [...currentStats];
+    [updated[idx], updated[target]] = [updated[target], updated[idx]];
+    saveStats(updated, "Stat order updated — the first 4 show on the homepage.");
+  };
+
   const filtered = currentStats.filter(s => {
     if (!s) return false;
     const label = String(s.label || "").toLowerCase();
@@ -208,6 +217,7 @@ export default function StatsAdminView() {
             <div className="text-xs font-bold text-gray-900">Synchronized Website-Wide Impact ({currentStats.length} Cards)</div>
             <div className="text-[11px] text-gray-600">
               Editing values or subtexts below instantly propagates to both the Homepage 1-line bar and the /impact KPI dashboard.
+              {" "}<strong>The homepage shows only the first 4 stats</strong> — use the ▲ ▼ buttons on each card to choose which ones.
             </div>
           </div>
         </div>
@@ -367,11 +377,34 @@ export default function StatsAdminView() {
                     </div>
                     <div>
                       <span className="text-xs font-black text-gray-900 block leading-tight">{s.label}</span>
-                      <span className="text-[10px] text-emerald-700 font-bold">Stat #{index + 1} · Live Universal</span>
+                      {(() => {
+                        const pos = currentStats.findIndex(x => x.id === s.id);
+                        return (
+                          <span className={`text-[10px] font-bold ${pos < 4 ? "text-emerald-700" : "text-gray-400"}`}>
+                            Stat #{pos + 1} · {pos < 4 ? "On homepage" : "Impact page only"}
+                          </span>
+                        );
+                      })()}
                     </div>
                   </div>
 
                   <div className="flex items-center gap-1">
+                    <button
+                      onClick={() => moveStat(s.id, -1)}
+                      disabled={currentStats.findIndex(x => x.id === s.id) === 0}
+                      className="p-1.5 text-gray-400 hover:text-[#0B5D3F] hover:bg-emerald-50 rounded-lg transition-all disabled:opacity-30 disabled:pointer-events-none"
+                      title="Move up"
+                    >
+                      <ChevronUp size={14} />
+                    </button>
+                    <button
+                      onClick={() => moveStat(s.id, 1)}
+                      disabled={currentStats.findIndex(x => x.id === s.id) === currentStats.length - 1}
+                      className="p-1.5 text-gray-400 hover:text-[#0B5D3F] hover:bg-emerald-50 rounded-lg transition-all disabled:opacity-30 disabled:pointer-events-none"
+                      title="Move down"
+                    >
+                      <ChevronDown size={14} />
+                    </button>
                     <button
                       onClick={() => startEditStat(s)}
                       className="p-1.5 text-gray-400 hover:text-[#0B5D3F] hover:bg-emerald-50 rounded-lg transition-all"

@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router";
 import { PageHero } from "../components/layout/PageHero";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
-import { ArrowRight, Leaf, Waves, Sun, Database, Users, Building, ChevronRight, Globe2, BookOpen, Download, FileText } from "lucide-react";
+import { Leaf, Waves, Sun, Database, Users, Building, ChevronRight, Globe2, BookOpen, Download, FileText } from "lucide-react";
 import { resolveIcon } from "./admin/sections/ProgramsView";
 
 const researchData: Record<string, {
@@ -298,7 +298,7 @@ export default function ResearchAreaPage() {
               </h2>
             </div>
             <Link to="/insights" className="flex items-center gap-1.5 text-[#0B5D3F] font-semibold text-sm hover:underline">
-              View All <ArrowRight size={15} />
+              View All
             </Link>
           </div>
           <div className="grid md:grid-cols-3 gap-6">

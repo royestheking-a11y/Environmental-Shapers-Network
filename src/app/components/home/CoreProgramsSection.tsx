@@ -1,5 +1,4 @@
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { getInitialPrograms, resolveIcon, ProgramData } from "../../pages/admin/sections/ProgramsView";
 import { useFirestoreData } from "../../../lib/useFirestore";
@@ -19,15 +18,13 @@ export function CoreProgramsSection() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="text-center mb-16"
         >
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <span className="text-[#0A3D2A] text-xs font-bold uppercase tracking-[0.2em]">Programs</span>
+          <div className="inline-flex items-center gap-2 bg-[#4CAF50]/10 text-[#0B5D3F] text-xs font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full mb-5 border border-[#4CAF50]/20">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4CAF50]" />
+            Programs
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#0A3D2A] mb-6 leading-[1.15]">
-            Pillars of Global Environmental Action
+          <h2 className="text-3xl md:text-4xl font-bold text-[#0A3D2A] leading-[1.15]">
+            Pillars of Global <span className="text-[#4CAF50]">Environmental Action</span>
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed font-light">
-            Our flagship programs address the planet's most urgent challenges — from climate adaptation to biodiversity, clean energy to research and youth leadership — at transformative scale across all continents.
-          </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -90,7 +87,6 @@ export function CoreProgramsSection() {
                     style={{ color: program.color }}
                   >
                     <span className="relative z-10">Explore Program</span>
-                    <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform duration-300 relative z-10" />
                     <span 
                       className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-300 opacity-30"
                       style={{ backgroundColor: program.color }}

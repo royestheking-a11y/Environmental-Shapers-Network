@@ -937,7 +937,7 @@ export default function AdminDashboard() {
                           onClick={() => setShowNotifications(false)}
                           className="text-[#0B5D3F] font-bold hover:underline"
                         >
-                          View Activity Trail →
+                          View Activity Trail
                         </Link>
                       </div>
                     </motion.div>
@@ -1164,7 +1164,7 @@ function DashboardView({
               <h4 className="font-bold text-gray-900">Live System Activity</h4>
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
             </div>
-            <Link to="/admin/dashboard/roles" className="text-xs text-[#0B5D3F] font-semibold hover:underline">Full Audit Trail →</Link>
+            <Link to="/admin/dashboard/roles" className="text-xs text-[#0B5D3F] font-semibold hover:underline">Full Audit Trail</Link>
           </div>
           <div className="p-4 divide-y divide-gray-50">
             {(recentActivity || []).slice(0, 5).map((a: any, i: number) => (

@@ -1,7 +1,8 @@
 import { Link } from "react-router";
+import { Pagination, usePagination } from "../components/ui/ListPagination";
 import { PageHero } from "../components/layout/PageHero";
 import { motion } from "motion/react";
-import { ArrowRight, Target, Users, Calendar, Megaphone, Heart } from "lucide-react";
+import { Target, Users, Calendar, Megaphone, Heart } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
 import { getInitialCampaigns, Campaign } from "./admin/sections/CampaignsView";
 import { resolveIcon } from "./admin/sections/ProgramsView";
@@ -16,6 +17,8 @@ export default function Campaigns() {
   const active = allCampaigns.filter(c => c.status === "active");
   const completed = allCampaigns.filter(c => c.status === "completed");
   const filteredCampaigns = active;
+  const activePg = usePagination(filteredCampaigns, 9);
+  const completedPg = usePagination(completed, 9);
 
   const statsList = statsData && statsData.length > 0 ? statsData : getInitialStats();
   const projectStat = statsList.find(s => s.label.toLowerCase().includes("project"));
@@ -52,8 +55,8 @@ export default function Campaigns() {
         {/* Active Campaigns */}
         <div className="text-[#4CAF50] text-sm font-bold uppercase tracking-wider mb-2">Current</div>
         <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.4rem, 2vw, 1.8rem)", fontWeight: 800 }} className="text-gray-900 mb-8">Active Campaigns</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {filteredCampaigns.map((campaign, i) => {
+        <div ref={activePg.anchorRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {activePg.pageItems.map((campaign, i) => {
             return (
               <motion.div
                 key={campaign.id}
@@ -110,7 +113,6 @@ export default function Campaigns() {
                             className="text-xs font-bold text-gray-900 hover:text-[#0B5D3F] transition-colors flex items-center gap-1 truncate"
                           >
                             <span className="truncate">{campaign.projectName}</span>
-                            <ArrowRight size={11} className="shrink-0" />
                           </Link>
                         </div>
                       </div>
@@ -152,12 +154,14 @@ export default function Campaigns() {
             );
           })}
         </div>
+        <Pagination page={activePg.page} totalPages={activePg.totalPages} total={activePg.total} pageSize={activePg.pageSize} onChange={activePg.goTo} label="active campaigns" />
+        <div className="mb-16" />
 
         {/* Completed */}
         <div className="text-[#4CAF50] text-sm font-bold uppercase tracking-wider mb-2">Completed</div>
         <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.4rem, 2vw, 1.8rem)", fontWeight: 800 }} className="text-gray-900 mb-6">Past Campaigns</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {completed.map((c, i) => (
+        <div ref={completedPg.anchorRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {completedPg.pageItems.map((c, i) => (
             <motion.div key={c.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
               className="bg-white rounded-3xl overflow-hidden border border-gray-100 opacity-90 group hover:opacity-100 hover:shadow-lg transition-all">
               <div className="relative h-44 overflow-hidden">
@@ -178,6 +182,8 @@ export default function Campaigns() {
             </motion.div>
           ))}
         </div>
+        <Pagination page={completedPg.page} totalPages={completedPg.totalPages} total={completedPg.total} pageSize={completedPg.pageSize} onChange={completedPg.goTo} label="past campaigns" />
+        <div className="mb-16" />
 
         {/* CTA */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
@@ -186,7 +192,7 @@ export default function Campaigns() {
           <p className="text-white/70 mb-8 max-w-md mx-auto">Have an environmental initiative that deserves global support? Partner with ESN to amplify your campaign.</p>
           <div className="flex items-center justify-center gap-4 flex-wrap">
             <Link to="/partner" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3.5 rounded-full font-semibold hover:bg-[#43a047] transition-all hover:scale-105">
-              Partner With Us <ArrowRight size={15} />
+              Partner With Us
             </Link>
             <Link to="/donate" className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white px-7 py-3.5 rounded-full font-semibold hover:bg-white/20 transition-all">
               General Donation

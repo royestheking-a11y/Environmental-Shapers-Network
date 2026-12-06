@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { getInitialYouthInitiatives, getInitialYouthStats, YouthInitiative } from "../../pages/admin/sections/YouthAdminView";
 import { useFirestoreData } from "../../../lib/useFirestore";
-import { X, ArrowRight, Users, Target, CheckCircle2 } from "lucide-react";
+import { X, Users, Target, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router";
 
 export function YouthDevelopmentSection() {
@@ -96,7 +96,7 @@ export function YouthDevelopmentSection() {
                     onClick={() => setActiveInitiative(item)}
                     className="text-xs font-bold text-[#0B5D3F] hover:text-[#063322] inline-flex items-center gap-1 group/btn transition-colors shrink-0"
                   >
-                    Details <ArrowRight size={13} className="group-hover/btn:translate-x-0.5 transition-transform" />
+                    Details
                   </button>
                 </div>
               </div>
@@ -192,7 +192,7 @@ export function YouthDevelopmentSection() {
                   to="/volunteer"
                   className="flex-1 bg-[#0A3D2A] hover:bg-[#173B63] text-white py-3 px-6 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
                 >
-                  Join This Initiative <ArrowRight size={15} />
+                  Join This Initiative
                 </Link>
                 <button
                   onClick={() => setActiveInitiative(null)}

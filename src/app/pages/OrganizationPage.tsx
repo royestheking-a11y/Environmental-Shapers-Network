@@ -4,7 +4,7 @@ import { useLocation, Link } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ChevronRight, Users, Shield, FileText, Award, Star, Download, ExternalLink,
-  CheckCircle2, ArrowRight, Globe2, Linkedin, Mail, MapPin, Sparkles, ArrowUpRight, X, TrendingUp
+  CheckCircle2, Globe2, Linkedin, Mail, MapPin, Sparkles, X, TrendingUp
 } from "lucide-react";
 import { useFirestoreData } from "../../lib/useFirestore";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
@@ -194,9 +194,6 @@ function OurTeamPage() {
                 {/* Action Link */}
                 <div className="pt-3.5 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#0B5D3F] group-hover:text-[#4CAF50] transition-colors mt-auto">
                   <span>View Full Profile Showcase</span>
-                  <div className="w-7 h-7 rounded-full bg-[#0B5D3F]/8 flex items-center justify-center group-hover:bg-[#0B5D3F] group-hover:text-white transition-all">
-                    <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
                 </div>
               </div>
             </motion.div>
@@ -210,7 +207,7 @@ function OurTeamPage() {
           <p className="text-white/70 mb-6 max-w-md mx-auto">We're looking for passionate advocates, scientists, and organizers to lead environmental change.</p>
           <div className="flex items-center justify-center gap-4 flex-wrap">
             <Link to="/volunteer" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#43a047] transition-all">
-              Volunteer With Us <ArrowRight size={15} />
+              Volunteer With Us
             </Link>
             <Link to="/contact" className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white px-6 py-3 rounded-full font-semibold hover:bg-white/20 transition-all">
               Contact Secretariats
@@ -330,7 +327,7 @@ function OurTeamPage() {
                       onClick={() => setSelectedMember(null)}
                       className="inline-flex items-center gap-1.5 bg-[#0B5D3F] text-white px-5 py-2 rounded-xl text-xs font-bold hover:bg-[#0a5237] transition-all shadow-sm"
                     >
-                      Connect with Leadership <ArrowRight size={13} />
+                      Connect with Leadership
                     </Link>
                   </div>
                 </div>
@@ -566,7 +563,7 @@ function ReportsPage() {
               </p>
             </div>
             <Link to="/impact" className="inline-flex items-center gap-2 text-xs font-bold text-[#4CAF50] hover:text-white transition-colors">
-              View Impact Dashboard <ArrowRight size={14} />
+              View Impact Dashboard
             </Link>
           </div>
 
@@ -581,7 +578,7 @@ function ReportsPage() {
               </p>
             </div>
             <Link to="/programs/youth" className="inline-flex items-center gap-2 text-xs font-bold text-[#D6A95A] hover:text-white transition-colors">
-              Explore Youth Programs <ArrowRight size={14} />
+              Explore Youth Programs
             </Link>
           </div>
 
@@ -596,7 +593,7 @@ function ReportsPage() {
               </p>
             </div>
             <Link to="/global-representatives" className="inline-flex items-center gap-2 text-xs font-bold text-[#4CAF50] hover:text-white transition-colors">
-              Meet Global Representatives <ArrowRight size={14} />
+              Meet Global Representatives
             </Link>
           </div>
         </div>

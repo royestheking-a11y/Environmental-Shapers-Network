@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowUpRight, CheckCircle2, Mail, Sparkles } from "lucide-react";
+import { CheckCircle2, Mail, Sparkles } from "lucide-react";
 import { fetchFirestoreData, saveFirestoreData } from "../../../lib/useFirestore";
 
 export function NewsletterSection() {
@@ -105,7 +105,7 @@ export function NewsletterSection() {
                     type="submit"
                     className="w-full flex items-center justify-center gap-2 bg-[#4CAF50] hover:bg-[#45a049] text-[#0A1A0E] px-6 py-4 rounded-xl font-bold transition-all hover:shadow-[0_0_20px_rgba(76,175,80,0.3)] mt-2"
                   >
-                    Subscribe Now <ArrowUpRight size={18} />
+                    Subscribe Now
                   </button>
                   <p className="text-white/40 text-[11px] text-center mt-3 font-medium">
                     No spam. Unsubscribe anytime. We respect your privacy.

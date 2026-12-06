@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Link } from "react-router";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { getInitialThematicAreas, ThematicArea } from "../../pages/admin/sections/ThematicAreasView";
 import { useFirestoreData } from "../../../lib/useFirestore";
 import { resolveIcon } from "../../pages/admin/sections/ProgramsView";
@@ -118,7 +118,6 @@ export function ThematicFocusAreasSection() {
                   {/* Read More Link Arrow */}
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A3D2A] group-hover:text-[#0B5D3F] transition-colors pt-4 border-t border-gray-100">
                     <span>Explore Focus Area</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
                   </div>
                 </motion.div>
               </Link>
@@ -133,7 +132,6 @@ export function ThematicFocusAreasSection() {
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#0A3D2A] text-white font-bold text-sm shadow-xl shadow-[#0A3D2A]/20 hover:bg-[#082E20] hover:scale-105 transition-all duration-300"
           >
             <span>View All Thematic Strategy Frameworks</span>
-            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 

@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import {
   MapPin, Calendar, Users, Target, ChevronRight, ArrowLeft,
   TreePine, Droplets, Wind, Sun, Mountain, Globe2, Leaf,
-  CheckCircle2, TrendingUp, Heart, BookOpen, ArrowRight, ExternalLink
+  CheckCircle2, TrendingUp, Heart, BookOpen, ExternalLink
 } from "lucide-react";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
 import { useFirestoreData } from "../../lib/useFirestore";
@@ -573,7 +573,7 @@ export default function ProjectDetail() {
                     Connected Campaigns
                   </h2>
                   <Link to="/campaigns" className="text-xs font-bold text-[#0B5D3F] hover:text-[#4CAF50] flex items-center gap-1 transition-colors">
-                    View All Campaigns <ArrowRight size={12} />
+                    View All Campaigns
                   </Link>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -734,7 +734,7 @@ export default function ProjectDetail() {
               <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800 }} className="mb-2 text-white">Volunteer on This Project</h3>
               <p className="text-xs text-white/70 mb-5">Join {project.volunteers.toLocaleString()}+ volunteers making a difference.</p>
               <Link to="/volunteer" className="flex items-center justify-center gap-2 bg-[#4CAF50] text-white py-3 rounded-xl text-sm font-semibold hover:bg-[#43a047] transition-all">
-                Apply to Volunteer <ArrowRight size={13} />
+                Apply to Volunteer
               </Link>
             </div>
           </div>
@@ -746,9 +746,9 @@ export default function ProjectDetail() {
             <ArrowLeft size={15} /> Back to All Projects
           </Link>
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-400">More projects →</span>
+            <span className="text-sm text-gray-400">More projects</span>
             <Link to={`/projects/${project.id < 9 ? project.id + 1 : 1}`} className="flex items-center gap-2 bg-white border border-gray-200 text-gray-700 px-4 py-2 rounded-xl text-sm font-semibold hover:border-[#4CAF50]/50 transition-all">
-              Next Project <ArrowRight size={13} />
+              Next Project
             </Link>
           </div>
         </div>

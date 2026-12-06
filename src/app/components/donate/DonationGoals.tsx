@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useInView, animate } from "motion/react";
-import { ArrowRight, Heart, Sparkles, Target } from "lucide-react";
+import { Heart, Sparkles, Target } from "lucide-react";
 import { useFirestoreData } from "../../../lib/useFirestore";
 import {
   FundraisingGoal,
@@ -267,7 +267,7 @@ function GoalCard({
           className="mt-auto w-full flex items-center justify-center gap-2 text-white py-4 rounded-2xl font-bold transition-all hover:brightness-110 hover:-translate-y-0.5 shadow-lg"
           style={{ backgroundColor: goal.color, boxShadow: `0 12px 24px -10px ${goal.color}` }}
         >
-          Support with ৳{formatBDT(simAmount > 0 ? simAmount : 1000)} <ArrowRight size={18} />
+          Support with ৳{formatBDT(simAmount > 0 ? simAmount : 1000)}
         </button>
       </div>
     </motion.div>

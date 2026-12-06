@@ -3,8 +3,7 @@ import { Link, useLocation } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Menu, X, ChevronDown, Mountain,
-  Users, BookOpen, BarChart3, Calendar, HeartHandshake, HandHeart,
-  ArrowRight
+  Users, BookOpen, BarChart3, Calendar, HeartHandshake, HandHeart
 } from "lucide-react";
 const esnLogoWhite = "/logo-white.png";
 const esnLogo = "/logo.png";
@@ -213,7 +212,6 @@ export function Navbar() {
                       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                     >
                       {item.label}
-                      {!item.mega && <ArrowRight size={20} className="text-white/20 group-hover:text-white transition-colors" />}
                     </Link>
 
                     {item.mega && item.items && (

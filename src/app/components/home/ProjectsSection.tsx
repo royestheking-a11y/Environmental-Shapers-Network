@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import {
-  MapPin, ArrowRight, Calendar, CheckCircle2,
+  MapPin, Calendar, CheckCircle2,
   Sparkles, TreePine, Users, Building2
 } from "lucide-react";
 import { ImageWithFallback } from "../ui/ImageWithFallback";
@@ -37,9 +37,10 @@ export function ProjectsSection() {
         <RollingCarousel
             autoPlay={true}
             autoPlayInterval={4500}
+            centered
             badge={
-              <div className="inline-flex items-center gap-2 bg-[#0B5D3F]/10 text-[#0B5D3F] text-sm font-semibold px-5 py-2 rounded-full">
-                <Calendar size={14} className="text-[#0B5D3F]" />
+              <div className="inline-flex items-center gap-2 bg-[#4CAF50]/10 text-[#0B5D3F] text-xs font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full border border-[#4CAF50]/20">
+                <Calendar size={13} className="text-[#4CAF50]" />
                 Events & Mobilizations
               </div>
             }
@@ -156,7 +157,7 @@ export function ProjectsSection() {
                         )}
                       </div>
                       <span className="inline-flex items-center gap-1 text-xs text-[#0B5D3F] font-bold group-hover:underline shrink-0">
-                        View Event <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                        View Event
                       </span>
                     </div>
                   </Link>
@@ -170,9 +171,10 @@ export function ProjectsSection() {
           <RollingCarousel
             autoPlay={true}
             autoPlayInterval={5000}
+            centered
             badge={
-              <div className="inline-flex items-center gap-2 bg-[#0B5D3F]/10 text-[#0B5D3F] text-sm font-semibold px-5 py-2 rounded-full">
-                <MapPin size={14} />
+              <div className="inline-flex items-center gap-2 bg-[#4CAF50]/10 text-[#0B5D3F] text-xs font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full border border-[#4CAF50]/20">
+                <MapPin size={13} className="text-[#4CAF50]" />
                 Our Projects
               </div>
             }
@@ -239,7 +241,7 @@ export function ProjectsSection() {
                           {project.impact}
                         </div>
                         <span className="inline-flex items-center gap-1 text-xs text-[#0B5D3F] font-bold group-hover:underline">
-                          View Details <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                          View Details
                         </span>
                       </div>
                     </div>

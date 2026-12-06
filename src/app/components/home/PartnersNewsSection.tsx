@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { Link } from "react-router";
-import { ExternalLink, ArrowRight, BookOpen, Handshake, Search, Calendar, Clock, Tag, Newspaper } from "lucide-react";
+import { ExternalLink, BookOpen, Handshake, Search, Calendar, Clock, Tag, Newspaper } from "lucide-react";
 import { useFirestoreData } from "../../../lib/useFirestore";
 import { getInitialPartners } from "../../pages/admin/sections/PartnersView";
 import { ImageWithFallback } from "../ui/ImageWithFallback";
@@ -82,20 +82,20 @@ export function PartnersNewsSection() {
             className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6"
           >
             <div>
-              <div className="inline-flex items-center gap-2 bg-[#173B63]/10 text-[#173B63] text-sm font-semibold px-5 py-2 rounded-full mb-5">
-                <Newspaper size={14} />
+              <div className="inline-flex items-center gap-2 bg-[#4CAF50]/10 text-[#0B5D3F] text-xs font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full mb-4 border border-[#4CAF50]/20">
+                <Newspaper size={13} />
                 Latest News
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#0B5D3F] mb-6">
-                Stay Informed,<br />
-                <span className="text-[#4CAF50]">Stay Inspired</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#0A3D2A] leading-tight">
+                Stories from the <span className="text-[#4CAF50]">Field</span>
               </h2>
+              <p className="text-gray-500 mt-3 max-w-md">Updates, press and impact stories from our work across Bangladesh and beyond.</p>
             </div>
             <Link
               to="/media-center"
               className="inline-flex items-center gap-2 bg-[#F6FBF8] border border-[#0B5D3F]/20 text-[#0B5D3F] px-6 py-3 rounded-full font-semibold hover:bg-[#0B5D3F] hover:text-white transition-all duration-300"
             >
-              All News <ArrowRight size={16} />
+              All News
             </Link>
           </motion.div>
 
@@ -137,7 +137,7 @@ export function PartnersNewsSection() {
                 <div className="p-6">
                   <p className="text-gray-500 leading-relaxed mb-4">{featuredNews?.excerpt}</p>
                   <Link to={`/news/${featuredNews?.id || 1}`} className="inline-flex items-center gap-2 text-[#0B5D3F] font-semibold hover:gap-3 transition-all">
-                    Read Full Story <ArrowRight size={16} />
+                    Read Full Story
                   </Link>
                 </div>
               </div>

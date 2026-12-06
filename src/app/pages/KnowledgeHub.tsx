@@ -1,9 +1,9 @@
 import { useState, useMemo } from "react";
+import { Pagination, usePagination } from "../components/ui/ListPagination";
 import { PageHero } from "../components/layout/PageHero";
 import { Link } from "react-router";
 import { motion } from "motion/react";
-import {
-  ArrowRight, BookOpen, Download, FileText, Globe2, Search, Video,
+import { BookOpen, Download, FileText, Globe2, Search, Video,
   BarChart2, Leaf, ExternalLink, Filter, Sparkles, CheckCircle2
 } from "lucide-react";
 import { useFirestoreData } from "../../lib/useFirestore";
@@ -102,6 +102,7 @@ export default function KnowledgeHub() {
       return matchSearch && matchType;
     });
   }, [allResources, search, selectedType]);
+  const docsPg = usePagination(filteredResources, 10, `${search}|${selectedType}`);
 
   const handleDownload = (item: KnowledgeResource) => {
     if (item.fileUrl) {
@@ -133,7 +134,7 @@ export default function KnowledgeHub() {
       )}
 
       <PageHero
-        image={(settings as any).heroImage || "https://images.unsplash.com/photo-1532094349884-543bc11b234d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"}
+        image={settings.heroImage || "https://images.unsplash.com/photo-1532094349884-543bc11b234d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600"}
         icon={BookOpen}
         eyebrow={settings.badge || "Open Access Knowledge Hub"}
         title={<span className="whitespace-pre-line">{settings.title || "Evidence for a\nSustainable Planet"}</span>}
@@ -244,7 +245,7 @@ export default function KnowledgeHub() {
                       to={f.link}
                       className="flex items-center gap-1.5 text-xs font-bold text-[#0B5D3F] hover:text-[#4CAF50] transition-colors"
                     >
-                      Read Online <ArrowRight size={12} />
+                      Read Online
                     </Link>
                   ) : (
                     <button
@@ -278,13 +279,13 @@ export default function KnowledgeHub() {
           )}
         </div>
 
-        <div className="bg-white rounded-3xl border border-gray-100 overflow-hidden mb-10 shadow-sm">
+        <div ref={docsPg.anchorRef} className="bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
           {filteredResources.length === 0 ? (
             <div className="p-12 text-center text-gray-400 text-sm">
               No publications found matching "{search}". Try searching for another term.
             </div>
           ) : (
-            filteredResources.map((r, i) => (
+            docsPg.pageItems.map((r, i) => (
               <motion.div
                 key={r.id || r.title + i}
                 initial={{ opacity: 0, x: -16 }}
@@ -292,7 +293,7 @@ export default function KnowledgeHub() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.03 }}
                 className={`flex items-center gap-4 p-5 ${
-                  i < filteredResources.length - 1 ? "border-b border-gray-50" : ""
+                  i < docsPg.pageItems.length - 1 ? "border-b border-gray-50" : ""
                 } hover:bg-[#F6FBF8] transition-colors group`}
               >
                 <div
@@ -336,6 +337,8 @@ export default function KnowledgeHub() {
             ))
           )}
         </div>
+        <Pagination page={docsPg.page} totalPages={docsPg.totalPages} total={docsPg.total} pageSize={docsPg.pageSize} onChange={docsPg.goTo} label="documents" className="!mt-6" />
+        <div className="mb-10" />
 
         {/* Propose a research paper */}
         <div className="bg-gradient-to-r from-[#0B5D3F] to-[#173B63] rounded-3xl p-10 text-white text-center shadow-lg">
@@ -351,7 +354,7 @@ export default function KnowledgeHub() {
             to={settings.ctaButtonLink || "/contact"}
             className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3 rounded-full font-semibold hover:bg-[#43a047] transition-all shadow-md"
           >
-            {settings.ctaButtonText || "Submit a Proposal"} <ArrowRight size={15} />
+            {settings.ctaButtonText || "Submit a Proposal"}
           </Link>
         </div>
       </div>

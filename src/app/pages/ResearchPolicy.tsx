@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { PageHero } from "../components/layout/PageHero";
-import { BookOpen, FileText, Download, ArrowRight, CheckCircle, ExternalLink, Sparkles } from "lucide-react";
+import { BookOpen, FileText, Download, CheckCircle, ExternalLink, Sparkles } from "lucide-react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
 import { useFirestoreData } from "../../lib/useFirestore";
@@ -96,7 +96,7 @@ export default function ResearchPolicy() {
               </h2>
             </div>
             <Link to="/knowledge-hub" className="inline-flex items-center gap-2 text-[#0B5D3F] font-bold text-sm hover:underline">
-              Explore All Research in Knowledge Hub <ArrowRight size={15} />
+              Explore All Research in Knowledge Hub
             </Link>
           </div>
           
@@ -151,13 +151,12 @@ export default function ResearchPolicy() {
                         <CheckCircle className="text-[#4CAF50] shrink-0" size={18} />
                         <span className="text-gray-800 font-semibold text-sm group-hover:text-[#0A3D2A] transition-colors">{item.title}</span>
                       </div>
-                      <ArrowRight size={14} className="text-gray-400 group-hover:text-[#4CAF50] group-hover:translate-x-1 transition-all" />
                     </Link>
                   </li>
                 ))}
               </ul>
               <Link to="/contact" className="inline-flex items-center gap-2 bg-[#0A3D2A] hover:bg-[#173B63] text-white px-8 py-4 rounded-full font-bold transition-all hover:-translate-y-1 shadow-xl mt-10">
-                Partner With Us <ArrowRight size={20} />
+                Partner With Us
               </Link>
             </div>
             

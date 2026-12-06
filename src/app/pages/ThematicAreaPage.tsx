@@ -6,7 +6,6 @@ import { useFirestoreData } from "../../lib/useFirestore";
 import { getInitialThematicAreas, ThematicArea } from "./admin/sections/ThematicAreasView";
 import { resolveIcon } from "./admin/sections/ProgramsView";
 import { 
-  ArrowRight, 
   TreePine, 
   Leaf, 
   Wind, 
@@ -477,7 +476,6 @@ export default function ThematicAreaPage() {
 
                     <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#0A3D2A]">
                       <span>View Framework & Projects</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </motion.div>
                 </Link>
@@ -614,7 +612,6 @@ export default function ThematicAreaPage() {
               className="inline-flex items-center gap-2 text-sm font-bold text-[#0B5D3F] hover:underline"
             >
               <span>View All Global Projects</span>
-              <ArrowRight size={16} />
             </Link>
           </div>
 
@@ -697,7 +694,6 @@ export default function ThematicAreaPage() {
                 className="inline-flex items-center gap-2 bg-white/15 border border-white/30 text-white px-8 py-4 rounded-full font-semibold text-sm hover:bg-white/25 transition-all"
               >
                 <span>Partner with Us</span>
-                <ArrowRight size={16} />
               </Link>
             </div>
           </div>

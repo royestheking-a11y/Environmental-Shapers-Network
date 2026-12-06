@@ -340,7 +340,7 @@ export function WhatWeDoSection() {
                       onClick={() => setModalStep(step)}
                       className="text-xs text-[#0B5D3F] hover:underline font-semibold flex items-center gap-1"
                     >
-                      Deep Dive <ArrowRight className="w-3 h-3" />
+                      Deep Dive
                     </button>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -418,7 +418,6 @@ export function WhatWeDoSection() {
                 }}
               >
                 <span>Explore Thematic Areas</span>
-                <ArrowRight className="w-4 h-4 text-[#0A261B]" />
               </Link>
               <Link
                 to="/about"

@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { useSettings } from "../../utils/useSettings";
 import { motion } from "motion/react";
 import {
-  MapPin, Mail, Globe, ArrowRight,
+  MapPin, Mail, Globe,
   Twitter, Facebook, Instagram, Linkedin, Youtube,
   Leaf, TreePine, Heart
 } from "lucide-react";
@@ -150,7 +150,7 @@ export function Footer() {
                     disabled={submitting}
                     className="bg-[#4CAF50] hover:bg-[#43a047] text-white px-6 py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:scale-105 whitespace-nowrap disabled:opacity-50"
                   >
-                    {submitting ? "Subscribing..." : <>Subscribe <ArrowRight size={16} /></>}
+                    {submitting ? "Subscribing..." : <>Subscribe</>}
                   </button>
                 </form>
               )}

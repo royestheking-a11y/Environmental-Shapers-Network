@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { PageHero } from "../components/layout/PageHero";
 import { useParams, Link } from "react-router";
 import { motion } from "motion/react";
-import { Calendar, Clock, ChevronRight, ArrowLeft, ArrowRight, Share2, BookOpen, Tag, User, Check, Copy, Newspaper } from "lucide-react";
+import { Calendar, Clock, ChevronRight, ArrowLeft, Share2, BookOpen, Tag, User, Check, Copy, Newspaper } from "lucide-react";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
 import { useFirestoreData } from "../../lib/useFirestore";
 

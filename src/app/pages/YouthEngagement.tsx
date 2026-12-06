@@ -1,6 +1,6 @@
 import { YouthDevelopmentSection } from "../components/home/YouthDevelopmentSection";
 import { PageHero } from "../components/layout/PageHero";
-import { ArrowRight, CheckCircle, Users, Globe2, BookOpen, MapPin, ChevronRight, TreePine } from "lucide-react";
+import { CheckCircle, Users, Globe2, BookOpen, MapPin, ChevronRight, TreePine } from "lucide-react";
 import { Link } from "react-router";
 import { useFirestoreData } from "../../lib/useFirestore";
 import { getInitialProjects, Project } from "./admin/sections/ProjectsView";
@@ -119,7 +119,7 @@ export default function YouthEngagement() {
               subtitle="Community-based grassroots projects initiated and led by youth leaders across the globe."
               action={
                 <Link to="/projects" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B5D3F] hover:text-[#4CAF50] transition-colors shrink-0">
-                  View All Projects <ArrowRight size={15} />
+                  View All Projects
                 </Link>
               }
               itemClassName="w-[85vw] sm:w-[320px] md:w-[360px] shrink-0 snap-start"
@@ -183,7 +183,7 @@ export default function YouthEngagement() {
               subtitle="Summits, campaigns, and hackathons hosted and led by ESN youth members."
               action={
                 <Link to="/events" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B5D3F] hover:text-[#4CAF50] transition-colors shrink-0">
-                  View All Events <ArrowRight size={15} />
+                  View All Events
                 </Link>
               }
               itemClassName="w-[85vw] sm:w-[320px] md:w-[360px] shrink-0 snap-start"
@@ -279,7 +279,7 @@ export default function YouthEngagement() {
                 to="/global-representatives"
                 className="inline-flex items-center justify-center gap-2 bg-[#4CAF50] hover:bg-[#43a047] text-white px-7 py-3.5 rounded-xl font-bold text-sm transition-all shadow-md self-start"
               >
-                Apply as Global Representative <ArrowRight size={16} />
+                Apply as Global Representative
               </Link>
             </div>
 
@@ -300,13 +300,13 @@ export default function YouthEngagement() {
                   to="/impact"
                   className="inline-flex items-center gap-2 bg-[#0A3D2A] hover:bg-[#173B63] text-white px-6 py-3 rounded-xl font-bold text-sm transition-all shadow-sm"
                 >
-                  Impact Dashboard <ArrowRight size={14} />
+                  Impact Dashboard
                 </Link>
                 <Link
                   to="/reports"
                   className="inline-flex items-center gap-2 border border-gray-300 text-gray-700 hover:bg-gray-50 px-6 py-3 rounded-xl font-bold text-sm transition-all"
                 >
-                  Audit Reports <ArrowRight size={14} />
+                  Audit Reports
                 </Link>
               </div>
             </div>

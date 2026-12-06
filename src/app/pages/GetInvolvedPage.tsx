@@ -3,7 +3,7 @@ import { PageHero as SharedPageHero } from "../components/layout/PageHero";
 import { useLocation, Link } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  ChevronRight, Heart, Users, BookOpen, Handshake, Briefcase, ArrowRight,
+  ChevronRight, Heart, Users, BookOpen, Handshake, Briefcase,
   CheckCircle2, MapPin, Globe2, Mail, Building2, Clock, Check,
   Leaf, RefreshCw, Calendar, Star, Sprout, BarChart2, Megaphone,
   Monitor, Pen, GraduationCap, Languages, UserCheck, Trophy,
@@ -208,7 +208,7 @@ function VolunteerPage() {
               <div className="text-xs text-gray-500 flex items-center gap-1 mb-3"><Clock size={10} /> {r.commitment}</div>
               <div className="text-xs bg-[#0B5D3F]/8 text-[#0B5D3F] px-3 py-1.5 rounded-full inline-block mb-4">{r.skills}</div>
               <button onClick={() => apply(r.title)} className="w-full flex items-center justify-center gap-2 bg-[#0B5D3F] text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-[#0a5237] transition-all">
-                Apply for this Role <ArrowRight size={13} />
+                Apply for this Role
               </button>
             </motion.div>
           ))}
@@ -654,7 +654,7 @@ function CampusPage() {
 
               <div className="px-6 pb-5 pt-0">
                 <button className="w-full py-2.5 rounded-xl bg-[#F6FBF8] group-hover:bg-[#0B5D3F] text-[#0B5D3F] group-hover:text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5">
-                  View Chapter Profile <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                  View Chapter Profile
                 </button>
               </div>
             </motion.div>
@@ -796,7 +796,7 @@ function CampusPage() {
         <div className="bg-gradient-to-r from-[#0B5D3F] to-[#173B63] rounded-3xl p-10 text-white text-center">
           <h3 className="text-white mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.4rem, 3vw, 2rem)", fontWeight: 800 }}>Start or Join a Chapter</h3>
           <p className="text-white/70 mb-6 max-w-md mx-auto">Contact us to connect with the nearest ESN campus chapter or start one at your institution.</p>
-          <Link to="/contact" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3.5 rounded-full font-semibold hover:bg-[#43a047] transition-all hover:scale-105">Apply Now <ArrowRight size={15} /></Link>
+          <Link to="/contact" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3.5 rounded-full font-semibold hover:bg-[#43a047] transition-all hover:scale-105">Apply Now</Link>
         </div>
       </div>
     </div>
@@ -908,7 +908,7 @@ function CareersPage() {
                   </div>
                 </div>
                 <button onClick={() => handleApply(j)} className="flex items-center gap-2 bg-[#0B5D3F] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#0a5237] transition-all whitespace-nowrap shrink-0 self-start">
-                  Apply <ArrowRight size={14} />
+                  Apply
                 </button>
               </div>
             </motion.div>
@@ -1025,7 +1025,7 @@ function CareersPage() {
           <div className="bg-gradient-to-r from-[#0B5D3F] to-[#173B63] rounded-3xl p-10 text-white text-center mt-4">
             <h3 className="mb-3" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.4rem, 3vw, 2rem)", fontWeight: 800 }}>Don't See a Fit?</h3>
             <p className="text-white/70 mb-8 max-w-md mx-auto">Send us your CV and we'll keep it on file for opportunities that match your profile.</p>
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3.5 rounded-full font-semibold hover:bg-[#43a047] transition-all hover:scale-105">Send Your CV <ArrowRight size={15} /></Link>
+            <Link to="/contact" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3.5 rounded-full font-semibold hover:bg-[#43a047] transition-all hover:scale-105">Send Your CV</Link>
           </div>
         )}
       </div>
@@ -1362,7 +1362,7 @@ function GlobalRepresentativePage() {
               </p>
             </div>
             <Link to="/programs/youth" className="inline-flex items-center gap-2 text-xs font-bold text-[#4CAF50] hover:text-white transition-colors">
-              Explore Youth Programs <ArrowRight size={14} />
+              Explore Youth Programs
             </Link>
           </div>
 
@@ -1377,7 +1377,7 @@ function GlobalRepresentativePage() {
               </p>
             </div>
             <Link to="/impact" className="inline-flex items-center gap-2 text-xs font-bold text-[#D6A95A] hover:text-white transition-colors">
-              View Impact Dashboard <ArrowRight size={14} />
+              View Impact Dashboard
             </Link>
           </div>
 
@@ -1392,7 +1392,7 @@ function GlobalRepresentativePage() {
               </p>
             </div>
             <Link to="/reports" className="inline-flex items-center gap-2 text-xs font-bold text-[#4CAF50] hover:text-white transition-colors">
-              Download Audit Reports <ArrowRight size={14} />
+              Download Audit Reports
             </Link>
           </div>
         </div>

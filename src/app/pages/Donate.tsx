@@ -5,7 +5,7 @@ import { PageHero } from "../components/layout/PageHero";
 import { useSearchParams } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  Heart, TreePine, Users, Globe2, CheckCircle2, Shield, Leaf, ArrowRight,
+  Heart, TreePine, Users, Globe2, CheckCircle2, Shield, Leaf,
   CreditCard, Building2, Smartphone, ChevronLeft, Lock, RefreshCw,
   Copy, Check, AlertCircle, Download, Star, Banknote, Wallet
 } from "lucide-react";
@@ -367,7 +367,7 @@ export default function Donate() {
                     )}
 
                     <button disabled={amount <= 0} onClick={() => setStep(2)} className="w-full flex items-center justify-center gap-2 bg-[#0B5D3F] hover:bg-[#0a5237] disabled:opacity-40 disabled:cursor-not-allowed text-white py-4 rounded-xl font-bold transition-all hover:scale-[1.02]">
-                      Continue with {activeCurrency.symbol}{amount || 0} {frequency === "monthly" ? "/mo" : ""} <ArrowRight size={18} />
+                      Continue with {activeCurrency.symbol}{amount || 0} {frequency === "monthly" ? "/mo" : ""}
                     </button>
                   </motion.div>
                 )}
@@ -405,7 +405,7 @@ export default function Donate() {
                         </label>
                       </div>
                       <button disabled={!personalInfo.name || !personalInfo.email} onClick={() => setStep(3)} className="w-full flex items-center justify-center gap-2 bg-[#0B5D3F] hover:bg-[#0a5237] disabled:opacity-40 disabled:cursor-not-allowed text-white py-4 rounded-xl font-bold transition-all hover:scale-[1.02]">
-                        Choose Payment Method <ArrowRight size={18} />
+                        Choose Payment Method
                       </button>
                     </div>
                   </motion.div>
@@ -476,7 +476,7 @@ export default function Donate() {
                     </div>
 
                     <button disabled={!payMethod} onClick={() => setStep(4)} className="w-full flex items-center justify-center gap-2 bg-[#0B5D3F] hover:bg-[#0a5237] disabled:opacity-40 disabled:cursor-not-allowed text-white py-4 rounded-xl font-bold transition-all hover:scale-[1.02]">
-                      Continue to {payMethod ? payMethod.charAt(0).toUpperCase() + payMethod.slice(1) : "Payment"} <ArrowRight size={18} />
+                      Continue to {payMethod ? payMethod.charAt(0).toUpperCase() + payMethod.slice(1) : "Payment"}
                     </button>
                   </motion.div>
                 )}

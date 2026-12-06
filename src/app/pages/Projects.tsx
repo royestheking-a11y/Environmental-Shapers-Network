@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Pagination, usePagination } from "../components/ui/ListPagination";
 import { PageHero } from "../components/layout/PageHero";
 import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router";
@@ -25,6 +26,7 @@ export default function Projects() {
     const matchStatus = status === "All" || p.status === status;
     return matchSearch && matchCat && matchStatus;
   });
+  const pg = usePagination(filtered, 9, `${category}-${status}-${search}`);
 
   return (
     <div>
@@ -82,19 +84,19 @@ export default function Projects() {
       {/* Projects Grid */}
       <section className="py-14 bg-[#F6FBF8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between mb-8">
+          <div ref={pg.anchorRef} className="flex items-center justify-between mb-8">
             <p className="text-gray-500 text-sm">{filtered.length} projects found</p>
           </div>
 
           <AnimatePresence mode="wait">
             <motion.div
-              key={`${category}-${status}-${search}`}
+              key={`${category}-${status}-${search}-${pg.page}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"
             >
-              {filtered.map((project) => (
+              {pg.pageItems.map((project) => (
                 <motion.div
                   key={project.id}
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -149,6 +151,8 @@ export default function Projects() {
               ))}
             </motion.div>
           </AnimatePresence>
+
+          <Pagination page={pg.page} totalPages={pg.totalPages} total={pg.total} pageSize={pg.pageSize} onChange={pg.goTo} label="projects" />
 
           {filtered.length === 0 && (
             <div className="text-center py-20 text-gray-400">

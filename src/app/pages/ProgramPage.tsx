@@ -1,9 +1,9 @@
 import { useParams, Link, useLocation } from "react-router";
 import { PageHero } from "../components/layout/PageHero";
+import { Pagination, usePagination } from "../components/ui/ListPagination";
 import { motion, useInView } from "motion/react";
 import { useRef, useMemo, useState } from "react";
-import {
-  ArrowRight, Users, BookOpen, Calendar, ChevronRight, Globe2,
+import { Users, BookOpen, Calendar, ChevronRight, Globe2,
   CheckCircle2, MapPin, Star, TrendingUp, TreePine, Waves, Sun,
   ShieldAlert, Bug, GraduationCap, Microscope
 } from "lucide-react";
@@ -499,7 +499,7 @@ function GenericProgramPage({ d }: { d: any }) {
               subtitle="Active grassroots deployments and field projects operating directly under this program umbrella."
               action={
                 <Link to="/projects" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B5D3F] hover:text-[#4CAF50] transition-colors shrink-0">
-                  View All Projects <ArrowRight size={15} />
+                  View All Projects
                 </Link>
               }
               itemClassName="w-[85vw] sm:w-[320px] md:w-[360px] shrink-0 snap-start"
@@ -571,7 +571,7 @@ function GenericProgramPage({ d }: { d: any }) {
                 Field projects for {d.label} are currently being onboarded and community baseline studies prepared.
               </p>
               <Link to="/projects" className="inline-flex items-center gap-2 text-xs font-bold text-[#0B5D3F] bg-emerald-50 px-4 py-2 rounded-xl hover:bg-emerald-100 transition-colors">
-                Explore All Active Projects <ArrowRight size={13} />
+                Explore All Active Projects
               </Link>
             </div>
           )}
@@ -585,7 +585,7 @@ function GenericProgramPage({ d }: { d: any }) {
               subtitle="Summits, campaigns, and hackathons hosted and led by ESN for this program."
               action={
                 <Link to="/events" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B5D3F] hover:text-[#4CAF50] transition-colors shrink-0">
-                  View All Events <ArrowRight size={15} />
+                  View All Events
                 </Link>
               }
               itemClassName="w-[85vw] sm:w-[320px] md:w-[360px] shrink-0 snap-start"
@@ -659,7 +659,7 @@ function GenericProgramPage({ d }: { d: any }) {
           <p className="text-white/70 mb-8 max-w-lg mx-auto">{d.ctaDesc}</p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link to={d.ctaLink1?.url || "/contact"} className="bg-[#4CAF50] hover:bg-[#43a047] text-white px-7 py-3.5 rounded-full font-semibold transition-all hover:scale-105 flex items-center gap-2">
-              {d.ctaLink1?.text || "Apply Now"} <ArrowRight size={16} />
+              {d.ctaLink1?.text || "Apply Now"}
             </Link>
             <Link to={d.ctaLink2?.url || "/donate"} className="bg-white/15 border border-white/30 hover:bg-white/25 text-white px-7 py-3.5 rounded-full font-semibold transition-all flex items-center gap-2">
               {d.ctaLink2?.text || "Fund a Project"}
@@ -727,7 +727,6 @@ function InsightsPage() {
                     <span>·</span><span className="flex items-center gap-1"><TrendingUp size={10} /> {p.downloads} downloads</span>
                   </div>
                 </div>
-                <ArrowRight size={16} className="text-gray-300 group-hover:text-[#0B5D3F] shrink-0 mt-1 transition-colors" />
               </motion.div>
             ))}
           </div>
@@ -738,7 +737,7 @@ function InsightsPage() {
           <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.4rem, 3vw, 2rem)", fontWeight: 800 }} className="text-white mb-4">Collaborate on Research</h3>
           <p className="text-white/70 mb-8 max-w-lg mx-auto">Partner with ESN's research team, contribute data, or commission a bespoke environmental analysis.</p>
           <Link to="/contact" className="inline-flex items-center gap-2 bg-[#4CAF50] hover:bg-[#43a047] text-white px-7 py-3.5 rounded-full font-semibold transition-all hover:scale-105">
-            Partner With Us <ArrowRight size={16} />
+            Partner With Us
           </Link>
         </motion.div>
       </div>
@@ -779,6 +778,7 @@ function EventsPage() {
     image: e.image,
     description: e.description,
   }));
+  const eventsPg = usePagination(displayEvents, 9, activeTab);
 
   const activeStats = (d.stats && d.stats.length > 0) ? d.stats : DEFAULT_EVENTS_PAGE_SETTINGS.stats;
 
@@ -816,7 +816,6 @@ function EventsPage() {
             <Link to={d.ctaButtonLink || "/contact?subject=Event%20Registration"} className="group/header block">
               <div className="text-[#4CAF50] text-sm font-bold uppercase tracking-wider mb-1 flex items-center gap-1.5 group-hover/header:text-[#388E3C] transition-colors">
                 {d.sectionBadge || "Global Network"}
-                <ArrowRight size={13} className="opacity-0 group-hover/header:opacity-100 group-hover/header:translate-x-1 transition-all" />
               </div>
               <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(1.4rem, 2vw, 1.8rem)", fontWeight: 800 }} className="text-gray-900 group-hover/header:text-[#0B5D3F] transition-colors">
                 {activeTab === "completed" ? "Past & Concluded Events" : activeTab === "ongoing" ? "Live Ongoing Events" : (d.sectionHeading || "Events & Mobilizations")}
@@ -826,7 +825,7 @@ function EventsPage() {
               to={d.ctaButtonLink || "/contact?subject=Event%20Registration"}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-[#0B5D3F] bg-[#0B5D3F]/10 hover:bg-[#0B5D3F] hover:text-white transition-all w-fit"
             >
-              {d.ctaButtonText || "Contact Our Events Team"} <ArrowRight size={14} />
+              {d.ctaButtonText || "Contact Our Events Team"}
             </Link>
           </div>
 
@@ -860,8 +859,8 @@ function EventsPage() {
             ))}
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {displayEvents.map((e: any, i) => {
+          <div ref={eventsPg.anchorRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {eventsPg.pageItems.map((e: any, i) => {
               const isPast = e.status === "completed";
               const isLive = e.status === "ongoing";
 
@@ -947,7 +946,7 @@ function EventsPage() {
                     <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#0B5D3F] group-hover:text-[#4CAF50] transition-colors">
                       <span>{isPast ? "Event Recap & Impact" : "View Event Details"}</span>
                       <span className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                        {isPast ? "View Details" : "Learn More & Register"} <ArrowRight size={13} />
+                        {isPast ? "View Details" : "Learn More & Register"}
                       </span>
                     </div>
                   </Link>
@@ -955,6 +954,8 @@ function EventsPage() {
               );
             })}
           </div>
+
+          <Pagination page={eventsPg.page} totalPages={eventsPg.totalPages} total={eventsPg.total} pageSize={eventsPg.pageSize} onChange={eventsPg.goTo} label="events" />
 
           {displayEvents.length === 0 && (
             <div className="bg-white rounded-3xl p-12 text-center border border-gray-100 shadow-sm">
@@ -982,7 +983,7 @@ function EventsPage() {
             {d.ctaDescription || "Host, sponsor, or attend ESN events worldwide. Contact us to learn about partnership and participation opportunities."}
           </p>
           <Link to={d.ctaButtonLink || "/contact?subject=Event%20Registration"} className="inline-flex items-center gap-2 bg-[#4CAF50] hover:bg-[#43a047] text-white px-7 py-3.5 rounded-full font-semibold transition-all hover:scale-105 shadow-md">
-            {d.ctaButtonText || "Contact Our Events Team"} <ArrowRight size={16} />
+            {d.ctaButtonText || "Contact Our Events Team"}
           </Link>
         </motion.div>
       </div>

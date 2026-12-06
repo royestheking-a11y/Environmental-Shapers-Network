@@ -416,7 +416,7 @@ export default function YouthAdminView() {
                     onClick={() => setViewingInitiative(i)}
                     className="text-xs font-bold text-[#0B5D3F] hover:underline shrink-0"
                   >
-                    View Details →
+                    View Details
                   </button>
                 </div>
               </div>

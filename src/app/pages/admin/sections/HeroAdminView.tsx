@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Plus, Search, Edit3, Trash2, AlertCircle, Image as ImageIcon, Globe2, Zap, ArrowRight, Layers, RotateCcw, Sparkles } from "lucide-react";
+import { Plus, Search, Edit3, Trash2, AlertCircle, Image as ImageIcon, Globe2, Zap, Layers, RotateCcw, Sparkles } from "lucide-react";
 import { ImageUploadField } from "../../../components/ui/ImageUploadField";
 import { useFirestoreData, saveFirestoreData } from "../../../../lib/useFirestore";
 import { logAdminActivity } from "../../../../lib/activityLogger";
@@ -327,7 +327,7 @@ export default function HeroAdminView() {
           href="/admin/representatives"
           className="px-4 py-2 rounded-xl bg-white border border-[#4CAF50]/40 text-[#0B5D3F] text-xs font-bold hover:bg-[#0B5D3F] hover:text-white transition-all flex items-center gap-1.5 shrink-0"
         >
-          <Zap size={13} /> Edit Global Reps <ArrowRight size={13} />
+          <Zap size={13} /> Edit Global Reps
         </a>
       </div>
 

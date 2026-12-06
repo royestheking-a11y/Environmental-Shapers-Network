@@ -1,7 +1,8 @@
 import { Link } from "react-router";
+import { Pagination, usePagination } from "../components/ui/ListPagination";
 import { PageHero } from "../components/layout/PageHero";
 import { motion } from "motion/react";
-import { ArrowRight, Leaf } from "lucide-react";
+import { Leaf } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
 import { getInitialPrograms, resolveIcon, ProgramData } from "./admin/sections/ProgramsView";
@@ -21,6 +22,7 @@ export default function AllPrograms() {
     if (activeFilter === "All") return programs;
     return programs.filter(p => p.category === activeFilter);
   }, [programs, activeFilter]);
+  const programsPg = usePagination(filteredPrograms, 9, activeFilter);
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
@@ -44,8 +46,8 @@ export default function AllPrograms() {
         </div>
 
         {/* Program Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredPrograms.map((p, i) => {
+        <div ref={programsPg.anchorRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {programsPg.pageItems.map((p, i) => {
             const IconComp = resolveIcon(p.iconName);
             return (
               <motion.div key={p.slug} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}
@@ -71,13 +73,14 @@ export default function AllPrograms() {
                     ) : null)}
                   </div>
                   <Link to={`/programs/${p.slug}`} className="flex items-center gap-2 text-sm font-bold transition-all group-hover:gap-3 mt-auto" style={{ color: p.color }}>
-                    Explore Program <ArrowRight size={14} />
+                    Explore Program
                   </Link>
                 </div>
               </motion.div>
             );
           })}
         </div>
+        <Pagination page={programsPg.page} totalPages={programsPg.totalPages} total={programsPg.total} pageSize={programsPg.pageSize} onChange={programsPg.goTo} label="programs" />
 
         {/* CTA */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
@@ -86,7 +89,7 @@ export default function AllPrograms() {
           <p className="text-white/70 mb-8 max-w-md mx-auto">Partner with ESN programs as a funder, technical partner, or implementing organization.</p>
           <div className="flex items-center justify-center gap-4 flex-wrap">
             <Link to="/partner" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3.5 rounded-full font-semibold hover:bg-[#43a047] transition-all hover:scale-105">
-              Partner With Us <ArrowRight size={15} />
+              Partner With Us
             </Link>
             <Link to="/donate" className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white px-7 py-3.5 rounded-full font-semibold hover:bg-white/20 transition-all">
               Fund a Program

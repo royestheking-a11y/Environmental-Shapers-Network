@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Link } from "react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { ImageWithFallback } from "../ui/ImageWithFallback";
 import { getInitialWhoWeAreFeatures, getInitialWhoWeAreStory, WhoWeAreStory } from "../../pages/admin/sections/WhoWeAreAdminView";
 import { getInitialStats, StatItem } from "../../pages/admin/sections/StatsAdminView";
@@ -138,7 +138,7 @@ export function WhoWeAreSection() {
                 to="/about"
                 className="inline-flex items-center gap-2 bg-[#0B5D3F] hover:bg-[#0a4d33] text-white px-7 py-3.5 rounded-full font-semibold transition-all hover:-translate-y-0.5 shadow-lg shadow-[#0B5D3F]/25"
               >
-                Our Full Story <ArrowRight size={16} />
+                Our Full Story
               </Link>
             </div>
           </motion.div>

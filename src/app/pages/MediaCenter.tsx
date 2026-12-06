@@ -1,9 +1,10 @@
 import { useState, useMemo } from "react";
+import { Pagination, usePagination } from "../components/ui/ListPagination";
 import { PageHero } from "../components/layout/PageHero";
 import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router";
 import {
-  Camera, Download, Mail, ArrowRight, Radio, Newspaper, Video, Mic,
+  Camera, Download, Mail, Radio, Newspaper, Video, Mic,
   Calendar, Globe2, FileText, X, ExternalLink, Filter, Sparkles, MapPin, Eye
 } from "lucide-react";
 import { useFirestoreData } from "../../lib/useFirestore";
@@ -178,6 +179,7 @@ export default function MediaCenter() {
   const filteredMedia = activeCategory === "All"
     ? combinedMedia
     : combinedMedia.filter((m) => m.category === activeCategory);
+  const mediaPg = usePagination(filteredMedia, 12, activeCategory);
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
@@ -191,7 +193,7 @@ export default function MediaCenter() {
       >
         <div className="flex flex-wrap gap-4">
           <Link to="/contact" className="inline-flex items-center gap-2 bg-[#4CAF50] text-white px-7 py-3.5 rounded-full font-bold text-sm hover:bg-[#43a047] transition-all hover:scale-105 shadow-lg shadow-[#4CAF50]/30">
-            Media Inquiries & Interviews <ArrowRight size={15} />
+            Media Inquiries & Interviews
           </Link>
           <a href="#press-releases" className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white px-7 py-3.5 rounded-full font-bold text-sm transition-all">
             View Press Releases <Newspaper size={15} />
@@ -259,8 +261,8 @@ export default function MediaCenter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredMedia.map((item, i) => (
+          <div ref={mediaPg.anchorRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {mediaPg.pageItems.map((item, i) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -301,12 +303,13 @@ export default function MediaCenter() {
                 <div className="p-4 bg-white border-t border-gray-50 flex items-center justify-between text-xs">
                   <span className="text-gray-400 text-[11px] truncate max-w-[170px]">{item.credit}</span>
                   <span className="text-[#0B5D3F] font-bold inline-flex items-center gap-1 group-hover:underline">
-                    View <ArrowRight size={11} />
+                    View
                   </span>
                 </div>
               </motion.div>
             ))}
           </div>
+          <Pagination page={mediaPg.page} totalPages={mediaPg.totalPages} total={mediaPg.total} pageSize={mediaPg.pageSize} onChange={mediaPg.goTo} label="photos" />
         </div>
 
         {/* Lightbox Modal */}
@@ -412,7 +415,7 @@ export default function MediaCenter() {
                     to={pr.link || `/news/${pr.id}`}
                     className="flex items-center gap-1.5 text-xs font-semibold text-[#0B5D3F] bg-[#0B5D3F]/8 px-4 py-2 rounded-xl hover:bg-[#0B5D3F] hover:text-white transition-all"
                   >
-                    Read Story <ArrowRight size={12} />
+                    Read Story
                   </Link>
                   <Link
                     to="/contact"
