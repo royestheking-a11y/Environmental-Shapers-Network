@@ -132,7 +132,7 @@ export default function ResearchPolicy() {
       </section>
 
       {/* Research Areas */}
-      <section className="py-24 bg-[#E6F3EB]">
+      <section className="pt-24 pb-28 bg-[#F6FBF8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
@@ -163,8 +163,8 @@ export default function ResearchPolicy() {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-tr from-[#4CAF50]/20 to-transparent rounded-3xl transform rotate-3" />
               <img 
-                src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=800" 
-                alt="Research laboratory" 
+                src="/Speaking on Climate Adaptation and Resilience in South Asia- CEPCA 2024, Ottawa, Canada.jpeg"
+                alt="ESN speaking on climate adaptation research at CEPCA 2024, Ottawa" 
                 className="relative z-10 rounded-3xl shadow-2xl object-cover h-[500px] w-full"
               />
               <div className="absolute -bottom-6 -left-6 z-20 bg-white p-6 rounded-2xl shadow-xl max-w-[250px]">

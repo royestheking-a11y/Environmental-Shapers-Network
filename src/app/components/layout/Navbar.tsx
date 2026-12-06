@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Menu, X, ChevronDown, Mountain,
-  Users, BookOpen, BarChart3, Calendar, HeartHandshake, HandHeart
+  Users, BookOpen, BarChart3, Calendar, HeartHandshake, HandHeart, HandCoins
 } from "lucide-react";
 const esnLogoWhite = "/logo-white.png";
 const esnLogo = "/logo.png";
@@ -142,12 +142,10 @@ export function Navbar() {
             <div className="hidden lg:flex items-center gap-3">
               <Link
                 to="/donate"
-                className="group flex items-center gap-2 bg-gradient-to-r from-[#0B5D3F] to-[#2E7D32] text-white pl-1.5 pr-5 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-900/25"
+                className="group flex items-center gap-2 bg-[#0B5D3F] hover:bg-[#0E7049] text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-900/25"
               >
-                <span className="w-7 h-7 rounded-full bg-white/15 ring-1 ring-white/30 flex items-center justify-center group-hover:bg-white transition-colors duration-300">
-                  <HandHeart size={15} strokeWidth={2.25} className="text-white group-hover:text-[#0B5D3F] transition-colors duration-300" />
-                </span>
                 Support Us
+                <HandCoins size={17} strokeWidth={2} className="text-white transition-transform duration-300 group-hover:scale-110" />
               </Link>
 
             </div>
