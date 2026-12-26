@@ -33,7 +33,7 @@ export function getInitialHeroSlides(): HeroSlide[] {
       id: 2,
       tag: "Nature-Based Solutions",
       heading: "Together We Restore,\nProtect & Innovate",
-      sub: "From reforestation to marine conservation, ESN leads science-driven environmental action across 80+ countries, shaping a sustainable future for generations to come.",
+      sub: "From reforestation to marine conservation, ESN leads science-driven environmental action across 12 countries, shaping a sustainable future for generations to come.",
       image: "/Speaking on Climate Adaptation and Resilience in South Asia- CEPCA 2024, Ottawa, Canada.jpeg",
     },
     {

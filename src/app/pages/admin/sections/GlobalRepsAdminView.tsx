@@ -106,7 +106,7 @@ export const defaultGlobalRepsSettings: GlobalRepsSettings = {
   floatingBadgeSub: "UN & COP Credentialed Network",
   stats: [
     { label: "Country Reps", val: "12" },
-    { label: "Active Nations", val: "190+" },
+    { label: "Active Nations", val: "12" },
     { label: "Regional Hubs", val: "12" },
     { label: "Volunteers", val: "48K+" }
   ],

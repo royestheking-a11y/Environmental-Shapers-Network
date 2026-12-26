@@ -1,3 +1,4 @@
+import { useImpactFigures } from "../utils/useImpactFigures";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { PageHero } from "../components/layout/PageHero";
 import { Link } from "react-router";
@@ -71,11 +72,10 @@ export default function Impact() {
   const treeStat = stats.find(s => s.label?.toLowerCase().includes("tree") || s.iconName === "TreePine") || stats[0];
   const co2Stat = stats.find(s => s.label?.toLowerCase().includes("co2") || s.label?.toLowerCase().includes("co₂") || s.label?.toLowerCase().includes("carbon")) || stats[1];
 
-  const currentTreeCount = Number(treeStat?.value) || 2400000;
+  const currentTreeCount = Number(treeStat?.value) || 0;
   const currentCO2 = Number(co2Stat?.value) || Math.round(currentTreeCount * 0.0625);
 
-  const countryStat = stats.find(s => s.label?.toLowerCase().includes("countr") || s.label?.toLowerCase().includes("nation") || s.label?.toLowerCase().includes("partner") || s.iconName === "Globe2");
-  const dynamicCountryCount = countryStat ? `${formatNumber(Number(countryStat.value) || 0)}${countryStat.suffix !== undefined ? countryStat.suffix : "+"}` : "80+";
+  const { countries: dynamicCountryCount } = useImpactFigures();
 
   // Dynamic tree trend dataset based on current count
   const dynamicTreeData = [

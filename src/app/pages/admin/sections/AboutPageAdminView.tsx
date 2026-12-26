@@ -1,3 +1,4 @@
+import { useImpactFigures } from "../../../utils/useImpactFigures";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Plus, Edit3, Trash2, AlertCircle, Save, LayoutTemplate, Users, History, AlignLeft, Image as ImageIcon, Target, Globe2, BarChart3, Award, TreePine, Calendar, ExternalLink, Link2, Sparkles } from "lucide-react";
@@ -112,7 +113,7 @@ export const initialStoryData: AboutStoryData = {
   quoteAuthor: "Imran Hossain & Abu Hanif · Co-Founders",
   paragraph1: "ESN was born in the summer of 2019, weeks after Bangladesh recorded its worst monsoon flooding in a generation. Scientists from MIT and IPCC confirmed what local communities already feared — climate change was amplifying these disasters. A group of young people, led by Imran Hossain and Abu Hanif, responded not with despair but with a plan.",
   paragraph2: "They planted 1,000 mangrove seedlings in the Sundarbans that first weekend. Within six months, 400 volunteers had joined. Within a year, they had their first international chapter in Kolkata. What followed was not a slow institutional climb but an organic explosion of communities joining a movement they felt was genuinely theirs.",
-  paragraph3: "Today ESN operates in 80+ countries — but the ethos remains unchanged: local ownership, global solidarity, science-driven humility, and a refusal to accept that the world's poorest communities should bear the heaviest burden of a crisis they did least to create."
+  paragraph3: "Today ESN operates in 12 countries — but the ethos remains unchanged: local ownership, global solidarity, science-driven humility, and a refusal to accept that the world's poorest communities should bear the heaviest burden of a crisis they did least to create."
 };
 
 export const initialMilestones: AboutMilestone[] = [
@@ -171,6 +172,7 @@ export const initialGlobalPresenceData: AboutGlobalPresenceData = {
 
 
 export default function AboutPageAdminView() {
+  const figures = useImpactFigures();
   const [activeTab, setActiveTab] = useState<"hero" | "story" | "milestones" | "team" | "vision" | "presence" | "awards">("hero");
 
   const [heroData, setHeroData] = useFirestoreData<AboutHeroData>("esn_about_hero", initialHeroData);
@@ -416,8 +418,6 @@ export default function AboutPageAdminView() {
               if (n >= 1000) return (n / 1000).toFixed(0) + "K";
               return n.toLocaleString();
             }
-            const treeStat = liveStat.find((s: any) => s.label?.toLowerCase().includes("tree") || s.iconName === "TreePine");
-            const countriesStat = liveStat.find((s: any) => s.label?.toLowerCase().includes("countr") || s.label?.toLowerCase().includes("nation") || s.iconName === "Globe2");
             const communitiesStat = liveStat.find((s: any) => s.label?.toLowerCase().includes("communit") || s.label?.toLowerCase().includes("chapter"));
             const currentYear = new Date().getFullYear();
             const yearsNum = Math.max(currentYear - 2019, 7);
@@ -425,17 +425,17 @@ export default function AboutPageAdminView() {
             const cards = [
               {
                 icon: Globe2,
-                value: countriesStat ? `${fmt(countriesStat.value)}${countriesStat.suffix ?? "+"}` : "80+",
-                label: countriesStat?.label || "Countries Active",
+                value: figures.countries,
+                label: "Countries Active",
                 color: "#0B5D3F",
-                connected: !!countriesStat,
+                connected: true,
               },
               {
                 icon: TreePine,
-                value: treeStat ? `${fmt(treeStat.value)}${treeStat.suffix ?? "+"}` : "2.4M+",
-                label: treeStat?.label || "Trees Planted",
+                value: figures.trees,
+                label: "Trees Planted",
                 color: "#4CAF50",
-                connected: !!treeStat,
+                connected: true,
               },
               {
                 icon: Users,
@@ -541,14 +541,7 @@ export default function AboutPageAdminView() {
                 <input type="text" value={storyData?.headline2 || ""} onChange={e => setStoryData({ ...storyData, headline2: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#F6FBF8] border border-gray-200 text-sm focus:outline-none focus:border-[#4CAF50]" />
               </div>
             </div>
-            <div>
-              <label className="text-xs font-bold text-gray-600 mb-1.5 block">Co-Founder Quote</label>
-              <textarea rows={2} value={storyData?.quoteText || ""} onChange={e => setStoryData({ ...storyData, quoteText: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#F6FBF8] border border-gray-200 text-sm focus:outline-none focus:border-[#4CAF50]" />
-            </div>
-            <div>
-              <label className="text-xs font-bold text-gray-600 mb-1.5 block">Quote Author</label>
-              <input type="text" value={storyData?.quoteAuthor || ""} onChange={e => setStoryData({ ...storyData, quoteAuthor: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#F6FBF8] border border-gray-200 text-sm focus:outline-none focus:border-[#4CAF50]" />
-            </div>
+            <p className="text-xs text-gray-500">The co-founder quote is edited under "Who We Are" and shows on the homepage.</p>
             <div>
               <label className="text-xs font-bold text-gray-600 mb-1.5 block">Story Paragraph 1</label>
               <textarea rows={3} value={storyData?.paragraph1 || ""} onChange={e => setStoryData({ ...storyData, paragraph1: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#F6FBF8] border border-gray-200 text-sm focus:outline-none focus:border-[#4CAF50]" />

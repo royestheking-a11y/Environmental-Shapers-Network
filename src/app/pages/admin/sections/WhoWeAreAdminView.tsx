@@ -26,7 +26,7 @@ export interface WhoWeAreStory {
 export function getInitialWhoWeAreStory(): WhoWeAreStory {
   return {
     tagline: "Who We Are",
-    subtagline: "Est. 2019 · 80+ Countries",
+    subtagline: "Est. 2019 · 12 Countries",
     title1: "Shaping Change Through",
     title2: "Science, Community & Courage",
     description: "Environmental Shapers Network (ESN) is a globally active NGO bringing together environmental scientists, frontline communities, youth advocates, researchers, and policymakers across 80+ countries. We operate at the intersection of ecology, social justice, and systemic innovation.",

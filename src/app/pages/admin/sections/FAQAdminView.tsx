@@ -64,7 +64,7 @@ export default function FAQAdminView() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h2 className="text-2xl font-bold text-gray-900">Manage FAQs</h2>
-          <p className="text-gray-500 text-sm">Update the Q/A section displayed on the homepage.</p>
+          <p className="text-gray-500 text-sm">Update the Q/A section displayed on the FAQ page (linked in the footer).</p>
         </div>
         <button 
           onClick={() => { setFormData({ question: "", answer: "" }); setEditingId(null); setShowAdd(true); }}

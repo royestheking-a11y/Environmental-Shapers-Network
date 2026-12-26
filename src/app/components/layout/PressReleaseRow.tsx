@@ -41,7 +41,7 @@ const fallbackNews = [
 export function PressReleaseRow() {
   const [cmsContent] = useFirestoreData<any[]>("esn_cms_content", fallbackNews);
   const published = (cmsContent || []).filter((n: any) => n.status === "Published" || !n.status);
-  const news = published.length > 0 ? published : fallbackNews;
+  const news = [...(published.length > 0 ? published : fallbackNews)].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
   return (
     <section className="py-16 bg-white" aria-label="Press releases">

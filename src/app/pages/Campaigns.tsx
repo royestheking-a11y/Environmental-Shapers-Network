@@ -1,3 +1,4 @@
+import { useImpactFigures } from "../utils/useImpactFigures";
 import { Link } from "react-router";
 import { Pagination, usePagination } from "../components/ui/ListPagination";
 import { PageHero } from "../components/layout/PageHero";
@@ -22,9 +23,8 @@ export default function Campaigns() {
 
   const statsList = statsData && statsData.length > 0 ? statsData : getInitialStats();
   const projectStat = statsList.find(s => s.label.toLowerCase().includes("project"));
-  const countriesStat = statsList.find(s => s.label.toLowerCase().includes("country") || s.label.toLowerCase().includes("countries reached") || s.label.toLowerCase().includes("partner"));
   const projectCount = projectStat ? `${projectStat.value}${projectStat.suffix || "+"}` : "470+";
-  const countriesCount = countriesStat ? `${countriesStat.value}${countriesStat.suffix || "+"}` : "80+";
+  const { countries: countriesCount } = useImpactFigures();
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">

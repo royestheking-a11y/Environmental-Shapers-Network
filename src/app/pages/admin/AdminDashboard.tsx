@@ -1,3 +1,4 @@
+import { useImpactFigures } from "../../utils/useImpactFigures";
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate, useParams, useLocation, Link } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
@@ -59,7 +60,6 @@ const sidebarItems = [
   { icon: MonitorPlay, label: "Hero Section", id: "hero" },
   { icon: Compass, label: "Who We Are", id: "whoweare" },
   { icon: BarChart3, label: "Impact Stats", id: "stats" },
-  { icon: Heart, label: "Mission & Goals", id: "mission" },
   { icon: Target, label: "Thematic Areas", id: "thematic" },
   { icon: BookOpen, label: "Knowledge Hub", id: "knowledge-hub" },
   { icon: FileText, label: "Audit & Reports", id: "reports" },
@@ -1216,7 +1216,7 @@ function CMSView({ content, onDelete, onToggle, onShowAdd, showAdd, newContent, 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-gray-900 font-bold" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>News & Articles Studio</h3>
-          <p className="text-sm text-gray-400">{items.length} total articles & news items · Live publication to Homepage and Media Center</p>
+          <p className="text-sm text-gray-400">{items.length} total articles & news items · Shown in the Press Releases row on every page and in the Media Center</p>
         </div>
         <div className="flex items-center gap-3">
           {items.length === 0 && onRestoreDefaults && (
@@ -1305,7 +1305,7 @@ function CMSView({ content, onDelete, onToggle, onShowAdd, showAdd, newContent, 
               <div className="sm:col-span-3 flex items-center pt-2">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" checked={newContent.featured || false} onChange={(e) => setNewContent({ ...newContent, featured: e.target.checked })} className="w-4 h-4 rounded text-[#0B5D3F] focus:ring-[#0B5D3F]" />
-                  <span className="text-sm font-bold text-gray-700">Feature this story on the Homepage</span>
+                  <span className="text-sm font-bold text-gray-700">Show this story first in the Press Releases row</span>
                 </label>
               </div>
             </div>
@@ -1395,7 +1395,7 @@ function CMSView({ content, onDelete, onToggle, onShowAdd, showAdd, newContent, 
               <div className="sm:col-span-3 flex items-center pt-2">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" checked={editingContent.featured || false} onChange={(e) => setEditingContent({ ...editingContent, featured: e.target.checked })} className="w-4 h-4 rounded text-[#0B5D3F] focus:ring-[#0B5D3F]" />
-                  <span className="text-sm font-bold text-gray-700">Feature this story on the Homepage</span>
+                  <span className="text-sm font-bold text-gray-700">Show this story first in the Press Releases row</span>
                 </label>
               </div>
             </div>
@@ -1726,6 +1726,7 @@ function UsersAdminView() {
 }
 
 function AnalyticsView({ weeklyData, monthlyDonations }: any) {
+  const figures = useImpactFigures();
   const [timeRange, setTimeRange] = useState<"7d" | "30d" | "90d" | "year">("30d");
   const [revenueYear, setRevenueYear] = useState("2026");
 
@@ -1825,8 +1826,8 @@ function AnalyticsView({ weeklyData, monthlyDonations }: any) {
       ["Active Environmental Projects", totalProjectsCount.toString(), "Global Deployments"],
       ["Active Global Campaigns", activeCampaignsCount.toString(), "In Progress"],
       ["Verified Newsletter Subscribers", totalSubscribersCount.toLocaleString(), "Active"],
-      ["Trees Planted Milestone", "2,400,000+", "Verified"],
-      ["Carbon Sequestered (MT CO₂)", "150,000+", "Calculated"],
+      ["Trees Planted", figures.treesFull, "From Impact Stats"],
+      ["Carbon Sequestered (MT CO₂)", figures.co2Full, "Calculated"],
       [],
       ["TRAFFIC BREAKDOWN", "SHARE (%)"],
       ...trafficSources.map(t => [t.name, `${t.value}%`]),
@@ -1891,7 +1892,7 @@ function AnalyticsView({ weeklyData, monthlyDonations }: any) {
           { label: "Total Donations Raised", value: `$${totalDonationsAmount.toLocaleString()}`, sub: `${verifiedDonorsCount} verified backers`, icon: Heart, color: "#0B5D3F", up: true },
           { label: "Total Applications", value: totalAppsCount.toLocaleString(), sub: "Volunteers, Reps & Careers", icon: Users, color: "#173B63", up: true },
           { label: "Newsletter Reach", value: totalSubscribersCount.toLocaleString(), sub: "Active global readers", icon: Mail, color: "#4CAF50", up: true },
-          { label: "Active Field Projects", value: totalProjectsCount.toString(), sub: "Across 80+ countries", icon: Globe2, color: "#D6A95A", up: true },
+          { label: "Active Field Projects", value: totalProjectsCount.toString(), sub: `Across ${figures.countries} countries`, icon: Globe2, color: "#D6A95A", up: true },
         ].map((kpi, i) => (
           <div key={i} className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300">
             <div className="flex items-center justify-between mb-3">
@@ -2081,7 +2082,7 @@ function AnalyticsView({ weeklyData, monthlyDonations }: any) {
             </div>
           </div>
           <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-            <span>Global Coverage: 80+ Nations</span>
+            <span>Global Coverage: {figures.countries} Nations</span>
             <span className="text-[#0B5D3F] font-bold">100% Verified</span>
           </div>
         </div>

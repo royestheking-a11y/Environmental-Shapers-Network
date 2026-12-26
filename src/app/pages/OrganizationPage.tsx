@@ -1,3 +1,4 @@
+import { useImpactFigures } from "../utils/useImpactFigures";
 import { useState, useMemo } from "react";
 import { PageHero as SharedPageHero } from "../components/layout/PageHero";
 import { useLocation, Link } from "react-router";
@@ -52,6 +53,7 @@ const awards = [
 
 
 function OurTeamPage() {
+  const { countries } = useImpactFigures();
   const [teamData] = useFirestoreData<AboutTeamMember[]>("esn_about_team", initialTeamMembers);
   const [selectedMember, setSelectedMember] = useState<AboutTeamMember | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All");
@@ -74,14 +76,14 @@ function OurTeamPage() {
       <PageHero
         title="Our Global Team"
         icon={Users}
-        sub="Meet the scientists, strategists, and grassroots leaders driving environmental action across 80+ nations."
+        sub={`Meet the scientists, strategists, and grassroots leaders driving environmental action across ${countries} nations.`}
         image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400"
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
 
         {/* Top metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">
-          {[["120+", "Staff & Officers"], ["80+", "Country Secretariats"], ["300+", "Scientific Advisors"], ["48K+", "Youth Network"]].map(([v, l]) => (
+          {[["120+", "Staff & Officers"], [countries, "Countries"], ["300+", "Scientific Advisors"], ["48K+", "Youth Network"]].map(([v, l]) => (
             <div key={l} className="bg-white rounded-2xl p-5 text-center border border-gray-100 shadow-sm">
               <div className="text-2xl font-black text-[#0B5D3F]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{v}</div>
               <div className="text-xs text-gray-500 mt-1">{l}</div>
@@ -436,6 +438,7 @@ function BoardPage() {
 }
 
 function ReportsPage() {
+  const { countries } = useImpactFigures();
   const [reportsData] = useFirestoreData<any[]>("esn_reports_admin", defaultAuditReports);
   const [settingsData] = useFirestoreData<any>("esn_reports_settings", defaultReportsSettings);
   const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
@@ -589,7 +592,7 @@ function ReportsPage() {
               </div>
               <h3 className="font-bold text-lg mb-2">Global Representatives</h3>
               <p className="text-xs text-white/80 leading-relaxed mb-6">
-                Connect with our authorized Country & Regional Representatives leading local action across 80+ countries.
+                Connect with our authorized Country & Regional Representatives leading local action across {countries} countries.
               </p>
             </div>
             <Link to="/global-representatives" className="inline-flex items-center gap-2 text-xs font-bold text-[#4CAF50] hover:text-white transition-colors">
@@ -608,9 +611,8 @@ function AwardsPage() {
   const awardsList = awardsData && awardsData.length > 0 ? awardsData : awards;
 
   const awardsStat = statsData.find(s => s.label.toLowerCase().includes("award"));
-  const countriesStat = statsData.find(s => s.label.toLowerCase().includes("countries reached") || s.label.toLowerCase().includes("country"));
   const awardsCount = awardsStat ? `${awardsStat.value}${awardsStat.suffix || ""}` : `${awardsList.length}`;
-  const countriesCount = countriesStat ? `${countriesStat.value}${countriesStat.suffix || "+"}` : "190+";
+  const { countries: countriesCount } = useImpactFigures();
 
   return (
     <div className="bg-[#F6FBF8] min-h-screen">
@@ -620,7 +622,7 @@ function AwardsPage() {
           {[
             [awardsCount, "International Awards"],
             ["12", "Global Certifications"],
-            [countriesCount, "Countries Recognized In"],
+            [countriesCount, "Countries Active"],
             ["2019", "Founded"]
           ].map(([v, l]) => (
             <div key={l} className="bg-white rounded-2xl p-5 text-center border border-gray-100 shadow-sm">

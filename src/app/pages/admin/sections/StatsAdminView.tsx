@@ -21,10 +21,10 @@ export interface StatItem {
 
 export function getInitialStats(): StatItem[] {
   return [
-    { id: 1, iconName: "TreePine", value: 2400000, suffix: "+", label: "Trees Planted", description: "Across reforestation projects worldwide", color: "text-[#0B5D3F]", bgColor: "bg-[#0B5D3F]/10" },
-    { id: 2, iconName: "Leaf", value: 150000, suffix: " MT", label: "CO₂ Sequestered", description: "Metric tons of carbon sequestered", color: "text-[#4CAF50]", bgColor: "bg-[#4CAF50]/10" },
+    { id: 1, iconName: "TreePine", value: 40000, suffix: "+", label: "Trees Planted", description: "Across reforestation projects worldwide", color: "text-[#0B5D3F]", bgColor: "bg-[#0B5D3F]/10" },
+    { id: 2, iconName: "Leaf", value: 2500, suffix: " MT", label: "CO₂ Sequestered", description: "Metric tons of carbon sequestered", color: "text-[#4CAF50]", bgColor: "bg-[#4CAF50]/10" },
     { id: 3, iconName: "Building2", value: 12000, suffix: "+", label: "Communities Reached", description: "+0 across 3 sectors", color: "text-[#0B5D3F]", bgColor: "bg-[#0B5D3F]/10" },
-    { id: 4, iconName: "Globe2", value: 80, suffix: "+", label: "Countries Active", description: "+5 new countries", color: "text-[#D6A95A]", bgColor: "bg-[#D6A95A]/10" },
+    { id: 4, iconName: "Globe2", value: 12, suffix: "", label: "Countries Active", description: "Where our network is active", color: "text-[#D6A95A]", bgColor: "bg-[#D6A95A]/10" },
     { id: 5, iconName: "Target", value: 470, suffix: "+", label: "Active Projects", description: "0 active initiatives", color: "text-[#4CAF50]", bgColor: "bg-[#4CAF50]/10" },
     { id: 6, iconName: "Award", value: 24, suffix: "", label: "International Awards", description: "+3 this year", color: "text-[#4CAF50]", bgColor: "bg-[#4CAF50]/10" },
   ];

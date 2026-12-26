@@ -1,9 +1,9 @@
+import { useImpactFigures } from "../../utils/useImpactFigures";
 import { motion } from "motion/react";
 import { Link } from "react-router";
 import { Check } from "lucide-react";
 import { ImageWithFallback } from "../ui/ImageWithFallback";
 import { getInitialWhoWeAreFeatures, getInitialWhoWeAreStory, WhoWeAreStory } from "../../pages/admin/sections/WhoWeAreAdminView";
-import { getInitialStats, StatItem } from "../../pages/admin/sections/StatsAdminView";
 import { useFirestoreData } from "../../../lib/useFirestore";
 import { resolveIcon } from "../../pages/admin/sections/ProgramsView";
 
@@ -34,16 +34,9 @@ const proofPoints = [
 export function WhoWeAreSection() {
   const [featuresRaw] = useFirestoreData<any[]>("esn_whoweare_admin", getInitialWhoWeAreFeatures());
   const [storyRaw] = useFirestoreData<WhoWeAreStory>("esn_whoweare_story", getInitialWhoWeAreStory());
-  const [statsRaw] = useFirestoreData<StatItem[]>("esn_stats_admin", getInitialStats());
+  const { countries: countriesCount } = useImpactFigures();
   const story = storyRaw || getInitialWhoWeAreStory();
 
-  const statsList = statsRaw && statsRaw.length > 0 ? statsRaw : getInitialStats();
-  const countriesStat = statsList.find(s =>
-    s.label.toLowerCase().includes("countries reached") ||
-    s.label.toLowerCase().includes("country") ||
-    s.label.toLowerCase().includes("partner")
-  );
-  const countriesCount = countriesStat ? `${countriesStat.value}${countriesStat.suffix !== undefined ? countriesStat.suffix : "+"}` : "80+";
   const yearsCount = Math.max(new Date().getFullYear() - 2019, 7);
 
   const features = (featuresRaw && featuresRaw.length > 0 ? featuresRaw : defaultFeatures).map((f) => ({

@@ -1,3 +1,4 @@
+import { useImpactFigures } from "../utils/useImpactFigures";
 import { YouthDevelopmentSection } from "../components/home/YouthDevelopmentSection";
 import { PageHero } from "../components/layout/PageHero";
 import { CheckCircle, Users, Globe2, BookOpen, MapPin, ChevronRight, TreePine } from "lucide-react";
@@ -10,6 +11,7 @@ import { RollingCarousel } from "../components/ui/RollingCarousel";
 import { useMemo } from "react";
 
 export default function YouthEngagement() {
+  const { trees, countries } = useImpactFigures();
   const [allProjects] = useFirestoreData<Project[]>("esn_projects_admin", getInitialProjects());
   const [allEvents] = useFirestoreData<ESNEvent[]>("esn_events", getInitialEvents());
 
@@ -272,7 +274,7 @@ export default function YouthEngagement() {
                   Lead As a Country Representative
                 </h3>
                 <p className="text-white/80 text-sm leading-relaxed mb-8">
-                  Ready to step onto the global stage? ESN appoints dedicated Country & Regional Representatives across 80+ nations with UN & COP credentialed seats.
+                  Ready to step onto the global stage? ESN appoints dedicated Country & Regional Representatives across {countries} nations with UN & COP credentialed seats.
                 </p>
               </div>
               <Link
@@ -292,7 +294,7 @@ export default function YouthEngagement() {
                   Verified Impact & Annual Audits
                 </h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-8">
-                  Explore real-time data on how youth volunteers and grassroots projects contribute to our global 2.4M+ trees planted and carbon reduction targets.
+                  Explore real-time data on how youth volunteers and grassroots projects contribute to our global {trees} trees planted and carbon reduction targets.
                 </p>
               </div>
               <div className="flex flex-wrap gap-4">

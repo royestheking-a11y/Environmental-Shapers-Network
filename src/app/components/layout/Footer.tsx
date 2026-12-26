@@ -1,3 +1,4 @@
+import { useImpactFigures } from "../../utils/useImpactFigures";
 import { useState } from "react";
 import { Link } from "react-router";
 import { useSettings } from "../../utils/useSettings";
@@ -91,6 +92,7 @@ const footerLinks: { title: string; links: { label: string; href: string }[] }[]
 
 export function Footer() {
   const settings = useSettings();
+  const { treesFull } = useImpactFigures();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -288,7 +290,7 @@ export function Footer() {
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-500">
               <TreePine size={14} className="text-[#4CAF50]" />
-              <span>2,400,000+ trees planted globally</span>
+              <span>{treesFull} trees planted globally</span>
             </div>
           </div>
         </div>

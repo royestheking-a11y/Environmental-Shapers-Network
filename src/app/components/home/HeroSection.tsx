@@ -21,7 +21,7 @@ const defaultSlides = [
   {
     tag: "Nature-Based Solutions",
     heading: "Together We Restore,\nProtect & Innovate",
-    sub: "From reforestation to marine conservation, ESN leads science-driven environmental action across 80+ countries, shaping a sustainable future for generations to come.",
+    sub: "From reforestation to marine conservation, ESN leads science-driven environmental action across 12 countries, shaping a sustainable future for generations to come.",
   },
   {
     tag: "Youth Climate Leadership",
@@ -136,13 +136,13 @@ export function HeroSection() {
   const activeReps = repsSettings || defaultGlobalRepsSettings;
   const repsStat = (activeReps.stats || defaultGlobalRepsSettings.stats).find((s: any) =>
     s.label?.toLowerCase().includes("rep")
-  ) || { val: "80+", label: "Country Reps" };
+  ) || { val: "12", label: "Country Reps" };
   const nationsStat = (activeReps.stats || defaultGlobalRepsSettings.stats).find((s: any) =>
     s.label?.toLowerCase().includes("nation") || s.label?.toLowerCase().includes("countr")
-  ) || { val: "80+", label: "Active Nations" };
+  ) || { val: "12", label: "Active Nations" };
   const actualRepsCount = (countryRepsList && countryRepsList.length > 0) ? `${countryRepsList.length}` : null;
-  const repsCount = actualRepsCount || repsStat.val || "80+";
-  const nationsCount = actualRepsCount || (nationsStat.val === "190+" ? "80+" : nationsStat.val) || "80+";
+  const repsCount = actualRepsCount || repsStat.val || "12";
+  const nationsCount = nationsStat.val || "12";
 
   useEffect(() => {
     if (slides.length === 0) return;

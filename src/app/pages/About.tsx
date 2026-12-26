@@ -1,3 +1,4 @@
+import { useImpactFigures } from "../utils/useImpactFigures";
 import { useRef, useState } from "react";
 import { PageHero } from "../components/layout/PageHero";
 import { motion, useInView, AnimatePresence } from "motion/react";
@@ -71,18 +72,8 @@ export default function About() {
   // Derive dynamic stats from main Impact section (esn_stats_admin)
   const statsList = statsData && statsData.length > 0 ? statsData : getInitialStats();
 
-  const treeStat = statsList.find(s => s.label.toLowerCase().includes("tree") || s.iconName === "TreePine");
-  const treeCount = treeStat ? treeStat.value : 2400000;
+  const { treeCount, trees: formattedTrees, countries: formattedCountries } = useImpactFigures();
   const calculatedCO2 = Math.round(treeCount * 0.0625);
-
-  const countriesStat = statsList.find(s =>
-    s.label.toLowerCase().includes("countr") ||
-    s.label.toLowerCase().includes("nation") ||
-    s.iconName === "Globe2"
-  );
-
-  const formattedTrees = treeStat ? `${formatNumber(treeStat.value)}${treeStat.suffix !== undefined ? treeStat.suffix : "+"}` : "2.4M+";
-  const formattedCountries = countriesStat ? `${formatNumber(countriesStat.value)}${countriesStat.suffix !== undefined ? countriesStat.suffix : "+"}` : "190+";
 
   const currentYear = new Date().getFullYear();
   const yearsOfImpactNumber = Math.max(currentYear - 2019, 7);
@@ -849,7 +840,7 @@ export default function About() {
             <div className="inline-flex items-center gap-2 bg-[#0B5D3F]/10 text-[#0B5D3F] text-xs font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-widest">
               <Calendar size={12} /> Our Journey
             </div>
-            <h2 className="text-[#0B5D3F] mb-4">A Decade of Milestones</h2>
+            <h2 className="text-[#0B5D3F] mb-4">{yearsOfImpactNumber} Years of Milestones</h2>
             <p className="text-gray-500 text-lg">From one mangrove project to a global network — every step on the map.</p>
           </motion.div>
 

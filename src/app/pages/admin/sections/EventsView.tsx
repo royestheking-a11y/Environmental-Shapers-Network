@@ -67,7 +67,7 @@ export const DEFAULT_EVENTS_PAGE_SETTINGS: EventsPageSettings = {
   stats: [
     { value: "120+", label: "Events Per Year" },
     { value: "2.8M+", label: "Campaign Participants" },
-    { value: "190+", label: "Countries Reached" },
+    { value: "12", label: "Countries Reached" },
     { value: "48", label: "Major Summits" },
   ],
   sectionBadge: "Global Network",
@@ -450,7 +450,7 @@ export function EventsView() {
                       stats: [
                         { value: "120+", label: "Events Per Year" },
                         { value: "2.8M+", label: "Campaign Participants" },
-                        { value: "190+", label: "Countries Reached" },
+                        { value: "12", label: "Countries Reached" },
                         { value: "48", label: "Major Summits" },
                       ]
                     });

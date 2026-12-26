@@ -103,7 +103,7 @@ export default function AdminLogin() {
             >
               {[
                 { icon: TreePine, text: "Manage 470+ global projects" },
-                { icon: Globe2, text: "Track impact across 80+ countries" },
+                { icon: Globe2, text: "Track impact across 12 countries" },
                 { icon: Leaf, text: "Publish content & campaigns" },
               ].map((item) => (
                 <div key={item.text} className="flex items-center gap-3 text-white/80">

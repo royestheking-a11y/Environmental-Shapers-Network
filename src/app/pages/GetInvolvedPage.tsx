@@ -1,3 +1,4 @@
+import { useImpactFigures } from "../utils/useImpactFigures";
 import { useState, useEffect } from "react";
 import { PageHero as SharedPageHero } from "../components/layout/PageHero";
 import { useLocation, Link } from "react-router";
@@ -110,7 +111,7 @@ export const defaultVolunteerPageContent: VolunteerPageContent = {
   heroImage: "https://images.unsplash.com/photo-1593113598332-cd288d649433?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1400",
   stats: [
     { val: "48K+", label: "Active Volunteers" },
-    { val: "80+", label: "Countries" },
+    { val: "12", label: "Countries" },
     { val: "800+", label: "Projects Supported" },
     { val: "92%", label: "Volunteer Satisfaction" }
   ],
@@ -121,7 +122,7 @@ export const defaultVolunteerPageContent: VolunteerPageContent = {
   benefits: [
     "Certificate of participation & service hours",
     "Access to ESN training library (200+ courses)",
-    "Professional network across 80+ countries",
+    "Professional network across 12 countries",
     "References for academic & career applications",
     "Invitation to annual ESN Volunteer Summit"
   ]
@@ -1036,6 +1037,7 @@ function CareersPage() {
 // ─── Global Representative Page ──────────────────────────────────────────────────
 
 function GlobalRepresentativePage() {
+  const { countries } = useImpactFigures();
   const [settingsData] = useFirestoreData<any>("esn_global_representatives_settings", defaultGlobalRepsSettings);
   const [pillarsData] = useFirestoreData<any[]>("esn_global_representatives_pillars", defaultRepPillars);
   const [countryRepsData] = useFirestoreData<CountryRepItem[]>("esn_country_representatives", getInitialCountryReps());
@@ -1373,7 +1375,7 @@ function GlobalRepresentativePage() {
               </div>
               <h3 className="font-bold text-lg mb-2">Global Impact Dashboard</h3>
               <p className="text-xs text-white/80 leading-relaxed mb-6">
-                See verified carbon drawdown, trees planted, and community resilience statistics delivered across 80+ nations.
+                See verified carbon drawdown, trees planted, and community resilience statistics delivered across {countries} nations.
               </p>
             </div>
             <Link to="/impact" className="inline-flex items-center gap-2 text-xs font-bold text-[#D6A95A] hover:text-white transition-colors">

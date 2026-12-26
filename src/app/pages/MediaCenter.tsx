@@ -206,7 +206,7 @@ export default function MediaCenter() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
           {[
             { icon: Camera, label: "Press Photos", count: "1,200+ High-Res Images", color: "text-[#0B5D3F]", bg: "bg-[#0B5D3F]/10" },
-            { icon: Newspaper, label: "Press Releases", count: "24 Published 2026", color: "text-[#4CAF50]", bg: "bg-[#4CAF50]/10" },
+            { icon: Newspaper, label: "Press Releases", count: `${allPressReleases.length} Published`, color: "text-[#4CAF50]", bg: "bg-[#4CAF50]/10" },
             { icon: Globe2, label: "COP & Summits", count: "18 Global Delegations", color: "text-[#173B63]", bg: "bg-[#173B63]/10" },
             { icon: Radio, label: "Spokespeople", count: "12 Certified Experts", color: "text-[#D6A95A]", bg: "bg-[#D6A95A]/10" },
           ].map((item, i) => (
