@@ -140,7 +140,7 @@ export function MissionSection() {
                 className="flex flex-wrap items-center gap-4"
               >
                 <Link
-                  to="/get-involved"
+                  to="/volunteer"
                   className="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold text-sm sm:text-base bg-[#52C794] text-[#0A261B] hover:bg-[#66e2ad] shadow-[0_0_35px_rgba(82,199,148,0.45)] hover:shadow-[0_0_50px_rgba(82,199,148,0.65)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300"
                 >
                   Join the Mission

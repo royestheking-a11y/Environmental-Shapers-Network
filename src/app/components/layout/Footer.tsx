@@ -59,6 +59,36 @@ function SDGIcon({ sdg }: { sdg: number }) {
   );
 }
 
+// Pages that are not reachable from the Navbar. Links already in the Navbar are intentionally left out.
+const footerLinks: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: "About ESN",
+    links: [
+      { label: "Our Team", href: "/our-team" },
+      { label: "Board & Governance", href: "/board" },
+      { label: "Annual Reports", href: "/reports" },
+      { label: "Awards & Recognition", href: "/awards" },
+    ],
+  },
+  {
+    title: "Our Work",
+    links: [
+      { label: "Thematic Focus Areas", href: "/thematic-areas" },
+      { label: "Community Projects", href: "/projects" },
+      { label: "Knowledge Hub", href: "/knowledge-hub" },
+      { label: "Media Center", href: "/media-center" },
+    ],
+  },
+  {
+    title: "Get Involved",
+    links: [
+      { label: "Global Representatives", href: "/global-representatives" },
+      { label: "Membership", href: "/membership" },
+      { label: "Career Opportunities", href: "/careers" },
+    ],
+  },
+];
+
 export function Footer() {
   const settings = useSettings();
   const [email, setEmail] = useState("");
@@ -223,6 +253,46 @@ export function Footer() {
                 <span className="text-gray-500">User ID:</span>
                 <span className="text-white font-medium text-left sm:text-right">enviro.sn@gmail.com</span>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Page Links & Payment Banner */}
+        <div className="mt-14 pt-10 border-t border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+          <nav aria-label="Footer" className="grid grid-cols-2 sm:grid-cols-3 gap-8">
+            {footerLinks.map(({ title, links }) => (
+              <div key={title}>
+                <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                  {title}
+                </h4>
+                <ul className="flex flex-col gap-3">
+                  {links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        to={link.href}
+                        className="text-gray-400 hover:text-[#4CAF50] text-sm transition-all duration-200 hover:translate-x-1 inline-block"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+
+          {/* Secured Online Payment Banner */}
+          <div>
+            <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+              Secured Online Payment
+            </h4>
+            <div className="rounded-xl overflow-hidden shadow-lg bg-white">
+              <img
+                src="/payment-banner.webp"
+                alt="Secured Online Payment Gateways - SSLCOMMERZ, Visa, MasterCard, AMEX, bKash, Rocket, Nagad"
+                className="w-full h-auto block object-contain"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
