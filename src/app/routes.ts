@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, redirect } from "react-router";
 import { lazyWithRetry as lazy } from "../lib/lazyWithRetry";
 import { Root } from "./Root";
 import { RootErrorBoundary } from "./components/ui/RootErrorBoundary";
@@ -20,6 +20,8 @@ const OrganizationPage = lazy(() => import("./pages/OrganizationPage"));
 const GetInvolvedPage = lazy(() => import("./pages/GetInvolvedPage"));
 const AllPrograms = lazy(() => import("./pages/AllPrograms"));
 const Methodology = lazy(() => import("./pages/Methodology"));
+const Governance = lazy(() => import("./pages/Governance"));
+const FAQPage = lazy(() => import("./pages/FAQPage"));
 const Campaigns = lazy(() => import("./pages/Campaigns"));
 const KnowledgeHub = lazy(() => import("./pages/KnowledgeHub"));
 const MediaCenter = lazy(() => import("./pages/MediaCenter"));
@@ -37,6 +39,9 @@ export const router = createBrowserRouter([
     children: [
       { index: true, Component: Home },
       { path: "about", Component: About },
+      { path: "about/methodology", Component: Methodology },
+      { path: "about/governance", Component: Governance },
+      { path: "about/:section", Component: About },
       { path: "projects", Component: Projects },
       { path: "projects/:id", Component: ProjectDetail },
       { path: "impact", Component: Impact },
@@ -45,12 +50,11 @@ export const router = createBrowserRouter([
       // Thematic Areas Directory & Detail Pages
       { path: "thematic-areas", Component: ThematicAreaPage },
       { path: "thematic-areas/:area", Component: ThematicAreaPage },
-      // Methodology / What We Do
-      { path: "what-we-do", Component: Methodology },
+      { path: "what-we-do", loader: () => redirect("/about/methodology") },
       // Programs
       { path: "programs", Component: AllPrograms },
       { path: "programs/youth", Component: YouthEngagement },
-      { path: "programs/methodology", Component: Methodology },
+      { path: "programs/methodology", loader: () => redirect("/about/methodology") },
       { path: "programs/:program", Component: ProgramPage },
       { path: "insights", Component: ProgramPage },
       { path: "events", Component: ProgramPage },
@@ -75,6 +79,7 @@ export const router = createBrowserRouter([
       { path: "partner", Component: GetInvolvedPage },
       { path: "careers", Component: GetInvolvedPage },
       // Resources
+      { path: "faq", Component: FAQPage },
       { path: "knowledge-hub", Component: KnowledgeHub },
       { path: "media-center", Component: MediaCenter },
       { path: "research", Component: ResearchPolicy },

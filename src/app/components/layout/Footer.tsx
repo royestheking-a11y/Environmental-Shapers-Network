@@ -65,9 +65,8 @@ const footerLinks: { title: string; links: { label: string; href: string }[] }[]
     title: "About ESN",
     links: [
       { label: "Our Team", href: "/our-team" },
-      { label: "Board & Governance", href: "/board" },
+      { label: "Board of Directors", href: "/board" },
       { label: "Annual Reports", href: "/reports" },
-      { label: "Awards & Recognition", href: "/awards" },
     ],
   },
   {
@@ -85,6 +84,7 @@ const footerLinks: { title: string; links: { label: string; href: string }[] }[]
       { label: "Global Representatives", href: "/global-representatives" },
       { label: "Membership", href: "/membership" },
       { label: "Career Opportunities", href: "/careers" },
+      { label: "FAQ", href: "/faq" },
     ],
   },
 ];

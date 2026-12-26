@@ -12,3 +12,26 @@ html {
   background: #0B5D3F22;
   color: #0B5D3F;
 }
+
+/* Endless rolling rows (components/ui/Marquee.tsx) */
+@keyframes marquee-roll {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  container-type: inline-size;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-roll 60s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+  .marquee-copy { display: none; }
+}

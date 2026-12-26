@@ -4,7 +4,7 @@ import { Plus, Minus, MessageCircleQuestion } from "lucide-react";
 import { getInitialFAQs, FAQ } from "../../pages/admin/sections/FAQAdminView";
 import { useFirestoreData } from "../../../lib/useFirestore";
 
-export function FAQSection() {
+export function FAQSection({ showHeader = true }: { showHeader?: boolean }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [faqsRaw] = useFirestoreData<FAQ[]>("esn_faq_admin", getInitialFAQs());
@@ -14,6 +14,7 @@ export function FAQSection() {
   return (
     <section ref={ref} className="py-24 bg-[#F6FBF8] relative">
       <div className="max-w-4xl mx-auto px-6 relative z-10">
+        {showHeader && (
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -31,6 +32,7 @@ export function FAQSection() {
             Find answers to common questions about our environmental initiatives, donations, and volunteer programs.
           </p>
         </motion.div>
+        )}
 
         <div className="space-y-4">
           {faqs.map((faq, idx) => (

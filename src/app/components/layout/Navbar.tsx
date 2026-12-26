@@ -3,7 +3,8 @@ import { Link, useLocation } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Menu, X, ChevronDown, Mountain,
-  Users, BookOpen, BarChart3, Calendar, HeartHandshake, HandHeart
+  Users, BookOpen, Calendar, HeartHandshake, HandHeart,
+  History, Target, Workflow, Globe2, MapPin, Award, Shield
 } from "lucide-react";
 const esnLogoWhite = "/logo-white.png";
 const esnLogo = "/logo.png";
@@ -18,15 +19,28 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   { label: "Home", href: "/", mega: false },
-  { label: "About", href: "/about", mega: false },
+  {
+    label: "About",
+    href: "/about",
+    mega: true,
+    items: [
+      { label: "Our History", href: "/about", icon: History, desc: "How we began and our journey so far" },
+      { label: "Mission & Vision", href: "/about/mission-vision", icon: Target, desc: "From action to impact" },
+      { label: "Methodology", href: "/about/methodology", icon: Workflow, desc: "How we design and deliver impact" },
+      { label: "Executive Body", href: "/about/executive-body", icon: Users, desc: "Our founders and board" },
+      { label: "Global Body", href: "/about/global-body", icon: Globe2, desc: "International leaders and advisors" },
+      { label: "US Body", href: "/about/us-body", icon: MapPin, desc: "Our United States team" },
+      { label: "Bangladesh Body", href: "/about/bangladesh-body", icon: MapPin, desc: "Our Bangladesh team" },
+      { label: "Awards & Recognition", href: "/awards", icon: Award, desc: "Honours our work has received" },
+      { label: "Governance & Good Practice", href: "/about/governance", icon: Shield, desc: "Internal audit, financial & external audit, safeguarding" }
+    ]
+  },
   { 
     label: "Program", 
     href: "/programs", 
     mega: true,
     items: [
       { label: "All Programs", href: "/programs", icon: Mountain, desc: "Explore all our programs" },
-      { label: "Youth Development", href: "/programs/youth", icon: Users, desc: "Youth climate leadership and development" },
-      { label: "Our Methodology", href: "/programs/methodology", icon: Mountain, desc: "How we design and deliver impact" },
       { label: "Events & Calendar", href: "/events", icon: Calendar, desc: "Upcoming events and calendar" },
       { label: "Research & Policy", href: "/research", icon: BookOpen, desc: "Our research and policy work" }
     ]
@@ -114,7 +128,7 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.97 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute top-full left-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl shadow-green-900/15 border border-green-100 overflow-hidden p-2"
+                        className={`absolute top-full left-0 mt-2 ${(item.items?.length ?? 0) > 6 ? "w-[640px] grid grid-cols-2" : "w-80"} bg-white rounded-2xl shadow-2xl shadow-green-900/15 border border-green-100 overflow-hidden p-2`}
                       >
                         {item.items?.map((sub) => (
                           <Link

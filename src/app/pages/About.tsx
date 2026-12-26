@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { PageHero } from "../components/layout/PageHero";
 import { motion, useInView, AnimatePresence } from "motion/react";
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
 import {
   Leaf, Target, Globe2, Users, Award, Calendar, ChevronRight,
   TreePine, Heart, Star, Sprout, Shield, Lightbulb, HandHeart, Quote, MapPin, ExternalLink, Check, Zap, BookOpen, Sun,
@@ -42,7 +42,21 @@ function formatNumber(n: number): string {
   return n.toLocaleString();
 }
 
+type AboutView = "history" | "mission-vision" | "executive-body" | "global-body" | "us-body" | "bangladesh-body";
+
+/** Hero text for each About sub-page. "history" (/about) uses the admin-managed hero instead. */
+const viewHeros: Record<Exclude<AboutView, "history">, { title: string; subtitle: string }> = {
+  "mission-vision": { title: "Mission & Vision", subtitle: "The work we do today and the future we are building towards." },
+  "executive-body": { title: "Executive Body", subtitle: "The founders and board who lead ESN's work." },
+  "global-body": { title: "Global Body", subtitle: "The international leaders and advisors guiding our network." },
+  "bangladesh-body": { title: "Bangladesh Body", subtitle: "The team leading ESN's work in Bangladesh." },
+  "us-body": { title: "US Body", subtitle: "The team leading ESN's work in the United States." },
+};
+
 export default function About() {
+  const { section } = useParams();
+  const view: AboutView = section && section in viewHeros ? (section as AboutView) : "history";
+  const subHero = view === "history" ? null : viewHeros[view];
   const heroRef = useRef(null);
   
   // Data hooks
@@ -100,26 +114,50 @@ export default function About() {
   const usaTeamList = teamData.filter(t => t.category === "USA");
   const globalTeamList = teamData.filter(t => t.category === "Global");
   const advisorTeamList = teamData.filter(t => t.category === "Advisor");
+  const boardTeam = teamData.filter(t => t.category === "Board");
+  const leadershipList =
+    view === "executive-body" ? [...founderTeam, ...boardTeam] : view === "global-body" ? globalTeamList : [];
+  const bodyIsEmpty =
+    (view === "executive-body" && leadershipList.length === 0) ||
+    (view === "bangladesh-body" && bdTeamList.length === 0) ||
+    (view === "global-body" && leadershipList.length + advisorTeamList.length === 0) ||
+    (view === "us-body" && usaTeamList.length === 0);
   const [selectedMember, setSelectedMember] = useState<AboutTeamMember | null>(null);
 
   return (
     <div className="overflow-x-hidden">
 
-      <PageHero
-        image="/Climate Reality Leadership Corps Training | Representing Bangladesh.jpeg"
-        icon={Leaf}
-        eyebrow={heroData?.foundedText || "Founded 2019 · Dhaka, Bangladesh"}
-        title={<>{heroData?.title1 || "Shaping the World's"}{" "}<span className="text-[#4CAF50]">{heroData?.title2 || "Environmental Future"}</span></>}
-        subtitle={heroData?.description || "We are a global movement of scientists, advocates, and community leaders united by one conviction: a healthy planet is not a privilege — it is the foundation of human dignity."}
-        breadcrumbs={[{ label: "About Us" }]}
-      />
+      {subHero ? (
+        <PageHero
+          image="/canada conference.jpeg"
+          icon={Leaf}
+          eyebrow="About ESN"
+          title={subHero.title}
+          subtitle={subHero.subtitle}
+          breadcrumbs={[{ label: "About", href: "/about" }, { label: subHero.title }]}
+        />
+      ) : (
+        <PageHero
+          image="/Climate Reality Leadership Corps Training | Representing Bangladesh.jpeg"
+          icon={Leaf}
+          eyebrow={heroData?.foundedText || "Founded 2019 · Dhaka, Bangladesh"}
+          title={<>{heroData?.title1 || "Shaping the World's"}{" "}<span className="text-[#4CAF50]">{heroData?.title2 || "Environmental Future"}</span></>}
+          subtitle={heroData?.description || "We are a global movement of scientists, advocates, and community leaders united by one conviction: a healthy planet is not a privilege — it is the foundation of human dignity."}
+          breadcrumbs={[{ label: "About Us" }]}
+        />
+      )}
 
-      {/* ── Who We Are ─────────────────────────────────────────────────────── */}
+      {bodyIsEmpty && (
+        <p className="py-24 px-6 text-center text-gray-500">Team members will be listed here soon.</p>
+      )}
+
+      {/* ── Our History ─────────────────────────────────────────────────────── */}
+      {view === "history" && (
       <section className="py-0 bg-white overflow-hidden">
         {/* Top editorial strip */}
         <div className="bg-[#F6FBF8] border-b border-[#4CAF50]/15 py-4 px-6">
           <div className="max-w-7xl mx-auto flex items-center gap-3">
-            <span className="text-[#4CAF50] text-xs font-black uppercase tracking-[0.3em]">Who We Are</span>
+            <span className="text-[#4CAF50] text-xs font-black uppercase tracking-[0.3em]">Our History</span>
             <div className="flex-1 h-px bg-[#4CAF50]/20" />
             <span className="text-gray-400 text-xs font-medium">Est. 2019 · Dhaka, Bangladesh</span>
           </div>
@@ -143,52 +181,11 @@ export default function About() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4CAF50] to-[#0B5D3F]">{storyData?.headline2 || "Sustained by Purpose"}</span>
               </h2>
 
-              {/* Founding Quote Card — glassmorphic */}
-              <div className="relative bg-gradient-to-br from-[#0B5D3F] to-[#0a4d33] rounded-2xl p-7 mb-8 overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#4CAF50]/20 rounded-full blur-2xl" />
-                <div className="absolute bottom-0 left-0 w-24 h-24 bg-[#D6A95A]/10 rounded-full blur-2xl" />
-                <div className="relative">
-                  <svg width="32" height="24" viewBox="0 0 32 24" fill="none" className="mb-4 opacity-60">
-                    <path d="M0 24V14.4C0 6.4 4.8 1.6 14.4 0l1.6 2.4C10.4 3.6 7.2 6.4 6.4 10.4H12V24H0zm20 0V14.4C20 6.4 24.8 1.6 34.4 0l1.6 2.4C30.4 3.6 27.2 6.4 26.4 10.4H32V24H20z" fill="#4CAF50"/>
-                  </svg>
-                  <p className="text-white/90 text-lg leading-relaxed font-medium italic mb-4">
-                    {storyData?.quoteText || "\"When the floods came and scientists confirmed climate change as the cause, we realized that hope without action was just a comfortable lie. We had to build something real.\""}
-                  </p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-px bg-[#4CAF50]" />
-                    <span className="text-[#A5D6A7] text-sm font-bold">{storyData?.quoteAuthor || "Imran Hossain & Abu Hanif · Co-Founders"}</span>
-                  </div>
-                </div>
-              </div>
-
               {/* Story paragraphs */}
               <div className="space-y-5 text-gray-600 leading-relaxed">
                 <p>{storyData?.paragraph1 || ""}</p>
                 <p>{storyData?.paragraph2 || ""}</p>
                 <p dangerouslySetInnerHTML={{ __html: storyData?.paragraph3 || "" }} />
-              </div>
-
-              {/* Proof points */}
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                  { label: "Science-informed, community-owned model" },
-                  { label: "70%+ of leadership from Global South" },
-                  { label: "Open-source data & transparent finances" },
-                ].map((t, i) => (
-                  <motion.div
-                    key={t.label}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 + i * 0.1 }}
-                    className="flex items-start gap-2.5 bg-[#F6FBF8] rounded-xl p-4 border border-[#4CAF50]/15"
-                  >
-                    <div className="w-5 h-5 bg-[#4CAF50] rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={11} className="text-white" />
-                    </div>
-                    <span className="text-xs font-semibold text-gray-700 leading-snug">{t.label}</span>
-                  </motion.div>
-                ))}
               </div>
             </motion.div>
 
@@ -245,10 +242,12 @@ export default function About() {
           </div>
         </div>
       </section>
+      )}
 
 
 
       {/* ── Premium Vision & Mission ──────────────────────────────────────────────────────── */}
+      {view === "mission-vision" && (
       <section className="relative py-32 bg-[#071a0f] overflow-hidden">
         {/* Decorative Background Elements */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -352,8 +351,10 @@ export default function About() {
           </div>
         </div>
       </section>
+      )}
 
 {/* ── Impact Statistics ─────────────────────────────────────────────────── */}
+      {view === "mission-vision" && (
       <section className="py-24 bg-gradient-to-br from-[#0B5D3F] to-[#173B63] relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <img src="https://images.unsplash.com/photo-1683221704109-acdeb0883037?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&auto=format&q=60&w=800" alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
@@ -402,10 +403,12 @@ export default function About() {
           </div>
         </div>
       </section>
+      )}
 
       
 
       {/* ── Advisors ─────────────────────────────────────────────────── */}
+      {view === "global-body" && advisorTeamList.length > 0 && (
       <section className="py-28 bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
@@ -445,20 +448,22 @@ export default function About() {
           </div>
         </div>
       </section>
+      )}
 
 {/* ── Leadership Team ───────────────────────────────────────────────────── */}
+      {leadershipList.length > 0 && (
       <section className="py-20 sm:py-24 bg-[#F6FBF8]">
         <div className="max-w-[1580px] mx-auto px-4 sm:px-6">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12 sm:mb-14">
             <div className="inline-flex items-center gap-2 bg-[#0B5D3F]/10 text-[#0B5D3F] text-xs font-bold px-4 py-2 rounded-full mb-4 uppercase tracking-widest">
-              <Users size={12} /> Global Team
+              <Users size={12} /> {view === "executive-body" ? "Executive Body" : "Global Team"}
             </div>
-            <h2 className="text-[#0B5D3F] mb-3">Global Leadership Team</h2>
+            <h2 className="text-[#0B5D3F] mb-3">{view === "executive-body" ? "Founders & Board" : "Global Leadership Team"}</h2>
             <p className="text-gray-500 text-base sm:text-lg max-w-xl mx-auto">Scientists, strategists, community organizers, and technologists — united by an unshakeable belief in collective action.</p>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3 sm:gap-4">
-            {[...founderTeam, ...globalTeamList].map((member, i) => (
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 [&>*]:w-[calc(50%-0.375rem)] sm:[&>*]:w-56">
+            {leadershipList.map((member, i) => (
               <motion.div
                 key={member.id || member.name}
                 initial={{ opacity: 0, y: 20 }}
@@ -537,8 +542,10 @@ export default function About() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ── BD Team ─────────────────────────────────────────────────── */}
+      {view === "bangladesh-body" && bdTeamList.length > 0 && (
       <section className="py-20 sm:py-24 bg-white border-t border-gray-100">
         <div className="max-w-[1580px] mx-auto px-4 sm:px-6">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12 sm:mb-14">
@@ -549,7 +556,7 @@ export default function About() {
             <p className="text-gray-500 text-base sm:text-lg max-w-xl mx-auto">The dedicated team leading our grassroots initiatives and national campaigns in Bangladesh.</p>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3 sm:gap-4">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 [&>*]:w-[calc(50%-0.375rem)] sm:[&>*]:w-56">
             {bdTeamList.map((member, i) => (
               <motion.div
                 key={member.id || member.name}
@@ -629,9 +636,10 @@ export default function About() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ── USA Team ─────────────────────────────────────────────────── */}
-      {usaTeamList.length > 0 && (
+      {view === "us-body" && usaTeamList.length > 0 && (
         <section className="py-20 sm:py-24 bg-[#F6FBF8] border-t border-gray-100">
           <div className="max-w-[1580px] mx-auto px-4 sm:px-6">
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12 sm:mb-14">
@@ -644,7 +652,7 @@ export default function About() {
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3 sm:gap-4">
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 [&>*]:w-[calc(50%-0.375rem)] sm:[&>*]:w-56">
               {usaTeamList.map((member, i) => (
                 <motion.div
                   key={member.id || member.name}
@@ -834,6 +842,7 @@ export default function About() {
       </AnimatePresence>
 
 {/* ── Timeline ─────────────────────────────────────────────────────────── */}
+      {view === "history" && (
       <section className="py-28 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-20">
@@ -898,9 +907,11 @@ export default function About() {
           </div>
         </div>
       </section>
+      )}
 
       
 {/* ── Global Presence ───────────────────────────────────────────────────── */}
+      {view === "history" && (
       <section className="py-24 bg-[#F6FBF8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -958,51 +969,7 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {/* ── Final CTA ─────────────────────────────────────────────────────────── */}
-      <section className="py-20 sm:py-24 bg-[#F6FBF8]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0B5D3F] to-[#0A3D2A] px-6 py-12 sm:px-12 lg:px-16 lg:py-16 shadow-2xl shadow-[#0B5D3F]/20"
-          >
-            <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#4CAF50]/20 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -left-16 w-64 h-64 bg-[#D6A95A]/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-center">
-              <div>
-                <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-white text-xs font-bold px-4 py-2 rounded-full mb-6 uppercase tracking-widest">
-                  <Leaf size={12} className="text-[#4CAF50]" /> Join the Movement
-                </div>
-                <h2 className="text-white mb-4 leading-tight" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  The Planet Needs <span className="text-[#81C784]">Your Chapter</span> in This Story
-                </h2>
-                <p className="text-white/70 text-lg leading-relaxed max-w-xl">
-                  Whether you volunteer on the ground, support us financially, or advocate in your community — there is a role for every committed person in this movement.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-3">
-                <Link to="/volunteer" className="group flex items-center justify-between gap-3 bg-[#4CAF50] text-white px-6 py-4 rounded-2xl font-semibold hover:bg-[#43a047] transition-all shadow-lg shadow-black/10">
-                  Become a Volunteer
-                </Link>
-                <Link to="/donate" className="group flex items-center justify-between gap-3 bg-white text-[#0B5D3F] px-6 py-4 rounded-2xl font-semibold hover:bg-[#F6FBF8] transition-all">
-                  Support ESN
-                </Link>
-                <Link to="/contact" className="group flex items-center justify-between gap-3 bg-white/10 border border-white/20 text-white px-6 py-4 rounded-2xl font-semibold hover:bg-white/15 transition-all">
-                  Partner With Us
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Spacer between final CTA and Footer */}
-      <div className="h-16 lg:h-24 bg-[#F6FBF8]" />
+      )}
     </div>
   );
 }
