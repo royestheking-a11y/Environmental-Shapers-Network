@@ -191,114 +191,91 @@ export function Footer() {
 
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_auto_1fr] gap-10 lg:gap-14 items-start">
-          {/* Brand Column */}
-          <div>
-            <img src={esnLogoWhite} alt="ESN" className="h-14 w-auto mb-6" />
-            <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
-              {settings.siteName} is a global platform for environmental action, innovation, and collaboration. {settings.tagline}
-            </p>
-            <div className="flex items-center gap-3">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#4CAF50] flex items-center justify-center transition-all duration-300 hover:scale-110"
-                >
-                  <s.icon size={16} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-              Contact
-            </h4>
-            <div className="flex flex-col gap-3">
-              <div className="flex items-start lg:items-center gap-3 text-sm text-gray-400">
-                <MapPin size={15} className="text-[#4CAF50] shrink-0 mt-0.5 lg:mt-0" />
-                <span className="lg:whitespace-nowrap">{settings.officeLocation || "Dhaka, Bangladesh & California, United States of America"}</span>
-              </div>
-              <div className="flex items-center gap-3 text-sm text-gray-400">
-                <Mail size={15} className="text-[#4CAF50] shrink-0" />
-                <span>{settings.contactEmail || "enviro.sn@gmail.com"}</span>
-              </div>
-              <div className="flex items-center gap-3 text-sm text-gray-400">
-                <Globe size={15} className="text-[#4CAF50] shrink-0" />
-                <span>www.esnglobal.org</span>
+        {/* One card: contact + page links on top, brand + organization below */}
+        <div className="rounded-3xl bg-white/5 border border-white/10 p-6 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr] gap-x-6 gap-y-10 lg:gap-10">
+            <div className="col-span-2 lg:col-span-1">
+              <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                Contact
+              </h4>
+              <div className="flex flex-col gap-3 text-sm text-gray-300">
+                <div className="flex items-start gap-3">
+                  <MapPin size={15} className="text-[#4CAF50] shrink-0 mt-0.5" />
+                  <span>{settings.officeLocation || "Dhaka, Bangladesh & California, United States of America"}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail size={15} className="text-[#4CAF50] shrink-0" />
+                  <span>{settings.contactEmail || "enviro.sn@gmail.com"}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Globe size={15} className="text-[#4CAF50] shrink-0" />
+                  <span>www.esnglobal.org</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Organization Info */}
-          <div>
-            <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-              Organization
-            </h4>
-            <div className="flex flex-col gap-2 text-sm text-gray-400 bg-white/5 p-4 rounded-xl border border-white/10">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
-                <span className="text-gray-500">Organization:</span>
-                <span className="text-white font-medium text-left sm:text-right">{settings.siteName || "Environmental Shapers Network"}</span>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
-                <span className="text-gray-500">Charity ID:</span>
-                <span className="text-white font-medium text-left sm:text-right">S-121367</span>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
-                <span className="text-gray-500">User ID:</span>
-                <span className="text-white font-medium text-left sm:text-right">enviro.sn@gmail.com</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Page Links & Payment Banner */}
-        <div className="mt-14 pt-10 border-t border-white/10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-          <nav aria-label="Footer" className="grid grid-cols-2 sm:grid-cols-3 gap-8">
             {footerLinks.map(({ title, links }) => (
-              <div key={title}>
+              <nav key={title} aria-label={title}>
                 <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                   {title}
                 </h4>
                 <ul className="flex flex-col gap-3">
                   {links.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        to={link.href}
-                        className="text-gray-400 hover:text-[#4CAF50] text-sm transition-all duration-200 hover:translate-x-1 inline-block"
-                      >
+                      <Link to={link.href} className="text-gray-300 hover:text-[#4CAF50] text-sm transition-colors">
                         {link.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </nav>
             ))}
-          </nav>
+          </div>
 
-          {/* Secured Online Payment Banner */}
-          <div>
-            <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-              Secured Online Payment
-            </h4>
-            <div className="rounded-xl overflow-hidden shadow-lg bg-white">
-              <img
-                src="/payment-banner.webp"
-                alt="Secured Online Payment Gateways - SSLCOMMERZ, Visa, MasterCard, AMEX, bKash, Rocket, Nagad"
-                className="w-full h-auto block object-contain"
-                loading="lazy"
-              />
+          <div className="mt-10 pt-8 border-t border-white/10 grid lg:grid-cols-2 gap-10 items-start">
+            <div>
+              <img src={esnLogoWhite} alt="ESN" className="h-14 w-auto mb-4" />
+              <p className="text-gray-300 text-sm leading-relaxed mb-5 max-w-md">
+                {settings.siteName} is a global platform for environmental action, innovation, and collaboration. {settings.tagline}
+              </p>
+              <div className="flex items-center gap-3">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#4CAF50] flex items-center justify-center transition-colors"
+                  >
+                    <s.icon size={16} />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                Organization
+              </h4>
+              <dl className="flex flex-col gap-3 text-sm">
+                {[
+                  ["Organization", settings.siteName || "Environmental Shapers Network"],
+                  ["Charity ID", "S-121367"],
+                  ["User ID", "enviro.sn@gmail.com"],
+                ].map(([label, value]) => (
+                  <div key={label} className="flex flex-col sm:flex-row gap-1 sm:gap-4">
+                    <dt className="text-gray-400 sm:w-28 shrink-0">{label}</dt>
+                    <dd className="text-white font-medium">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </div>
 
         {/* SDG Logos */}
-        <div className="mt-16 pt-10 border-t border-white/10">
+        <div className="mt-10">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <span className="text-xs text-gray-500 uppercase tracking-widest whitespace-nowrap">Aligned with</span>
