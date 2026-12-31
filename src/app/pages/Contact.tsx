@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { PageHero } from "../components/layout/PageHero";
 import { useSearchParams } from "react-router";
 import { motion } from "motion/react";
-import { MapPin, Phone, Mail, Globe, Send, Clock, MessageSquare, CheckCircle2, Leaf, Users } from "lucide-react";
+import { Mail, Globe, Send, MessageSquare, CheckCircle2, Leaf, Users } from "lucide-react";
 import { useSettings } from "../utils/useSettings";
 import { fetchFirestoreData, saveFirestoreData } from "../../lib/useFirestore";
 
@@ -246,88 +246,8 @@ export default function Contact() {
                   </div>
                 </div>
               </div>
-
-              {/* Office Locations */}
-              <div className="bg-white rounded-3xl p-7 border border-gray-100 shadow-sm">
-                <h4 className="font-bold text-gray-900 mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Our Locations</h4>
-                <div className="flex flex-col gap-5">
-                  <div className="flex items-start gap-3 pb-5 border-b border-gray-50">
-                    <div className="w-9 h-9 bg-[#0B5D3F]/10 rounded-xl flex items-center justify-center shrink-0">
-                      <MapPin size={16} className="text-[#0B5D3F]" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <span className="font-bold text-gray-900 text-sm">Global Headquarters</span>
-                      </div>
-                      <div className="text-sm text-gray-600 mt-1 whitespace-pre-wrap">
-                        {settings.globalHeadquarters || "Environmental Shapers Network\nInternational Environment House\nGeneva, Switzerland"}
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 bg-[#4CAF50]/10 rounded-xl flex items-center justify-center shrink-0">
-                      <Globe size={16} className="text-[#4CAF50]" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <span className="font-bold text-gray-900 text-sm">Regional Offices</span>
-                      </div>
-                      <div className="text-sm text-gray-600 mt-1 leading-relaxed whitespace-pre-wrap">
-                        {settings.regionalOffices || "Nairobi · Dhaka · Manila · Bogotá\nLagos · Cairo · Jakarta · London"}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </motion.div>
           </div>
-        </div>
-      </section>
-
-      {/* Map Section */}
-      <section className="pb-20 bg-[#F6FBF8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-white p-3 md:p-5 rounded-[2rem] shadow-sm border border-gray-100"
-          >
-            <div className="relative h-[400px] md:h-[500px] w-full rounded-[2rem] overflow-hidden bg-gray-50 group border border-gray-100 shadow-inner">
-              <iframe
-                src="https://maps.google.com/maps?q=International+Environment+House,Geneva,Switzerland&t=&z=14&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="transition-all duration-700 opacity-90 group-hover:opacity-100 saturate-50 group-hover:saturate-100"
-                title="ESN Global Headquarters Map"
-              />
-              {/* Premium overlay badge */}
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="absolute bottom-6 left-1/2 -translate-x-1/2 md:top-6 md:left-6 md:bottom-auto md:-translate-x-0 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/50 flex items-center gap-4 w-[90%] md:w-auto max-w-[300px] pointer-events-none"
-              >
-                <div className="relative w-12 h-12 shrink-0">
-                  <div className="absolute inset-0 bg-[#4CAF50] rounded-xl animate-ping opacity-20" />
-                  <div className="w-12 h-12 bg-gradient-to-br from-[#0B5D3F] to-[#173B63] rounded-xl flex items-center justify-center shadow-inner relative z-10">
-                    <MapPin size={22} className="text-white" />
-                  </div>
-                </div>
-                <div>
-                  <h4 className="font-bold text-gray-900 text-sm" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Global Headquarters</h4>
-                  <p className="text-xs text-gray-500 mt-1 leading-snug">International Environment House, Geneva</p>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
         </div>
       </section>
     </div>

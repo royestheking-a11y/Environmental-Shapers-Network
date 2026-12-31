@@ -60,16 +60,8 @@ function SDGIcon({ sdg }: { sdg: number }) {
   );
 }
 
-// Pages that are not reachable from the Navbar. Links already in the Navbar are intentionally left out.
+// Links already in the Navbar are intentionally left out. Team pages are under About; the board and annual reports are under Governance.
 const footerLinks: { title: string; links: { label: string; href: string }[] }[] = [
-  {
-    title: "About ESN",
-    links: [
-      { label: "Our Team", href: "/our-team" },
-      { label: "Board of Directors", href: "/board" },
-      { label: "Annual Reports", href: "/reports" },
-    ],
-  },
   {
     title: "Our Work",
     links: [
@@ -193,48 +185,9 @@ export function Footer() {
 
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-        {/* One card: contact + page links on top, brand + organization below */}
+        {/* One card: brand + organization on top, contact + page links below */}
         <div className="rounded-3xl bg-white/5 border border-white/10 p-6 sm:p-8 lg:p-10">
-          <div className="grid grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr] gap-x-6 gap-y-10 lg:gap-10">
-            <div className="col-span-2 lg:col-span-1">
-              <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                Contact
-              </h4>
-              <div className="flex flex-col gap-3 text-sm text-gray-300">
-                <div className="flex items-start gap-3">
-                  <MapPin size={15} className="text-[#4CAF50] shrink-0 mt-0.5" />
-                  <span>{settings.officeLocation || "Dhaka, Bangladesh & California, United States of America"}</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Mail size={15} className="text-[#4CAF50] shrink-0" />
-                  <span>{settings.contactEmail || "enviro.sn@gmail.com"}</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Globe size={15} className="text-[#4CAF50] shrink-0" />
-                  <span>www.esnglobal.org</span>
-                </div>
-              </div>
-            </div>
-
-            {footerLinks.map(({ title, links }) => (
-              <nav key={title} aria-label={title}>
-                <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  {title}
-                </h4>
-                <ul className="flex flex-col gap-3">
-                  {links.map((link) => (
-                    <li key={link.href}>
-                      <Link to={link.href} className="text-gray-300 hover:text-[#4CAF50] text-sm transition-colors">
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
-          </div>
-
-          <div className="mt-10 pt-8 border-t border-white/10 grid lg:grid-cols-2 gap-10 items-start">
+          <div className="grid lg:grid-cols-2 gap-10 items-start">
             <div>
               <img src={esnLogoWhite} alt="ESN" className="h-14 w-auto mb-4" />
               <p className="text-gray-300 text-sm leading-relaxed mb-5 max-w-md">
@@ -273,6 +226,45 @@ export function Footer() {
                 ))}
               </dl>
             </div>
+          </div>
+
+          <div className="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] gap-x-6 gap-y-10 lg:gap-10">
+            <div className="col-span-2 lg:col-span-1">
+              <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                Contact
+              </h4>
+              <div className="flex flex-col gap-3 text-sm text-gray-300">
+                <div className="flex items-start gap-3">
+                  <MapPin size={15} className="text-[#4CAF50] shrink-0 mt-0.5" />
+                  <span>{settings.officeLocation || "Dhaka, Bangladesh & California, United States of America"}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail size={15} className="text-[#4CAF50] shrink-0" />
+                  <span>{settings.contactEmail || "enviro.sn@gmail.com"}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Globe size={15} className="text-[#4CAF50] shrink-0" />
+                  <span>www.esnglobal.org</span>
+                </div>
+              </div>
+            </div>
+
+            {footerLinks.map(({ title, links }) => (
+              <nav key={title} aria-label={title}>
+                <h4 className="text-white text-sm font-bold uppercase tracking-wider mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                  {title}
+                </h4>
+                <ul className="flex flex-col gap-3">
+                  {links.map((link) => (
+                    <li key={link.href}>
+                      <Link to={link.href} className="text-gray-300 hover:text-[#4CAF50] text-sm transition-colors">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
         </div>
 

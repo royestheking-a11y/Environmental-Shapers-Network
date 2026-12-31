@@ -59,12 +59,14 @@ export function TestimonialsSection() {
         </p>
       </motion.div>
 
-      <Marquee
-        items={testimonials}
-        secondsPerItem={9}
-        itemClassName="w-[85vw] sm:w-[400px] pr-6"
-        renderItem={(t: any) => <TestimonialCard t={t} />}
-      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <Marquee
+          items={testimonials}
+          secondsPerItem={9}
+          itemClassName="w-[90cqw] sm:w-[50cqw] lg:w-[33.333cqw] px-2.5"
+          renderItem={(t: any) => <TestimonialCard t={t} />}
+        />
+      </div>
     </section>
   );
 }

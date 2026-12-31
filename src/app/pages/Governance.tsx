@@ -1,8 +1,8 @@
 import { Link } from "react-router";
-import { Shield, ClipboardCheck, FileSearch, HeartHandshake, CheckCircle2, type LucideIcon } from "lucide-react";
+import { Shield, ClipboardCheck, FileSearch, HeartHandshake, CheckCircle2, FileText, type LucideIcon } from "lucide-react";
 import { PageHero } from "../components/layout/PageHero";
 
-const areas: { id: string; icon: LucideIcon; title: string; desc: string; points: string[]; cta: { label: string; href: string } }[] = [
+const areas: { id: string; icon: LucideIcon; title: string; desc: string; points: string[]; cta?: { label: string; href: string } }[] = [
   {
     id: "internal-audit",
     icon: ClipboardCheck,
@@ -15,9 +15,16 @@ const areas: { id: string; icon: LucideIcon; title: string; desc: string; points
     id: "financial-external-audit",
     icon: FileSearch,
     title: "Financial & External Audit",
-    desc: "Our annual reports bring together our financial and impact information so supporters can see how resources are used.",
-    points: ["Annual financial reporting", "Independent, external review of accounts", "Reports available to the public"],
-    cta: { label: "View Reports", href: "/reports" },
+    desc: "Our accounts are reviewed so supporters can trust how resources are managed.",
+    points: ["Annual financial reporting", "Independent, external review of accounts", "Findings reviewed by our leadership"],
+  },
+  {
+    id: "annual-reports",
+    icon: FileText,
+    title: "Annual Reports",
+    desc: "Each year we publish what we did, what it achieved and how our resources were used.",
+    points: ["Yearly impact results", "Financial summary", "Open for anyone to read"],
+    cta: { label: "View Annual Reports", href: "/reports" },
   },
   {
     id: "safeguarding",
@@ -40,7 +47,7 @@ export default function Governance() {
         subtitle="How we stay accountable to the communities, partners and donors we work with."
         breadcrumbs={[{ label: "About", href: "/about" }, { label: "Governance & Good Practice" }]}
       />
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 grid md:grid-cols-2 gap-6">
         {areas.map((a) => (
           <article key={a.id} id={a.id} className="bg-white rounded-3xl border border-gray-100 p-8 flex flex-col">
             <div className="w-14 h-14 rounded-2xl bg-[#0B5D3F]/10 flex items-center justify-center mb-6">
@@ -56,9 +63,11 @@ export default function Governance() {
                 </li>
               ))}
             </ul>
-            <Link to={a.cta.href} className="self-start bg-[#0B5D3F] hover:bg-[#0a5237] text-white text-sm font-semibold px-6 py-3 rounded-full transition-colors">
-              {a.cta.label}
-            </Link>
+            {a.cta && (
+              <Link to={a.cta.href} className="self-start bg-[#0B5D3F] hover:bg-[#0a5237] text-white text-sm font-semibold px-6 py-3 rounded-full transition-colors">
+                {a.cta.label}
+              </Link>
+            )}
           </article>
         ))}
       </section>

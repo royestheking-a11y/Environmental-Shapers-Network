@@ -5,7 +5,6 @@ import { AlertTriangle } from "lucide-react";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 import { PressReleaseRow } from "./components/layout/PressReleaseRow";
-import { OngoingProgramsRow } from "./components/layout/OngoingProgramsRow";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
 import { CookieConsent } from "./components/ui/CookieConsent";
 import { ScrollProgress } from "./components/ui/ScrollProgress";
@@ -23,7 +22,6 @@ const initialSettings = {
 export function Root() {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith("/admin");
-  const isAboutPage = /^\/(about|awards|our-team|board|organization)(\/|$)/.test(location.pathname);
   const [settings, setSettings] = useFirestoreData<any>("esn_settings", initialSettings);
 
   const isMaintenance = Boolean(settings?.maintenanceMode);
@@ -76,7 +74,6 @@ export function Root() {
               <AnimatePresence mode="wait" initial={false}>
                 <PageTransition key={location.pathname}>
                   <Outlet />
-                  {isAboutPage && <OngoingProgramsRow />}
                   <PressReleaseRow />
                 </PageTransition>
               </AnimatePresence>

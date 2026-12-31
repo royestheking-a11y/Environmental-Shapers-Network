@@ -32,7 +32,7 @@ const navItems: NavItem[] = [
       { label: "US Body", href: "/about/us-body", icon: MapPin, desc: "Our United States team" },
       { label: "Bangladesh Body", href: "/about/bangladesh-body", icon: MapPin, desc: "Our Bangladesh team" },
       { label: "Awards & Recognition", href: "/awards", icon: Award, desc: "Honours our work has received" },
-      { label: "Governance & Good Practice", href: "/about/governance", icon: Shield, desc: "Internal audit, financial & external audit, safeguarding" }
+      { label: "Governance & Good Practice", href: "/about/governance", icon: Shield, desc: "Audits, annual reports, safeguarding" }
     ]
   },
   { 
